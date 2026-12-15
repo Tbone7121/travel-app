@@ -365,7 +365,9 @@
 .att-grp .c{margin-left:auto;font-size:12px;color:var(--muted)}
 
 /* count badge on item cards */
-.att-badge{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:4px;background:var(--teal-soft);color:var(--teal-ink);font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;z-index:2;pointer-events:none}
+.att-badge{display:inline-flex;align-items:center;gap:5px;background:var(--teal-soft);color:var(--teal-ink);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.att-row{display:flex;justify-content:flex-end;margin-top:12px}
+.linkrow .att-badge.inrow{margin-left:auto;align-self:center}
 
 /* attachments button inside the item form */
 .att-formbtn{position:relative;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line-2);border-radius:11px;padding:10px 14px;font-weight:600;font-size:13.5px;color:var(--navy);box-shadow:0 2px 5px rgba(14,42,69,.08);cursor:pointer;margin:0 0 16px}
@@ -380,10 +382,18 @@
 #attDlg .att-dbody{flex:1 1 auto;padding:16px 18px calc(26px + env(safe-area-inset-bottom,0));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 
 /* lightbox */
-#attLightbox{position:fixed;inset:0;background:rgba(10,20,30,.92);z-index:9999;display:none;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0) 12px env(safe-area-inset-bottom,0)}
-#attLightbox.on{display:flex}
-#attLightbox img{max-width:100%;max-height:92vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-#attLightbox .lbx{position:absolute;top:calc(env(safe-area-inset-top,0) + 14px);right:18px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;border:none;font-size:22px;cursor:pointer}
+#attLightbox{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:none;padding:0;background:rgba(10,20,30,.96);color:#fff;overflow:hidden}
+#attLightbox[open]{display:flex;flex-direction:column}
+#attLightbox::backdrop{background:rgba(10,20,30,.96)}
+#attLightbox .lbscroll{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 64px) 12px 8px}
+#attLightbox .lbscroll img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);cursor:zoom-in;display:block}
+#attLightbox .lbscroll.zoom{display:block;padding:calc(env(safe-area-inset-top,0px) + 64px) 0 8px}
+#attLightbox .lbscroll.zoom img{max-width:none;max-height:none;width:250%;border-radius:0;cursor:zoom-out}
+#attLightbox .lbcap{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 14px);text-align:center}
+#attLightbox .lbcap .lbl{font-weight:600;font-size:14px}
+#attLightbox .lbcap .lbl:empty{display:none}
+#attLightbox .lbcap .hint{font-size:12.5px;color:rgba(255,255,255,.7)}
+#attLightbox .lbx{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;border:none;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .att-empty{text-align:center;color:var(--muted);font-size:13.5px;padding:18px 10px}
 
 /* ===== Library (v50) ===== */
@@ -1056,7 +1066,7 @@ i.k-top{background:var(--green)} i.k-maybe{background:var(--amber)} i.k-setaside
 </dialog>
 <dialog id="confirmDlg">
   <div class="dhead"><h2 id="confirmTitle">Delete this trip?</h2></div>
-  <div style="padding:4px 0 14px"><p id="confirmMsg" style="font-size:14.5px;line-height:1.5;color:var(--ink);margin:0 0 18px"></p>
+  <div style="padding:4px 20px calc(20px + env(safe-area-inset-bottom,0px))"><p id="confirmMsg" style="font-size:14.5px;line-height:1.5;color:var(--ink);margin:0 0 18px"></p>
     <div style="display:flex;flex-direction:column;gap:9px">
       <button type="button" class="btn btn--danger-solid" id="confirmYes">Yes, permanently delete</button>
       <button type="button" class="btn btn--ghost" id="confirmNo">No, keep this trip</button>
@@ -3452,6 +3462,25 @@ function undoGoing(){
 }
 
 /* ===== render ===== */
+/* v67: search typing redraws only the results ([data-results]) and leaves the search box alone,
+   so the phone keyboard stays open. Falls back to a full render() if anything doesn't line up. */
+function refreshResults(){
+  try{
+    const scr=$("#screen"); const live=scr&&scr.querySelector("[data-results]");
+    data=activeTrip();
+    let html=null;
+    if(screen==="trips"||!data) html=renderTrips();
+    else if(screen==="explore"||screen==="planning") html=renderExplore();
+    if(!live||html==null){ render(); return; }
+    const tmp=document.createElement("div"); tmp.innerHTML=html;
+    const fresh=tmp.querySelector("[data-results]");
+    if(!fresh){ render(); return; }
+    live.replaceWith(fresh);
+    wire();
+    try{ libDecorateAfter(); }catch(e){}
+    try{ if(window.__attDecorate) window.__attDecorate(); }catch(e){}
+  }catch(e){ render(); }
+}
 function render(){
   try{ libFixV60(); }catch(e){} // one-time Mani Peninsula rename; cheap and idempotent
   data=activeTrip();
@@ -3543,8 +3572,8 @@ function renderTrips(){
           ${svg(I.search,18)}<input id="tripSearchInput" type="search" placeholder="Search trips, legs, stays, activities…" value="${esc(tripSearch)}" style="border:none;background:none;font:400 15px Inter;color:var(--ink);width:100%;outline:none">
         </div>
       </div>
-      ${goingBanner}
-      ${groupsHtml}
+      <div data-results>${goingBanner}
+      ${groupsHtml}</div>
       <button class="addbtn" id="newTrip" style="margin-top:18px">${svg(I.plus,16)} New trip</button>
       <div class="manage"><button class="mbtn" id="backupBtn" style="flex:1">${svg(I.copy,16)} Back Up All</button><button class="mbtn" id="importBtn" style="flex:1">${svg(I.copy,16)} Import / Restore</button></div>
       <input type="file" id="importFile" accept="application/json,text/plain,.json,.txt" hidden>
@@ -3555,7 +3584,7 @@ function renderTrips(){
     </div>`;
 }
 
-const APP_VERSION="v66", DOCS_UPDATED="December 1, 2026";
+const APP_VERSION="v67", DOCS_UPDATED="December 14, 2026";
 function renderDocs(){
   const h=(t)=>`<div class="sec" style="margin:22px 2px 8px"><h2 style="font-size:17px">${t}</h2></div>`;
   const p=(html)=>`<p style="font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px">${html}</p>`;
@@ -3570,8 +3599,9 @@ function renderDocs(){
         New trips start in <b>Still planning</b>, and dates are optional: type a <b>Rough timing</b> such as “Fall 2027” in Trip details and it shows until real dates are set. When it's decided, tap <b>We’re Going!</b> at the top of the trip's home screen. It moves to Upcoming at once, and My Trips shows an <b>Undo</b> button in case you tapped by mistake. You can also switch it either way under <b>Trip details → Status</b>.`)}
     ${h("Getting around inside a trip")}
     ${p(`The back button always goes up one level. On any trip screen (Itinerary, Flights, Planning…) the white pill at the top left, with the trip's name, returns to the trip's home. The trip's home has <b>‹ My Trips</b>, or, when you opened the trip from a Library page, that page's name, which takes you back there.<br>
-        Every trip screen shows the trip's dates in bold under its name, and each screen is titled the same as its button on the trip's home (Stays, Flights, Dining…). <b>Trip files</b> (tickets, PDFs and photos) is a button at the bottom of the trip's home, after Trip details.<br>
-        Forms and pickers have <b>Cancel</b> and <b>Save</b> at the top as well as at the bottom (on some pickers the top button says Add, Show or Start). Cancel asks before throwing away anything you typed. Delete stays at the bottom.`)}
+        Every trip screen shows the trip's dates in bold under its name, and each screen is titled the same as its button on the trip's home (Stays, Flights, Dining…). <b>Trip files</b> (tickets, PDFs and photos) is a button at the bottom of the trip's home, after Trip details. A card with files shows a small 📎 count at its bottom right (for example “📎 1 file”); open the card and tap <b>Attachments</b> to see them. Tap a picture to see it full size, and tap it again to zoom in.<br>
+        Forms and pickers have <b>Cancel</b> and <b>Save</b> at the top as well as at the bottom (on some pickers the top button says Add, Show or Start). Cancel asks before throwing away anything you typed. Delete stays at the bottom and always asks first (Delete / Keep).<br>
+        Typing in the search boxes on <b>My Trips</b> and <b>Planning</b> narrows the list as you type, without closing the keyboard.`)}
     ${h("Itinerary")}
     ${p(`On the trip's home, below the six buttons and your trip notes. Places and travel days run in date order. Each place's card has its colored side bar; inside, each day shows its date once on the left, then one line per stay, activity or meal: a colored circle (green stays, purple activities, red meals), the time when there is one, and the name. Tap any line, anywhere on it, to jump to its card (on Stays, Activities, Dining, Flights or Ground transport), briefly highlighted. Tap a place's name bar to open its Library page when it has one (an arrow shows which do); its back button returns to the trip.<br>
       While a trip is underway, earlier days fold into <b>Past days</b> at the top (tap to open it), and the rest sits under <b>Today and ahead</b>. A stay you're in the middle of shows under today, “until” its checkout date.`)}
@@ -3948,7 +3978,7 @@ function dateBox(lbl,iso,time){ const d=fmtShort(iso);
   return `<div class="box"><div class="lbl">${esc(lbl)}</div><div class="val${d?"":" notset"}">${d?svg(I.itinerary,15)+esc(d):"Not set"}</div>${time?`<div style="font-size:12.5px;color:var(--muted);margin-top:3px">${esc(time)}</div>`:""}</div>`; }
 function rentalCard(r){ return `<div class="card stripe orange tap" data-edit="rental:${r.id}"><div class="cardpad">
     <div class="cardhead"><span class="glyph" style="background:#FDE8D4;color:#E8731A">${svg(I.rental,20)}</span>
-      <span><span class="ttl">${esc(r.company||"Rental car")}</span><span class="subttl">${esc(r.city||"")}${r.vehicleType?" · "+esc(r.vehicleType):""}</span></span>
+      <span><span class="ttl">${esc(r.company||"Rental car")}</span><span class="subttl">${esc([r.city,r.vehicleType].map(x=>String(x||"").trim()).filter(Boolean).join(" · "))}</span></span>
       <span class="rt"><span class="badge" style="background:#FDE8D4;color:#9a4710">Car</span></span></div>
     <div class="ci">
       ${dateBox("Pick-up",r.pickupDate,r.pickupTime)}${dateBox("Drop-off",r.dropoffDate,r.dropoffTime)}
@@ -4010,8 +4040,8 @@ function renderHotels(){
     return `<div class="card tap" data-edit="hotel:${h.id}"><div class="cardpad">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
         <div><div class="hotelname">${esc(h.name)}</div>
-        <div class="hotelbrand">${h.propertyType?esc(h.propertyType)+"  · ":""}${esc(h.brand||"")}${h.city?" · "+esc(h.city):""}</div></div>
-        <span class="citypill ${col}"><span class="dot"></span><span class="lbl">${esc(h.city)}</span></span></div>
+        <div class="hotelbrand">${esc([h.propertyType,h.brand,h.city].map(x=>String(x||"").trim()).filter(Boolean).join(" · "))}</div></div>
+        ${h.city?`<span class="citypill ${col}" style="flex:none;max-width:48%"><span class="dot"></span><span class="lbl">${esc(h.city)}</span></span>`:""}</div>
       <div class="ci">${dateBox("Check-in",h.checkIn,h.checkInTime)}${dateBox("Check-out",h.checkOut,h.checkOutTime)}</div>
       ${conf?`<div class="conflist"><div class="lbl">Confirmation numbers</div>${conf}</div>`:""}
       ${h.address?`<div class="meta">${svg(I.pin,16)}<span>${esc(h.address)}</span></div>`:""}
@@ -4109,7 +4139,7 @@ function renderExplore(){
       ${EXPLORE_STATUS.map(s=>`<button class="filt" data-estatus="${s}" aria-pressed="${statusFilter===s}" style="${statusFilter===s?`background:var(--${STATUS_COLOR[s]});border-color:var(--${STATUS_COLOR[s]});color:#fff`:""}">${STATUS_LABEL[s]} (${data.explore.filter(e=>(e.researchStatus||"research")===s).length})</button>`).join("")}
     </div>
   </div>
-  <div class="planrows">
+  <div data-results><div class="planrows">
     <div class="filters subfilt" style="margin-top:8px;flex-wrap:wrap">${cities.map(c=>`<button class="filt" data-ecity="${esc(c)}" aria-pressed="${filters.exploreCity===c}">${c==="All"?"All Legs":esc(c)}</button>`).join("")}</div>
     <div class="filters subfilt" style="margin-top:4px">${["All",...typesAZ.filter(ty=>data.explore.some(e=>e.type===ty))].map(ty=>`<button class="filt" data-etype="${esc(ty)}" aria-pressed="${filters.exploreType===ty}">${ty==="All"?"All Types":esc(ty)}</button>`).join("")}</div>
     <button class="addbtn" data-add="explore" style="margin:8px 0 0">${svg(I.plus,16)} Add place / idea</button>
@@ -4135,7 +4165,7 @@ function renderExplore(){
   });
   if(!list.length) body+=`<div class="empty"><p>${exploreSearch||statusFilter!=="all"?"Nothing matches — try a different filter.":"Nothing here yet — add ideas as you research!"}</p></div>`;
   body+=`<button class="addbtn" data-add="explore">${svg(I.plus,16)} Add place / idea</button>`;
-  return band({back:true,eyebrow:"Research & ideas",title:"Planning",icon:I.explore,grad:"linear-gradient(135deg,#0E2A45,#2C5C7A)"})+`<div class="body">${body}</div>`;
+  return band({back:true,eyebrow:"Research & ideas",title:"Planning",icon:I.explore,grad:"linear-gradient(135deg,#0E2A45,#2C5C7A)"})+`<div class="body">${body}</div></div>`;
 }
 // Public-rating display block for cards: line 1 "{count} {source} reviews", line 2 ★ {rating}.
 // Mirrors the Planning card layout so dining/hotel/activity cards match.
@@ -4278,7 +4308,7 @@ function wire(){
   setupDelegation();
   // Inputs and hover effects still bind directly (delegation not needed for these):
   const esi=document.getElementById("exploreSearchInput");
-  if(esi) esi.oninput=e=>{exploreSearch=e.target.value; render();};
+  if(esi) esi.oninput=e=>{exploreSearch=e.target.value; refreshResults();};
   document.querySelectorAll(".exstar").forEach(b=>{
     b.onmouseenter=()=>paintExStars(b.dataset.eid, parseInt(b.dataset.star), false);
     b.onmouseleave=()=>{ const e=data.explore.find(x=>x.id===b.dataset.eid); paintExStars(b.dataset.eid, parseInt(e&&e.mustDoRating)||0, false); };
@@ -4286,7 +4316,7 @@ function wire(){
   });
   const id=(x,fn)=>{const el=document.getElementById(x);if(el)el.onclick=fn;};
   const tsi=document.getElementById("tripSearchInput");
-  if(tsi) tsi.oninput=e=>{tripSearch=e.target.value;render();};
+  if(tsi) tsi.oninput=e=>{tripSearch=e.target.value; refreshResults();};
   id("newTrip",newTrip); id("exportBtn",exportTrip); id("backupBtn",exportAll); id("importBtn",()=>$("#importFile").click());
   id("docsBtn",()=>go("docs"));
   id("shareBtn",shareApp);
@@ -4390,9 +4420,31 @@ function newTrip(){
   const t={id:uid(),trip:{title:"New trip",status:"draft",travelers:"",period:"",startDate:"",endDate:"",returnLabel:"",cities:[]},flights:[],trains:[],hotels:[],activities:[],rentals:[],transfers:[],dining:[],explore:[],emergency:[]};
   app.trips.push(t); app.activeTripId=t.id; save(); go("home"); openForm("trip");
 }
+/* v67: one confirmation for every delete. Opens #confirmDlg (showModal, so it sits above an open form). */
+function itemLabel(it){
+  if(!it) return "";
+  return String(it.name||it.title||it.label||it.flightNo||it.airline||it.company||"").trim();
+}
+function askDelete(o){
+  const dlg=$("#confirmDlg");
+  $("#confirmTitle").textContent=o.title||"Delete this?";
+  $("#confirmMsg").innerHTML=o.msg||"This can't be undone.";
+  const yes=$("#confirmYes"), no=$("#confirmNo");
+  yes.textContent=o.yes||"Delete"; no.textContent=o.no||"Keep";
+  const close=()=>{ if(dlg.open&&dlg.close)dlg.close(); };
+  yes.onclick=()=>{ close(); o.onYes&&o.onYes(); };
+  no.onclick=close;
+  if(dlg.showModal&&!dlg.open)dlg.showModal();
+}
+function askDeleteItem(item,onYes,extra){
+  const nm=itemLabel(item);
+  askDelete({title:"Delete this?",msg:(nm?`Delete <b>“${esc(nm)}”</b>?`:"Delete this item?")+(extra?" "+extra:"")+" This can't be undone.",onYes:onYes});
+}
 function delTrip(tid,btn){
   const t=app.trips.find(x=>x.id===tid); const nm=(t&&t.trip&&t.trip.title)||"this trip";
   const dlg=$("#confirmDlg");
+  $("#confirmTitle").textContent="Delete this trip?";
+  $("#confirmYes").textContent="Yes, permanently delete"; $("#confirmNo").textContent="No, keep this trip";
   $("#confirmMsg").innerHTML=`This will permanently delete <b>“${esc(nm)}”</b> and everything in it — flights, hotels, activities and notes. This can't be undone.`;
   const yes=$("#confirmYes"), no=$("#confirmNo");
   const close=()=>{ if(dlg.close)dlg.close(); };
@@ -4599,12 +4651,11 @@ function openForm(kind,id,arg){
         data[COLLECTION[kind]]=data[COLLECTION[kind]].filter(x=>x.id!==id);
         save(); $("#dlg").close(); render(); toast(ex?"Returned to Planning":"Removed");
       };
-      $("#delBoth").onclick=()=>{
-        if(!confirm("Delete this from both your itinerary and Planning? This can't be undone.")) return;
+      $("#delBoth").onclick=()=>askDeleteItem(item,()=>{
         data[COLLECTION[kind]]=data[COLLECTION[kind]].filter(x=>x.id!==id);
         if(item.fromExplore) data.explore=data.explore.filter(x=>x.id!==item.fromExplore);
         save(); $("#dlg").close(); render(); toast("Deleted");
-      };
+      },"It comes out of your itinerary and Planning.");
     } else {
       ia.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;border-top:1px solid var(--line);padding-top:14px">
         <button type="button" id="moveToPlan" class="btn" style="width:100%">Move to Planning</button>
@@ -4619,10 +4670,10 @@ function openForm(kind,id,arg){
         data[COLLECTION[kind]]=data[COLLECTION[kind]].filter(x=>x.id!==id);
         save(); $("#dlg").close(); render(); toast("Moved to Planning");
       };
-      $("#delOnly").onclick=()=>{
+      $("#delOnly").onclick=()=>askDeleteItem(item,()=>{
         data[COLLECTION[kind]]=data[COLLECTION[kind]].filter(x=>x.id!==id);
         save(); $("#dlg").close(); render(); toast("Deleted");
-      };
+      });
     }
   }
   wireRepeats();
@@ -4817,7 +4868,10 @@ $("#form").addEventListener("submit",e=>{e.preventDefault();const v=readForm();
   else{const col=COLLECTION[editKind];if(editId){const i=data[col].findIndex(x=>x.id===editId);data[col][i]={...data[col][i],...v,id:editId};}else{data[col].push({id:uid(),...v});}}
   save();$("#dlg").close();render();toast("Saved");
   if(legsBefore) libAutoLinkLegs(data.id,legsBefore);});
-$("#delBtn").onclick=()=>{if(editId&&COLLECTION[editKind]){data[COLLECTION[editKind]]=data[COLLECTION[editKind]].filter(x=>x.id!==editId);save();$("#dlg").close();render();toast("Removed");}};
+$("#delBtn").onclick=()=>{ if(!(editId&&COLLECTION[editKind])) return;
+  const k=editKind, id=editId, item=(data[COLLECTION[k]]||[]).find(x=>x.id===id);
+  askDeleteItem(item,()=>{ data[COLLECTION[k]]=data[COLLECTION[k]].filter(x=>x.id!==id); save(); $("#dlg").close(); render(); toast("Deleted"); });
+};
 $("#dlgX").onclick=()=>$("#dlg").close();
 /* v64 N1: Save and Cancel at the top. Top Save submits exactly like the bottom one; Cancel asks first if anything changed. */
 var dlgSnap="";
@@ -7845,19 +7899,41 @@ cloudInit();
   }
 
   // ---- lightbox ----
+  // v67: a <dialog> opened with showModal(), so it sits above the Attachments sheet and the
+  // Edit form (both are modal dialogs in the browser's top layer; a z-index div can't beat them).
   function ensureLightbox(){
     let l=document.getElementById("attLightbox");
     if(l)return l;
-    l=document.createElement("div"); l.id="attLightbox";
-    l.innerHTML='<button class="lbx" data-att-lbclose>&times;</button><img src="" alt="">';
+    l=document.createElement("dialog"); l.id="attLightbox";
+    l.innerHTML='<button type="button" class="lbx" data-att-lbclose aria-label="Close">&times;</button>'
+      +'<div class="lbscroll"><img src="" alt=""></div>'
+      +'<div class="lbcap"><span class="lbl"></span><span class="hint">Tap the picture to zoom in</span></div>';
     document.body.appendChild(l);
-    l.addEventListener("click",e=>{ if(e.target===l||e.target.hasAttribute("data-att-lbclose")) l.classList.remove("on"); });
+    const sc=l.querySelector(".lbscroll"), img=l.querySelector("img");
+    l.addEventListener("click",e=>{
+      if(e.target.closest("[data-att-lbclose]")){ l.close(); return; }
+      if(e.target===img){
+        const zoomed=!sc.classList.contains("zoom");
+        const r=img.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+        sc.classList.toggle("zoom",zoomed);
+        l.querySelector(".hint").textContent=zoomed?"Drag to move · tap to zoom out":"Tap the picture to zoom in";
+        if(zoomed){ sc.scrollLeft=Math.max(0,fx*sc.scrollWidth-sc.clientWidth/2); sc.scrollTop=Math.max(0,fy*sc.scrollHeight-sc.clientHeight/2); }
+        return;
+      }
+      if(e.target===l||e.target===sc||e.target.classList.contains("lbcap")) l.close();
+    });
+    l.addEventListener("close",()=>{ sc.classList.remove("zoom"); img.removeAttribute("src"); });
     return l;
   }
   function viewAttachment(aid){
     const a=list().find(x=>x.id===aid); if(!a)return;
     if(a.kind==="pdf"){ window.open(a.url,"_blank"); return; }
-    const l=ensureLightbox(); l.querySelector("img").src=a.url; l.classList.add("on");
+    const l=ensureLightbox();
+    l.querySelector(".lbscroll").classList.remove("zoom");
+    l.querySelector(".hint").textContent="Tap the picture to zoom in";
+    l.querySelector(".lbl").textContent=a.label||"";
+    l.querySelector("img").src=a.url;
+    if(l.showModal){ if(!l.open) l.showModal(); } else l.setAttribute("open","");
   }
 
   // ---- label editing ----
@@ -7904,28 +7980,30 @@ cloudInit();
           if(td&&td.nextSibling) mg.insertBefore(b,td.nextSibling); else mg.appendChild(b);
         }
       }
-      // item card badges
-      const cards=document.querySelectorAll("#screen [data-edit]");
+      // item card badges (v67: in the card's own flow, bottom right, so they never cover the
+      // card's top-right pills; shares a trailing Call / Website row when there is one)
+      const cards=document.querySelectorAll("#screen .card[data-edit]");
       cards.forEach(c=>{
         const de=c.getAttribute("data-edit")||"";
         const [kind,id]=de.split(":");
-        if(!id||id==="_"||!CATS[kind]||kind==="explore"&&false) {}
         if(!id||id==="_")return;
         const n=countFor(id);
-        const existing=c.querySelector(":scope > .att-badge");
+        const host=c.querySelector(":scope > .cardpad")||c;
+        const existing=host.querySelector(":scope > .att-row > .att-badge, :scope > .linkrow > .att-badge");
+        const txt=clipSVG(12)+n+(n===1?" file":" files");
         if(n>0){
-          if(getComputedStyle(c).position==="static") c.style.position="relative";
-          if(!existing){
-            const s=document.createElement("span");
-            s.className="att-badge";
-            s.innerHTML=clipSVG(12)+n;
-            c.appendChild(s);
-          }else{ existing.innerHTML=clipSVG(12)+n; }
-        }else if(existing){ existing.remove(); }
+          if(existing){ existing.innerHTML=txt; return; }
+          const s=document.createElement("span");
+          s.className="att-badge"; s.innerHTML=txt;
+          const last=host.lastElementChild;
+          if(last&&last.classList.contains("linkrow")){ s.classList.add("inrow"); last.appendChild(s); }
+          else{ const r=document.createElement("div"); r.className="att-row"; r.appendChild(s); host.appendChild(r); }
+        }else if(existing){ const r=existing.parentElement; existing.remove(); if(r&&r.classList.contains("att-row")) r.remove(); }
       });
     }catch(e){}
   }
 
+  window.__attDecorate=decorate; // v67: refreshResults() redraws card lists without render()
   // ---- wrap render() to handle the attachments screen + decorate ----
   const _render=render;
   render=function(){
@@ -7971,7 +8049,9 @@ cloudInit();
     if(t.hasAttribute("data-att-del")){
       e.stopPropagation();
       const aid=t.getAttribute("data-att-del");
-      if(confirm("Delete this file?")){ removeAttachment(aid).then(()=>{ refreshDlg(); if(screen==="attachments")renderAttachmentsScreen(); render(); }); }
+      const fa=list().find(x=>x.id===aid);
+      askDelete({title:"Delete this file?",msg:(fa&&fa.label?`Delete <b>“${esc(fa.label)}”</b>? `:"")+"It’s removed for both of you. This can't be undone.",
+        onYes:()=>{ removeAttachment(aid).then(()=>{ refreshDlg(); if(screen==="attachments")renderAttachmentsScreen(); render(); }); }});
       return;
     }
     if(t.hasAttribute("data-att-view")){ viewAttachment(t.getAttribute("data-att-view")); return; }
