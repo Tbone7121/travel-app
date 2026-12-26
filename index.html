@@ -720,7 +720,30 @@ a.lstep-btn{color:var(--ink)}
 .fm-in .lpin.here .lpin-lbl.towns{display:none}
 .pmapcard{overflow:hidden}
 .tmapcard{margin-bottom:12px}
-.tmapcard .pmap{height:220px}
+.tmapcard .pmap{height:240px}
+/* v68: trip and Planning maps */
+.planmapcard{margin-top:10px}
+.planmapcard .pmap{height:min(62vh,520px)}
+.gm-busy{color:var(--navy);font-weight:600}
+.lpin.tm-stay .lpin-dot{background:var(--green);border-radius:3px}
+.lpin.tm-act .lpin-dot{background:var(--purple)}
+.lpin.tm-meal .lpin-dot{background:var(--red);border-radius:2px;transform:rotate(45deg)}
+.lpin.tm-leg .lpin-dot{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-width:3px}
+.lpin.tm-leg .lpin-lbl{font-weight:700}
+.lpin.pc-research .lpin-dot{background:var(--rust)}
+.lpin.pc-shortlist .lpin-dot{background:var(--amber);width:16px;height:16px;margin:-8px 0 0 -8px}
+.lpin.pc-booked .lpin-dot{background:var(--green);border-radius:3px}
+.pmap-key i.k-stay{background:var(--green);border-radius:2px}
+.pmap-key i.k-act{background:var(--purple)}
+.pmap-key i.k-meal{background:var(--red);border-radius:1px;transform:rotate(45deg)}
+.pmap-key i.k-research{background:var(--rust)}
+.pmap-key i.k-shortlist{background:var(--amber);width:13px;height:13px}
+.pmap-key i.k-booked{background:var(--green);border-radius:2px}
+.planctl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.planctl .lseg{flex:none}
+.tselwrap{flex:1;min-width:0;position:relative;display:block}
+.tselwrap::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);pointer-events:none}
+.tsel{width:100%;min-height:46px;border:1px solid var(--line-2);border-radius:12px;background:#fff;font:600 14.5px "Inter",sans-serif;color:var(--navy);padding:0 36px 0 13px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis;cursor:pointer}
 .qa .tile.slate{background:#4E6B7C}
 .lpin.lc-teal .lpin-dot{background:var(--teal)}.lpin.lc-amber .lpin-dot{background:var(--amber)}.lpin.lc-green .lpin-dot{background:var(--green)}
 .lpin.lc-blue .lpin-dot{background:var(--blue)}.lpin.lc-purple .lpin-dot{background:var(--purple)}.lpin.lc-navy .lpin-dot{background:var(--navy)}
@@ -3479,6 +3502,7 @@ function refreshResults(){
     wire();
     try{ libDecorateAfter(); }catch(e){}
     try{ if(window.__attDecorate) window.__attDecorate(); }catch(e){}
+    try{ tripMapsAfter(); }catch(e){} /* v68: Planning map and type list */
   }catch(e){ render(); }
 }
 function render(){
@@ -3584,7 +3608,7 @@ function renderTrips(){
     </div>`;
 }
 
-const APP_VERSION="v67", DOCS_UPDATED="December 14, 2026";
+const APP_VERSION="v68", DOCS_UPDATED="December 26, 2026";
 function renderDocs(){
   const h=(t)=>`<div class="sec" style="margin:22px 2px 8px"><h2 style="font-size:17px">${t}</h2></div>`;
   const p=(html)=>`<p style="font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px">${html}</p>`;
@@ -3601,7 +3625,8 @@ function renderDocs(){
     ${p(`The back button always goes up one level. On any trip screen (Itinerary, Flights, Planning…) the white pill at the top left, with the trip's name, returns to the trip's home. The trip's home has <b>‹ My Trips</b>, or, when you opened the trip from a Library page, that page's name, which takes you back there.<br>
         Every trip screen shows the trip's dates in bold under its name, and each screen is titled the same as its button on the trip's home (Stays, Flights, Dining…). <b>Trip files</b> (tickets, PDFs and photos) is a button at the bottom of the trip's home, after Trip details. A card with files shows a small 📎 count at its bottom right (for example “📎 1 file”); open the card and tap <b>Attachments</b> to see them. Tap a picture to see it full size, and tap it again to zoom in.<br>
         Forms and pickers have <b>Cancel</b> and <b>Save</b> at the top as well as at the bottom (on some pickers the top button says Add, Show or Start). Cancel asks before throwing away anything you typed. Delete stays at the bottom and always asks first (Delete / Keep).<br>
-        Typing in the search boxes on <b>My Trips</b> and <b>Planning</b> narrows the list as you type, without closing the keyboard.`)}
+        Typing in the search boxes on <b>My Trips</b> and <b>Planning</b> narrows the list as you type, without closing the keyboard.<br>
+        In <b>Planning</b>, the <b>Type</b> list (under the leg buttons) shows one type at a time; choose <b>All types</b> to see everything. Next to it, <b>List | Map</b> switches between the cards and a map of the same cards: whatever the search, status, leg and type filters show. Dots are rust for Idea, larger amber for Shortlist and green squares for Booked; tap one to open its card.`)}
     ${h("Itinerary")}
     ${p(`On the trip's home, below the six buttons and your trip notes. Places and travel days run in date order. Each place's card has its colored side bar; inside, each day shows its date once on the left, then one line per stay, activity or meal: a colored circle (green stays, purple activities, red meals), the time when there is one, and the name. Tap any line, anywhere on it, to jump to its card (on Stays, Activities, Dining, Flights or Ground transport), briefly highlighted. Tap a place's name bar to open its Library page when it has one (an arrow shows which do); its back button returns to the trip.<br>
       While a trip is underway, earlier days fold into <b>Past days</b> at the top (tap to open it), and the rest sits under <b>Today and ahead</b>. A stay you're in the middle of shows under today, “until” its checkout date.`)}
@@ -3624,7 +3649,7 @@ function renderDocs(){
         Back in the app, tap <b>Bring results back</b>, then <b>Choose a file</b> and pick the results file (in Claude, first tap the file and choose <b>Save as TXT</b>). Short results can still use <b>Paste from clipboard</b>. Check the preview and confirm. Results add and update; nothing is erased. The round's date becomes “Last researched.” Use <b>Add</b> on the Library to name a new country.`)}
     ${h("Add to Library (from a trip)")}
     ${p(`Every trip’s <b>Trip details</b> (under Legs) has <b>Add to Library</b>, or shows the linked country with <b>Change</b>. Pick the country the trip is about (two for a trip across two countries), or add it as a new country. The country’s Library page then shows <b>From your trips</b>: what you saved in that trip and your own After ratings, read live from the trip. Once linked, the button becomes a link to the country (“Research this in the Library” for trips still being planned). Optional: link only the trips you want there.`)}
-    ${p(`<b>Trip map</b> (trips still being planned and upcoming ones): when a trip’s legs come from Library regions, its home shows a map with a dot for each, in the leg’s color. Tap a dot, a place's name bar in the Itinerary, or a leg’s colored pill at the top of the trip (pills that are Library regions show a small arrow) to open that region’s Library page; its back button then returns to the trip.<br>
+    ${p(`<b>Trip map</b> (every trip, past ones too): the top of a trip’s home shows a map with every stay (green squares), activity (purple circles) and meal (red diamonds); tap a dot to open it. The app finds each place from its address or town, so the first time a trip’s map opens, dots appear one by one (“Finding places on the map…”); after that they show at once. Anything with no address or town is counted under the map as not found. Legs that come from Library regions show as larger dots in the leg’s color. Tap one, a place's name bar in the Itinerary, or a leg’s colored pill at the top of the trip (pills that are Library regions show a small arrow) to open that region’s Library page; its back button then returns to the trip.<br>
       <b>Trip details</b> lists any leg that isn't in your Library yet under “Not in your Library yet”, each with <b>Add to Library</b>: pick which country it belongs to and it becomes a region there.`)}
     ${p(`<b>Ground transport</b> holds trains, rental cars and transfers (taxis, shuttles, ferries, buses) in one date-ordered list. <b>Add ground transport</b> first asks which kind, then shows only that kind’s form.`)}
     ${p(`<b>Legs you add by hand join the Library.</b> Add a leg in Trip details and save: if the trip is linked to one Library country, the leg becomes a region there (or links to a region with the same name), marked Top choice, and the app looks up its location on Wikipedia for the map. If the trip is linked to several countries, you’re asked which; if to none, you’re asked to add it to the Library first.`)}
@@ -3870,7 +3895,7 @@ function renderHome(){
     + `<div class="body" style="padding-top:12px">
       ${isDraft(data)?`<div class="going"><span class="gtxt">Still planning this trip.</span><button data-going="${data.id}">We’re Going!</button></div>`:""}
       ${libTripTAHTML(data)}
-      ${libTripMapHTML(data)}
+      ${tripMapHTML(data)}
       <div class="sec" style="margin:11px 2px 9px"><h2>Quick access</h2></div>
       <div class="qa">${qaHTML}</div>
       ${notesBox}
@@ -4141,8 +4166,14 @@ function renderExplore(){
   </div>
   <div data-results><div class="planrows">
     <div class="filters subfilt" style="margin-top:8px;flex-wrap:wrap">${cities.map(c=>`<button class="filt" data-ecity="${esc(c)}" aria-pressed="${filters.exploreCity===c}">${c==="All"?"All Legs":esc(c)}</button>`).join("")}</div>
-    <div class="filters subfilt" style="margin-top:4px">${["All",...typesAZ.filter(ty=>data.explore.some(e=>e.type===ty))].map(ty=>`<button class="filt" data-etype="${esc(ty)}" aria-pressed="${filters.exploreType===ty}">${ty==="All"?"All Types":esc(ty)}</button>`).join("")}</div>
-    <button class="addbtn" data-add="explore" style="margin:8px 0 0">${svg(I.plus,16)} Add place / idea</button>
+    <div class="planctl">
+      <div class="lseg" role="tablist" aria-label="List or map">
+        <button type="button" role="tab" aria-selected="${planView!=="map"}" data-pview="list">${svg('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',15)} List</button>
+        <button type="button" role="tab" aria-selected="${planView==="map"}" data-pview="map">${svg(I.pin,15)} Map</button>
+      </div>
+      <label class="tselwrap"><select id="planTypeSel" class="tsel" aria-label="Type">${["All",...typesAZ.filter(ty=>data.explore.some(e=>e.type===ty))].map(ty=>{ const n=ty==="All"?data.explore.length:data.explore.filter(e=>e.type===ty).length; return `<option value="${esc(ty)}"${filters.exploreType===ty?" selected":""}>${ty==="All"?"All types":esc(ty)} (${n})</option>`; }).join("")}</select></label>
+    </div>
+    ${planView==="map"?"":`<button class="addbtn" data-add="explore" style="margin:8px 0 0">${svg(I.plus,16)} Add place / idea</button>`}
   </div>`;
 
   // Group by type (A to Z), "Other" trailing for blank/unrecognized types.
@@ -4157,13 +4188,14 @@ function renderExplore(){
     if(md) return md;
     return (statusRank[a.researchStatus||"research"]??3)-(statusRank[b.researchStatus||"research"]??3);
   });
-  const orderedKeys=[...TYPE_ORDER.filter(t=>groups[t]&&groups[t].length), ...(groups.__other&&groups.__other.length?["__other"]:[])];
+  const orderedKeys=planView==="map"?[]:[...TYPE_ORDER.filter(t=>groups[t]&&groups[t].length), ...(groups.__other&&groups.__other.length?["__other"]:[])];
+  if(planView==="map") body+=planMapHTML(list); /* v68 */
   orderedKeys.forEach(k=>{
     const items=sortInGroup(groups[k]);
     const label=k==="__other"?"Other":k;
     body+=`<div class="sec"><h2>${esc(label)}</h2><span class="count">${items.length}</span></div>${items.map(exploreCard).join("")}`;
   });
-  if(!list.length) body+=`<div class="empty"><p>${exploreSearch||statusFilter!=="all"?"Nothing matches — try a different filter.":"Nothing here yet — add ideas as you research!"}</p></div>`;
+  if(!list.length&&planView!=="map") body+=`<div class="empty"><p>${exploreSearch||statusFilter!=="all"?"Nothing matches — try a different filter.":"Nothing here yet — add ideas as you research!"}</p></div>`;
   body+=`<button class="addbtn" data-add="explore">${svg(I.plus,16)} Add place / idea</button>`;
   return band({back:true,eyebrow:"Research & ideas",title:"Planning",icon:I.explore,grad:"linear-gradient(135deg,#0E2A45,#2C5C7A)"})+`<div class="body">${body}</div></div>`;
 }
@@ -4280,6 +4312,7 @@ function setupDelegation(){
     const df=t.closest("[data-dfilter]"); if(df){ filters.dining=df.dataset.dfilter; render(); return; }
     const ec=t.closest("[data-ecity]"); if(ec){ filters.exploreCity=ec.dataset.ecity; render(); return; }
     const et=t.closest("[data-etype]"); if(et){ filters.exploreType=et.dataset.etype; render(); return; }
+    const pv=t.closest("[data-pview]"); if(pv){ if(planView!==pv.dataset.pview){ planView=pv.dataset.pview; render(); } return; }
     const es=t.closest("[data-estatus]"); if(es){ filters.exploreStatus=es.dataset.estatus; render(); return; }
     const td=t.closest("[data-trip-del]"); if(td){ delTrip(td.dataset.tripDel,td); return; }
 
@@ -6740,6 +6773,7 @@ function libTripMapHTML(t){
 function libTripAfterRender(){
   if(document.getElementById("libTMap")) libInitTripMap();
   else if(libTMapObj){ try{libTMapObj.remove()}catch(e){} libTMapObj=null; }
+  try{ tripMapsAfter(); }catch(e){} /* v68 */
 }
 async function libInitTripMap(){
   const box=document.getElementById("libTMap"), t=data; if(!box||!t) return;
@@ -6759,6 +6793,157 @@ async function libInitTripMap(){
   m.on("moveend zoomend",()=>{ try{ libUI.tmapView={tid:t.id,c:m.getCenter(),z:m.getZoom()}; }catch(e){} });
   if(touch) box.insertAdjacentHTML("beforeend",`<div class="rmap-hint">Two fingers to move · tap a place</div>`);
   setTimeout(()=>{ try{ m.invalidateSize(); libCluster(m,tItems); }catch(e){} },60);
+}
+/* ---------- v68: a map on every trip's home, and Planning's List | Map ----------
+   Places are found from their address or town with OpenStreetMap's Nominatim (one request per
+   1.1 s, results cached on this phone, never written into the trip). An item that carries its own
+   lat/lng (for example from an import file) is used as is. Searches are kept within about 170 km of
+   the item's leg (or the trip), so a "Le Carbet" can't land in France. */
+var GEO_KEY="travel-app-geo-v1", geoMem=null, geoQ=[], geoRunning=false, geoLast=0, geoDown=0;
+var tripMapObj=null, planMapObj=null, planView="list", planMapIds=[], tripMapViews={}, planMapViews={}, planMapTimer=null;
+function geoDB(){ if(!geoMem){ try{ geoMem=JSON.parse(localStorage.getItem(GEO_KEY)||"{}")||{}; }catch(e){ geoMem={}; } } return geoMem; }
+function geoPersist(){ try{ localStorage.setItem(GEO_KEY,JSON.stringify(geoMem||{})); }catch(e){} }
+function geoLL(o){ if(!o) return null; const a=parseFloat(o.lat), b=parseFloat(o.lng);
+  return (o.lat!==""&&o.lng!==""&&isFinite(a)&&isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180&&!(a===0&&b===0))?[a,b]:null; }
+function geoNorm(s){ return String(s==null?"":s).replace(/\s+/g," ").trim(); }
+function geoUniq(a){ const s=new Set(); return a.map(geoNorm).filter(q=>{ const k=q.toLowerCase(); if(!q||s.has(k)) return false; s.add(k); return true; }); }
+function geoLookup(q,box){
+  q=geoNorm(q); if(!q) return Promise.resolve(null);
+  const key=q.toLowerCase()+(box?"|"+box.map(x=>x.toFixed(1)).join(","):""), hit=geoDB()[key];
+  if(hit&&hit.ll) return Promise.resolve(hit.ll);
+  if(hit&&hit.miss&&Date.now()-hit.miss<30*864e5) return Promise.resolve(null);
+  if(geoDown&&Date.now()-geoDown<60000) return Promise.resolve(null);
+  return new Promise(res=>{ geoQ.push({q,box,key,res}); geoPump(); });
+}
+async function geoPump(){
+  if(geoRunning) return; geoRunning=true;
+  try{
+    while(geoQ.length){
+      const j=geoQ.shift(), db=geoDB();
+      if(db[j.key]&&db[j.key].ll){ j.res(db[j.key].ll); continue; }
+      if(geoDown&&Date.now()-geoDown<60000){ j.res(null); continue; }
+      const wait=geoLast+1100-Date.now(); if(wait>0) await new Promise(r=>setTimeout(r,wait));
+      geoLast=Date.now(); let ll=null, failed=false;
+      try{
+        let u="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=en&q="+encodeURIComponent(j.q);
+        if(j.box) u+=`&viewbox=${j.box[1]},${j.box[0]},${j.box[3]},${j.box[2]}&bounded=1`;
+        const r=await fetch(u,{headers:{Accept:"application/json"}});
+        if(!r.ok) failed=true; else { const a=await r.json(); if(Array.isArray(a)&&a[0]) ll=geoLL({lat:a[0].lat,lng:a[0].lon}); }
+      }catch(e){ failed=true; }
+      if(failed) geoDown=Date.now(); else { geoDown=0; db[j.key]=ll?{ll}:{miss:Date.now()}; geoPersist(); }
+      j.res(ll);
+    }
+  } finally { geoRunning=false; }
+}
+function geoParts(s){ return geoNorm(s).split(/\s*(?:\/|&|\+|,|\(|\)|\s-\s|\band\b)\s*/i).map(geoNorm).filter(x=>x.length>2); }
+function geoBox(a){ return a?[a[0]-1.5,a[1]-1.8,a[0]+1.5,a[1]+1.8]:null; }
+/* where a leg is: its Library region if it has one, else its name searched together with the trip's title */
+async function geoLegAnchor(t,leg){
+  leg=geoNorm(leg); if(!leg) return null;
+  try{ const x=libTripRegions(t).find(x=>geoNorm(x.c.name).toLowerCase()===leg.toLowerCase()&&libHasLL(x.r)); if(x) return libRegionLL(x.r); }catch(e){}
+  const title=geoNorm(t.trip&&t.trip.title), withT=s=>title&&title.toLowerCase()!==s.toLowerCase()?`${s}, ${title}`:"";
+  for(const q of geoUniq([withT(leg),leg,...geoParts(leg).map(withT)])){ const ll=await geoLookup(q); if(ll) return ll; }
+  return null;
+}
+async function geoTripAnchor(t){
+  try{ const x=libTripRegions(t).find(x=>libHasLL(x.r)); if(x) return libRegionLL(x.r); }catch(e){}
+  for(const c of ((t.trip&&t.trip.cities)||[])){ if(!c||!c.name) continue; const ll=await geoLegAnchor(t,c.name); if(ll) return ll; }
+  return geoLookup(t.trip&&t.trip.title);
+}
+function geoItemName(it){ return geoNorm(it.name||it.title||it.company||it.provider); }
+async function geoFindItem(t,it){
+  const own=geoLL(it); if(own) return own;
+  let a=it.city?await geoLegAnchor(t,it.city):null; if(!a) a=await geoTripAnchor(t);
+  const name=geoItemName(it), town=geoNorm(it.town), addr=geoNorm(it.leadType==="guided"&&it.outfitterAddress?it.outfitterAddress:(it.address||it.location));
+  const qs=a?geoUniq([addr.length>4?addr:"",name&&town?`${name}, ${town}`:"",name,town]):geoUniq([addr.length>8?addr:""]);
+  for(const q of qs){ const ll=await geoLookup(q,geoBox(a)); if(ll) return ll; }
+  return null;
+}
+/* shared map: base pins (Library regions) plus items placed one by one as they're found */
+async function geoPlotMap(o){
+  const box=o.box, t=o.t; if(!box||!t) return null;
+  box.innerHTML=`<div class="libmap-msg">Loading the map…</div>`;
+  try{ await libLoadLeaflet(); }catch(e){ if(document.body.contains(box)) box.innerHTML=`<div class="libmap-msg">The map needs an internet connection.</div>`; return null; }
+  if(!document.body.contains(box)) return null; box.innerHTML="";
+  const touch=libIsTouch(), m=L.map(box,{zoomSnap:0.5,scrollWheelZoom:false,dragging:!touch,tap:false});
+  libBaseTiles(m); if(o.onMap) o.onMap(m);
+  if(touch) box.insertAdjacentHTML("beforeend",`<div class="rmap-hint">Two fingers to move · tap a dot</div>`);
+  const pts=(o.base||[]).slice(); let prog=true, user=false;
+  const v=o.getView();
+  m.on("movestart",()=>{ if(!prog) user=true; });
+  m.on("moveend",()=>{ if(user) o.setView({c:m.getCenter(),z:m.getZoom()}); });
+  const fitAll=()=>{ if(user) return; const ll=pts.map(p=>p.ll); if(!ll.length) return; prog=true;
+    if(ll.length>1) m.fitBounds(ll,{paddingTopLeft:[30,30],paddingBottomRight:[110,30],maxZoom:14,animate:false}); else m.setView(ll[0],12,{animate:false});
+    setTimeout(()=>{ prog=false; },700); };
+  if(v){ m.setView(v.c,v.z); user=true; } else if(pts.length) fitAll(); else m.setView([20,0],2);
+  setTimeout(()=>{ prog=false; try{ m.invalidateSize(); }catch(e){} },700);
+  const cl=libCluster(m,()=>pts);
+  const items=o.items||[], n=items.length; let done=0, miss=0, viewed=!!v||pts.length>0;
+  if(o.say) o.say(0,n,0);
+  if(!viewed&&!items.some(x=>geoLL(x.it))){ const a=await geoTripAnchor(t); if(!document.body.contains(box)) return m; if(a&&!user&&!pts.length){ prog=true; m.setView(a,10,{animate:false}); setTimeout(()=>{prog=false},700); } }
+  for(const x of items){
+    if(!document.body.contains(box)) return m;
+    const ll=await geoFindItem(t,x.it);
+    if(!document.body.contains(box)) return m;
+    done++; if(ll){ pts.push({ll,name:geoItemName(x.it),cls:x.cls,rank:x.rank||0,click:x.click}); try{ cl.draw(); }catch(e){} if(pts.length<=2||done%15===0) fitAll(); } else miss++;
+    if(o.say) o.say(done,n,miss);
+  }
+  fitAll(); try{ cl.draw(); }catch(e){}
+  return m;
+}
+function geoSayHTML(done,n,miss){ return done<n?`<span class="gm-busy">Finding places on the map… ${done} of ${n}</span>`:(miss?`<span>${miss} not found on the map (no address or town)</span>`:""); }
+/* trip home map: Library regions as leg dots, plus every stay, activity and meal */
+function tripMapEntries(t){
+  const out=[], nm=it=>it&&geoItemName(it);
+  (t.hotels||[]).forEach(h=>{ if(nm(h)) out.push({it:h,kind:"hotel",cls:"tm-stay",rank:1}); });
+  (t.activities||[]).forEach(a=>{ if(nm(a)) out.push({it:a,kind:"activity",cls:"tm-act",rank:2}); });
+  (t.dining||[]).forEach(d=>{ if(nm(d)) out.push({it:d,kind:"dining",cls:"tm-meal",rank:3}); });
+  out.forEach(x=>{ x.click=()=>openForm(x.kind,x.it.id); });
+  return out;
+}
+function tripMapHTML(t){
+  if(!t||!t.trip) return "";
+  const legs=(t.trip.cities||[]).some(c=>c&&c.name), ents=tripMapEntries(t);
+  if(!legs&&!ents.length) return ""; /* nothing to place yet */
+  const has=k=>ents.some(x=>x.kind===k);
+  const keys=[has("hotel")?`<span><i class="k-stay"></i>Stays</span>`:"",has("activity")?`<span><i class="k-act"></i>Activities</span>`:"",has("dining")?`<span><i class="k-meal"></i>Meals</span>`:""].filter(Boolean).join("");
+  return `<div class="card pmapcard tmapcard"><div id="tripMap" class="pmap" role="application" aria-label="Map of this trip"></div>
+    <p class="pmap-key">${keys}${ents.length?`<span>Tap a dot to open it</span>`:`<span>Stays, activities and meals show here once you add them</span>`}<span id="tripMapSay"></span></p></div>`;
+}
+function tripInitMap(){
+  const box=document.getElementById("tripMap"), t=data; if(!box||!t) return;
+  if(tripMapObj){ try{tripMapObj.remove()}catch(e){} tripMapObj=null; }
+  let base=[]; try{ base=libTripRegions(t).filter(x=>libHasLL(x.r)).map((x,i)=>({ll:libRegionLL(x.r),name:x.c.name||x.r.name||"",cls:`lc-${libLegCol(x.c)} tm-leg`,rank:0,click:()=>libAct("tripregion",`${t.id}|${x.p.id}|${x.r.id}`)})); }catch(e){}
+  const tid=t.id;
+  geoPlotMap({box,t,base,items:tripMapEntries(t),onMap:m=>{ tripMapObj=m; },
+    getView:()=>tripMapViews[tid], setView:v=>{ tripMapViews[tid]=v; },
+    say:(d,n,x)=>{ const s=document.getElementById("tripMapSay"); if(s) s.innerHTML=geoSayHTML(d,n,x); }});
+}
+/* Planning's map: the cards the filters show, colored by Idea / Shortlist / Booked */
+function planMapHTML(list){
+  planMapIds=list.map(e=>e.id);
+  const has=s=>list.some(e=>(e.researchStatus||"research")===s);
+  const keys=EXPLORE_STATUS.filter(has).map(s=>`<span><i class="k-${s}"></i>${STATUS_LABEL[s]}</span>`).join("");
+  return `<div class="card pmapcard planmapcard"><div id="planMap" class="pmap" role="application" aria-label="Map of these Planning cards"></div>
+    <p class="pmap-key">${list.length?`${keys}<span>Tap a dot to open its card</span>`:`<span>No cards match these filters</span>`}<span id="planMapSay"></span></p></div>`;
+}
+function planInitMap(){
+  const box=document.getElementById("planMap"), t=data; if(!box||!t) return;
+  if(planMapObj){ try{planMapObj.remove()}catch(e){} planMapObj=null; }
+  const ids=planMapIds.slice(), key=t.id+"|"+ids.join(","), cards=ids.map(id=>(t.explore||[]).find(e=>e&&e.id===id)).filter(Boolean);
+  const items=cards.map(e=>{ const s=e.researchStatus||"research"; return {it:e,cls:`pc-${s}`,rank:s==="booked"?1:s==="shortlist"?2:3,click:()=>openForm("explore",e.id)}; });
+  geoPlotMap({box,t,base:[],items,onMap:m=>{ planMapObj=m; },
+    getView:()=>planMapViews[key], setView:v=>{ planMapViews[key]=v; },
+    say:(d,n,x)=>{ const s=document.getElementById("planMapSay"); if(s) s.innerHTML=geoSayHTML(d,n,x); }});
+}
+function tripMapsAfter(){
+  if(document.getElementById("tripMap")) tripInitMap();
+  else if(tripMapObj&&!document.body.contains(tripMapObj._container)){ try{tripMapObj.remove()}catch(e){} tripMapObj=null; }
+  const sel=document.getElementById("planTypeSel");
+  if(sel) sel.onchange=()=>{ filters.exploreType=sel.value; refreshResults(); };
+  clearTimeout(planMapTimer);
+  if(document.getElementById("planMap")) planMapTimer=setTimeout(planInitMap,250); /* waits for typing in search to settle */
+  else if(planMapObj&&!document.body.contains(planMapObj._container)){ try{planMapObj.remove()}catch(e){} planMapObj=null; }
 }
 function libOpenTripRegions(tid){
   const t=app.trips.find(x=>x.id===tid); if(!t) return;
