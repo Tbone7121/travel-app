@@ -233,6 +233,25 @@
   .rsb.tstat.draft.active{background:var(--purple-soft);border-color:var(--purple);color:var(--purple-ink)}
   .rsb.tstat.upcoming.active{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-ink)}
   .lookups{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+  .rvlist{margin-top:9px;border-top:1px solid var(--line)}
+  .rvrow{display:flex;align-items:center;gap:8px;min-height:30px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font:400 14px "Inter"}
+  .rvrow:last-child{border-bottom:none}
+  .rv-site{flex:1;min-width:0;color:var(--blue-ink,#185FA5);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rv-sc{width:58px;text-align:right;font-weight:700;display:inline-flex;align-items:center;justify-content:flex-end;gap:3px}
+  .rv-sc .stars{color:var(--amber);display:inline-flex}
+  .rv-n{width:96px;text-align:right;color:var(--muted);font-size:13px}
+  .rv-ch{width:14px;text-align:right;color:var(--muted)}
+  .rv-blank{color:var(--line-2);font-weight:400}
+  .rvf{border:1px solid var(--line);border-radius:12px;padding:4px 10px;margin-top:4px}
+  .rvfrow{padding:8px 0;border-top:1px solid var(--line)}
+  .rvfrow:first-child{border-top:none}
+  .info span{overflow-wrap:anywhere;min-width:0}
+  .rvfh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .rvfh b{font:700 14px "Inter";color:var(--navy)}
+  .rvfh a{font:600 12.5px "Inter";color:var(--blue-ink,#185FA5);text-decoration:none;padding:6px 0}
+  .rvfg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .rvfg input{width:100%;min-width:0}
+  .rvfg .rvfurl{grid-column:1 / -1}
   .lookup{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font:600 12px "Inter";text-decoration:none}
   .lookup:hover{background:#F1EDE3}
   .mdrline{margin-top:8px}.mdrline .mdrstars{font-size:20px;letter-spacing:2px;line-height:1}
@@ -3618,7 +3637,7 @@ function renderTrips(){
     </div>`;
 }
 
-const APP_VERSION="v69", DOCS_UPDATED="December 26, 2026";
+const APP_VERSION="v70", DOCS_UPDATED="December 26, 2026";
 function renderDocs(){
   const h=(t)=>`<div class="sec" style="margin:22px 2px 8px"><h2 style="font-size:17px">${t}</h2></div>`;
   const p=(html)=>`<p style="font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px">${html}</p>`;
@@ -3669,6 +3688,7 @@ function renderDocs(){
     ${p(`Open any stay, activity, meal or Planning card and use <b>After</b> at the bottom of the form: your own stars and impressions, separate from Google and Must Do, saved with the date. They show on the card, and on the Library item it came from. For a booked Planning card, add them on the itinerary copy.`)}
     ${h("Planning labels")}
     ${p(`Planning cards are <b>Idea</b>, <b>Shortlist</b> or <b>Booked</b>. Types include <b>On the water</b> (kayaks, paddle boards, boat rentals, charters, sailing, whale and dolphin trips) and <b>Fishing</b> (any kind); cards that said Cruise / Boat Trip or Fishing Charter changed over by themselves. The type buttons and the sections below them run A to Z. While you scroll, the search box and the Idea / Shortlist / Booked buttons stay at the top; the leg and type rows scroll away with the list.`)}
+    ${p(`<b>Review sites:</b> Planning cards, stays, activities and meals list the same review sites every time: TripAdvisor and Google, plus Booking.com on stays. Each line shows the score and number of reviews, or dashes when none are saved yet. Tap a site’s name to open it (its page for the place if a link is saved, otherwise a search) to read reviews and see photos. To fill one in, open the card and type the score and number of reviews under Review sites. Booking a Planning card brings its ratings along.`)}
     ${p(`<b>In short and Town:</b> a Planning card can carry a one-line summary in bold under its name (“Sandy swim beach · calm · busy weekends”) and the town it’s actually in, shown with a pin. Fill them in on the card’s form under <b>In short</b> and <b>Town</b>. When a trip has only one leg, cards don’t repeat the leg’s name; with several legs, cards show “Town · Leg”. Search also looks in both.`)}
     ${h("Recipes, grocery lists, food shops and car rentals")}
     ${p(`Planning also holds what you cook and where you shop. <b>Meal to make</b> cards are recipes, <b>Grocery list</b> cards are shopping lists, and <b>Trip Tip</b> cards are practical notes: all three show their full text without tapping, with no ratings or Book it button. <b>Market / Food shop</b> is for markets, fish landings, bakeries and supermarkets. <b>Car rental</b> cards are rental companies you're weighing: when you book one, tap <b>Book it</b> and it goes to <b>Ground transport</b> as a rental car. Notes on every Planning card keep their line breaks.`)}
@@ -4080,7 +4100,7 @@ function renderHotels(){
       <div class="ci">${dateBox("Check-in",h.checkIn,h.checkInTime)}${dateBox("Check-out",h.checkOut,h.checkOutTime)}</div>
       ${conf?`<div class="conflist"><div class="lbl">Confirmation numbers</div>${conf}</div>`:""}
       ${h.address?`<div class="meta">${svg(I.pin,16)}<span>${esc(h.address)}</span></div>`:""}
-      ${pubRatingBlock(h)}
+      ${rvBlock(h,true)}
       ${(h.phone||h.email||h.website)?`<div class="linkrow">${h.phone?`<a href="tel:${esc(h.phone)}">${svg(I.phone,16)}Call</a>`:""}${h.email?`<a href="mailto:${esc(h.email)}">${svg(I.globe,16)}Email</a>`:""}${h.website?`<a href="${esc(h.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a>`:""}</div>`:""}
       ${h.notes?`<div class="info ${col==='amber'?'amber':col==='green'?'green':col==='blue'?'blue':''}">${svg(I.info,16)}<span>${esc(h.notes)}</span></div>`:""}</div></div>`;
   }).join("");
@@ -4098,7 +4118,7 @@ function renderActivities(){
         <div class="hotelname" style="font-size:20px;flex:1;min-width:0">${esc(a.name)}</div>
         ${a.city?`<span class="citypill ${col}" style="flex:none"><span class="dot"></span><span class="lbl">${esc(a.city)}</span></span>`:""}</div>
       ${a.type?`<div class="tagrow"><span class="ftag type">${esc(a.type)}</span></div>`:""}
-      ${pubRatingBlock(a)}
+      ${rvBlock(a,false)}
       ${(a.date||a.time)?`<div class="meta">${svg(I.clock,16)}<span>${esc(fmtMid(a.date))}${a.time?` · ${esc(a.time)}`:""}</span></div>`:""}
       ${a.duration?`<div class="meta">${svg(I.clock,16)}<span>${esc(a.duration)}</span></div>`:""}
       ${a.location?`<div class="meta">${svg(I.pin,16)}<span>${esc(a.location)}</span></div>`:""}
@@ -4129,7 +4149,7 @@ function diningCard(d){const col=cityColor(d.city),confirmed=d.status==="confirm
   return `<div class="card stripe ${col} tap" data-edit="dining:${d.id}"><div class="cardpad">
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px">${d.city?`<span class="citypill ${col}" style="font-size:11.5px"><span class="dot"></span><span class="lbl" style="padding:4px 10px">${esc(d.city)}</span></span>`:""}${confirmed?`<span class="badge green">${svg(I.check,13)}Confirmed</span>`:`<span class="badge purple">${svg(I.sparkle,13)}Suggested</span>`}</div>
     <div><div class="hotelname" style="font-size:20px">${esc(d.name||"Unnamed restaurant")}</div><div class="hotelbrand">${esc(d.cuisine||"")}${d.price?` · <span class="price">${esc(d.price)}</span>`:""}</div></div>
-    ${pubRatingBlock(d)}
+    ${rvBlock(d,false)}
     ${(d.date||d.time)?`<div class="meta">${svg(I.clock,16)}<span>${esc(fmtMid(d.date))}${d.time?` · ${esc(d.time)}`:""}</span></div>`:""}
     ${d.address?`<div class="meta">${svg(I.pin,16)}<span>${esc(d.address)}</span></div>`:""}
     ${d.confirmation?`<div class="conf"><span class="k">Confirmation:</span><span class="v" style="font-size:13px">${esc(d.confirmation)}</span></div>`:""}
@@ -4209,16 +4229,67 @@ function renderExplore(){
   body+=`<button class="addbtn" data-add="explore">${svg(I.plus,16)} Add place / idea</button>`;
   return band({back:true,eyebrow:"Research & ideas",title:"Planning",icon:I.explore,grad:"linear-gradient(135deg,#0E2A45,#2C5C7A)"})+`<div class="body">${body}</div></div>`;
 }
-// Public-rating display block for cards: line 1 "{count} {source} reviews", line 2 ★ {rating}.
-// Mirrors the Planning card layout so dining/hotel/activity cards match.
-function pubRatingBlock(item){
-  if(!item.rating) return "";
-  const revCount=String(item.reviews||"").replace(/\s*reviews\s*$/i,"").trim();
-  const revText=revCount?`${esc(revCount)}${item.ratingSource?` ${esc(item.ratingSource)}`:""} reviews`:(item.ratingSource?`${esc(item.ratingSource)} reviews`:"");
-  return `<div class="ratingrow" style="justify-content:flex-end"><div class="rate-col rate-right">
-    ${revText?`<div class="rate-lbl">${revText}</div>`:""}
-    <div class="rate-val"><span class="stars">${svgF(I.star,15)}</span><span class="rating">${esc(item.rating)}</span></div>
-  </div></div>`;
+/* v70: review sites. Every card shows the same sites (TripAdvisor, Google, plus Booking.com on stays);
+   blank ones still link to that site's search. Stored as item.ratings [{site, score, reviews, url}];
+   the old single rating/reviews/ratingSource still shows under its site until the item is saved. */
+const RV_BASE=["TripAdvisor","Google"], RV_STAY="Booking.com";
+function rvSite(s){ s=String(s||"").trim(); if(/trip\s*advisor/i.test(s)) return "TripAdvisor"; if(/google/i.test(s)) return "Google"; if(/booking/i.test(s)) return "Booking.com"; if(/yelp/i.test(s)) return "Yelp"; return s; }
+function rvIsStay(kind,it){ return kind==="hotel"||(kind==="explore"&&bookAsDefault(it&&it.type)==="hotel"); }
+function rvSearchUrl(site,it){
+  const q=encodeURIComponent([it&&it.name,it&&(it.town||it.city)].filter(Boolean).join(" "));
+  if(site==="TripAdvisor") return "https://www.tripadvisor.com/Search?q="+q;
+  if(site==="Google") return "https://www.google.com/maps/search/?api=1&query="+q;
+  if(site==="Booking.com") return "https://www.booking.com/searchresults.html?ss="+q;
+  if(site==="Yelp") return "https://www.yelp.com/search?find_desc="+q;
+  return "https://www.google.com/search?q="+encodeURIComponent(site+" ")+q;
+}
+function rvStored(it){ // what's on file, by site (new list first, then the old single rating)
+  const m=new Map();
+  (Array.isArray(it&&it.ratings)?it.ratings:[]).forEach(r=>{ if(!r) return; const s=rvSite(r.site); if(!s||m.has(s)) return;
+    m.set(s,{site:s,score:String(r.score||r.rating||"").trim(),reviews:String(r.reviews||"").replace(/\s*reviews\s*$/i,"").trim(),url:String(r.url||"").trim()}); });
+  if(it&&String(it.rating||"").trim()){ const s=rvSite(it.ratingSource||"Google")||"Google"; if(!m.has(s)) m.set(s,{site:s,score:String(it.rating).trim(),reviews:String(it.reviews||"").replace(/\s*reviews\s*$/i,"").trim(),url:""}); }
+  return m;
+}
+function rvRows(it,stay){
+  const m=rvStored(it), sites=[...RV_BASE,...(stay?[RV_STAY]:[])];
+  [...m.keys()].forEach(s=>{ if(!sites.includes(s)) sites.push(s); });
+  return sites.map(s=>{ const r=m.get(s)||{site:s,score:"",reviews:"",url:""}; return {...r,href:/^https?:\/\//i.test(r.url)?r.url:rvSearchUrl(s,it)}; });
+}
+function rvListForSave(it){ return [...rvStored(it).values()].filter(r=>r.score||r.reviews||r.url); }
+function rvPrint(it){ const l=rvListForSave(it).filter(r=>r.score); return l.length?"Ratings: "+l.map(r=>`${esc(r.site)} ${esc(r.score)}${r.reviews?" ("+esc(r.reviews)+" reviews)":""}`).join(" · "):""; }
+function rvBlock(it,stay){
+  if(!it||!it.name) return "";
+  return `<div class="rvlist">${rvRows(it,stay).map(r=>{
+    const star=r.site!=="Booking.com";
+    const sc=r.score?`${star?`<span class="stars">${svgF(I.star,13)}</span>`:""}${esc(r.score)}`:`<span class="rv-blank">—</span>`;
+    const n=r.reviews?`${esc(r.reviews)} review${r.reviews==="1"?"":"s"}`:`<span class="rv-blank">—</span>`;
+    return `<a class="rvrow" data-lookup href="${esc(r.href)}" target="_blank" rel="noopener"><span class="rv-site">${esc(r.site)}</span><span class="rv-sc">${sc}</span><span class="rv-n">${n}</span><span class="rv-ch">›</span></a>`;
+  }).join("")}</div>`;
+}
+function rvFieldHTML(kind,obj){
+  const stay=rvIsStay(kind,obj), rows=rvRows(obj,true);
+  return `<div class="fld" id="rvFld" data-rvkind="${kind}"><span class="lab">Review sites</span><span style="font-size:12px;color:var(--muted);margin-top:-3px">Tap a site to look it up, then type in its score and number of reviews. Paste the page's link to go straight there.</span><div class="rvf">${rows.map(r=>{
+    const stayOnly=r.site===RV_STAY&&!rvStored(obj).has(RV_STAY);
+    return `<div class="rvfrow" data-rvsite="${esc(r.site)}"${stayOnly?` data-rvstay="1"`:""}${stayOnly&&!stay?` hidden`:""}>
+      <div class="rvfh"><b>${esc(r.site)}</b><a data-rvlink href="${esc(r.href)}" target="_blank" rel="noopener">Open ${esc(r.site)} ›</a></div>
+      <div class="rvfg"><input data-rk="score" inputmode="decimal" placeholder="Score" value="${esc(r.score)}" aria-label="${esc(r.site)} score"><input data-rk="reviews" inputmode="numeric" placeholder="Reviews" value="${esc(r.reviews)}" aria-label="${esc(r.site)} number of reviews"><input class="rvfurl" data-rk="url" type="url" placeholder="Link to its page (optional)" value="${esc(r.url)}" aria-label="${esc(r.site)} link"></div></div>`;
+  }).join("")}</div></div>`;
+}
+function rvReadForm(){
+  const f=document.getElementById("rvFld"); if(!f) return null;
+  return [...f.querySelectorAll(".rvfrow")].filter(r=>!r.hidden).map(r=>({site:r.dataset.rvsite,score:r.querySelector('[data-rk=score]').value.trim(),reviews:r.querySelector('[data-rk=reviews]').value.trim().replace(/\s*reviews\s*$/i,""),url:r.querySelector('[data-rk=url]').value.trim()})).filter(x=>x.score||x.reviews||x.url);
+}
+function rvWireForm(){
+  const f=document.getElementById("rvFld"); if(!f) return;
+  const ff=document.getElementById("formFields");
+  const refresh=()=>{
+    const nm=(ff.querySelector('[data-k="name"]')||{}).value||"", tw=(ff.querySelector('[data-k="town"]')||{}).value||"", cy=(ff.querySelector('[data-k="city"]')||{}).value||"";
+    const it={name:nm.trim(),town:tw.trim(),city:cy.trim()};
+    f.querySelectorAll(".rvfrow").forEach(r=>{ const u=r.querySelector('[data-rk=url]').value.trim(); r.querySelector("[data-rvlink]").href=/^https?:\/\//i.test(u)?u:rvSearchUrl(r.dataset.rvsite,it); });
+    const ty=ff.querySelector('[data-k="type"]');
+    if(f.dataset.rvkind==="explore"&&ty){ const stay=bookAsDefault(ty.value)==="hotel"; f.querySelectorAll('[data-rvstay]').forEach(r=>r.hidden=!stay); }
+  };
+  ff.addEventListener("input",refresh); ff.addEventListener("change",refresh);
 }
 function lookupLinks(name,city){
   const q=encodeURIComponent([name,city].filter(Boolean).join(" "));
@@ -4251,7 +4322,7 @@ function exploreCard(e){
     <div class="rate-val"><span class="stars">${svgF(I.star,15)}</span><span class="rating">${esc(e.rating)}</span></div>
   </div>`:"";
   const isList=planIsListType(e.type); /* v65 */
-  const ratingRow=isList?"":`<div class="ratingrow">${mdBlock}${pubBlock}</div>`;
+  const ratingRow=isList?"":`<div class="ratingrow">${mdBlock}</div>${rvBlock(e,bookAsDefault(e.type)==="hotel")}`; /* v70: every review site, each a link */
   const outfitter=e.outfitterName?`<div class="outfitter">
     <div class="olbl">Outfitter / Guide</div>
     <div class="onm">${esc(e.outfitterName)}</div>
@@ -4388,6 +4459,7 @@ function syncCopyToExplore(ex, copy){
   const conf=copy.confirmation||(Array.isArray(copy.confirmations)&&copy.confirmations[0]&&copy.confirmations[0].number);
   if(conf) ex.outfitterConfirmation=conf;
   if(copy.after) ex.after=clone(copy.after);
+  if(Array.isArray(copy.ratings)){ ex.ratings=clone(copy.ratings); ex.rating=""; ex.reviews=""; ex.ratingSource=""; } /* v70 */
   // Fold everything useful into details so nothing is lost.
   const bits=[];
   if(copy.notes) bits.push(copy.notes);
@@ -4447,6 +4519,7 @@ function bookItActivity(e){
       } else if(kind==="transfer"){
         data.transfers.push({id:uid(),fromExplore:src.id,mode:"",provider:src.name||"",fromCity:"",toCity:"",city:src.city||"",date:src.plannedDate||"",time:src.plannedTime||"",cost:"",confirmation:"",notes:src.details||""});
       }
+      if(["activity","dining","hotel"].includes(kind)){ const col={activity:"activities",dining:"dining",hotel:"hotels"}[kind]; const cp=data[col][data[col].length-1]; const rv=rvListForSave(src); if(cp&&rv.length) cp.ratings=clone(rv); } /* v70 */
       src.researchStatus="booked";
       save();
       const secName={activity:"Activities",dining:"Dining",hotel:"Stays",rental:"Ground transport",transfer:"Ground transport"}[kind]||"the itinerary";
@@ -4592,9 +4665,7 @@ const SCHEMA={
     {k:"phone",l:"Phone"},{k:"email",l:"Email",t:"email",ph:"host@example.com"},{k:"website",l:"Website URL",ph:"https://"},{k:"notes",l:"Notes",t:"textarea"},
     {k:"researchDivider",l:"Reviews & source",t:"divider"},
     {k:"mustDoRating",l:"Must Do Rating",t:"mustdo"},
-    {k:"ratingSource",l:"Rating source",t:"select",opts:[["","— Select —"],["Google","Google"],["Google Maps","Google Maps"],["TripAdvisor","TripAdvisor"],["Yelp","Yelp"],["Other","Other"]]},
-    {k:"rating",l:"Public rating",ph:"4.7"},{k:"reviews",l:"Number of reviews (count only)",ph:"656"},
-    {k:"lookupLinks",l:"",t:"lookups"}]},
+    {k:"ratings",l:"Review sites",t:"ratings"}]},
   activity:{title:"Activity",fields:[
     {k:"name",l:"Activity"},
     {k:"type",l:"Type",t:"select",opts:TYPE_OPTS},
@@ -4604,9 +4675,7 @@ const SCHEMA={
     {k:"email",l:"Email",t:"email",ph:"booking@example.com"},{k:"website",l:"Website URL",ph:"https://"},{k:"notes",l:"Notes",t:"textarea"},
     {k:"researchDivider",l:"Reviews & source",t:"divider"},
     {k:"mustDoRating",l:"Must Do Rating",t:"mustdo"},
-    {k:"ratingSource",l:"Rating source",t:"select",opts:[["","— Select —"],["Google","Google"],["Google Maps","Google Maps"],["TripAdvisor","TripAdvisor"],["Yelp","Yelp"],["Other","Other"]]},
-    {k:"rating",l:"Public rating",ph:"4.7"},{k:"reviews",l:"Number of reviews (count only)",ph:"656"},
-    {k:"lookupLinks",l:"",t:"lookups"}]},
+    {k:"ratings",l:"Review sites",t:"ratings"}]},
   dining:{title:"Restaurant",fields:[
     {k:"name",l:"Restaurant"},{k:"status",l:"Status",t:"select",opts:[["confirmed","Confirmed reservation"],["suggested","Suggested"]]},
     {k:"city",l:"Leg",t:"citypick"},{k:"cuisine",l:"Cuisine"},{k:"price",l:"Price",ph:"€€€"},{k:"date",l:"Date",t:"date"},{k:"time",l:"Time",t:"time"},
@@ -4614,9 +4683,7 @@ const SCHEMA={
     {k:"address",l:"Address",t:"textarea-sm"},{k:"confirmation",l:"Confirmation"},{k:"email",l:"Email",t:"email",ph:"reservations@example.com"},{k:"notes",l:"Notes",t:"textarea"},
     {k:"researchDivider",l:"Reviews & source",t:"divider"},
     {k:"mustDoRating",l:"Must Do Rating",t:"mustdo"},
-    {k:"ratingSource",l:"Rating source",t:"select",opts:[["","— Select —"],["Google","Google"],["Google Maps","Google Maps"],["TripAdvisor","TripAdvisor"],["Yelp","Yelp"],["Other","Other"]]},
-    {k:"rating",l:"Public rating",ph:"4.7"},{k:"reviews",l:"Number of reviews (count only)",ph:"656"},
-    {k:"lookupLinks",l:"",t:"lookups"}]},
+    {k:"ratings",l:"Review sites",t:"ratings"}]},
   explore:{title:"Place / Idea",fields:[
     {k:"researchStatus",l:"Status",t:"statusbtns"},
     {k:"name",l:"Name"},
@@ -4637,9 +4704,7 @@ const SCHEMA={
     {k:"outfitterConfirmation",l:"Confirmation"},
     {k:"researchDivider2",l:"Reviews & source",t:"divider"},
     {k:"source",l:"Source / where you found it",ph:"NYT article, Monique's suggestion, Instagram…"},
-    {k:"ratingSource",l:"Rating source",t:"select",opts:[["","— Select —"],["Google","Google"],["Google Maps","Google Maps"],["TripAdvisor","TripAdvisor"],["Yelp","Yelp"],["Other","Other"]]},
-    {k:"rating",l:"Public rating",ph:"4.7"},{k:"reviews",l:"Number of reviews (count only)",ph:"656"},
-    {k:"lookupLinks",l:"",t:"lookups"},
+    {k:"ratings",l:"Review sites",t:"ratings"},
     {k:"details",l:"Notes",t:"textarea"}]},
   emergency:{title:"Emergency contact",fields:[{k:"label",l:"Label"},{k:"number",l:"Number"},{k:"email",l:"Email",t:"email",ph:"(optional)"},{k:"note",l:"Note"}]}
 };
@@ -4720,6 +4785,7 @@ function openForm(kind,id,arg){
     }
   }
   wireRepeats();
+  rvWireForm(); /* v70 */
   // Live-refresh the Google/TripAdvisor/Maps/Yelp lookup buttons as the name or city
   // is typed, so they work on brand-new items without needing a save first.
   const lf=$("#lookupField");
@@ -4740,6 +4806,7 @@ function openForm(kind,id,arg){
 function fieldHTML(f,obj){
   const v=obj[f.k];
   if(f.t==="after")return libAfterFieldHTML(v);
+  if(f.t==="ratings")return rvFieldHTML(editKind,obj);
   if(f.t==="cities")return `<div class="fld"><span class="lab">Legs</span><span style="font-size:12px;color:var(--muted);margin-top:-3px">Each place you stay, in trip order: a city or a region.</span><div class="repeat" id="citiesRepeat">${(v||[]).map(cityRow).join("")}<button type="button" class="add" data-addrow="city">+ Add leg</button></div>${libTripDetailsLib(app.trips.find(x=>x.id===app.activeTripId))}</div>`;
   if(f.t==="confs")return `<div class="fld"><span class="lab">Confirmation numbers</span><div class="repeat" id="confsRepeat">${(v||[]).map(confRow).join("")}<button type="button" class="add" data-addrow="conf">+ Add confirmation</button></div></div>`;
   if(f.t==="check")return `<div class="fld"><label class="chk"><input type="checkbox" data-k="${f.k}" ${v?"checked":""}> ${f.l}</label></div>`;
@@ -4895,6 +4962,7 @@ function readForm(){
   const o={}; $("#formFields").querySelectorAll("[data-k]").forEach(el=>o[el.dataset.k]=el.type==="checkbox"?el.checked:el.value.trim());
   const cr=$("#citiesRepeat"); if(cr)o.cities=[...cr.querySelectorAll(".cityrow")].map(r=>{const c={name:r.querySelector('[data-ck=name]').value.trim(),range:r.querySelector('[data-ck=range]').value.trim(),color:r.querySelector('[data-ck=color]').value};const pi=r.querySelector('[data-ck=pid]'),ri=r.querySelector('[data-ck=rid]');if(pi&&pi.value)c.possibilityId=pi.value;if(ri&&ri.value)c.regionId=ri.value;return c;}).filter(c=>c.name);
   if(document.getElementById("afterFld")) o.after=libReadAfter();
+  { const rv=rvReadForm(); if(rv){ o.ratings=rv; o.rating=""; o.reviews=""; o.ratingSource=""; } } /* v70 */
   const fr=$("#confsRepeat"); if(fr)o.confirmations=[...fr.querySelectorAll(".confrowf")].map(r=>({label:r.querySelector('[data-fk=label]').value.trim(),number:r.querySelector('[data-fk=number]').value.trim()})).filter(c=>c.number||c.label);
   return o;
 }
@@ -5061,7 +5129,7 @@ function doPrint(){const d=data,p=[];
       h.address?esc(h.address):"",
       h.phone?`Phone: ${esc(h.phone)}`:"",
       (h.confirmations||[]).length?h.confirmations.map(c=>esc(c.label)+": "+esc(c.number)).join(" · "):"",
-      h.rating?`Rating: ${esc(h.rating)}${h.reviews?" ("+esc(h.reviews)+(h.ratingSource?" "+esc(h.ratingSource):"")+" reviews)":""}`:"",
+      rvPrint(h),
       h.notes?esc(h.notes):""]}));
   d.activities.forEach(a=>ev.push({date:a.date,time:a.time,kind:"activity",label:"Activity",
     title:a.name||"",
@@ -5069,7 +5137,7 @@ function doPrint(){const d=data,p=[];
       a.time?`Time: ${esc(a.time)}`:"",
       a.location?esc(a.location):"",
       a.confirmation?`Confirmation: ${esc(a.confirmation)}`:"",
-      a.rating?`Rating: ${esc(a.rating)}${a.reviews?" ("+esc(a.reviews)+(a.ratingSource?" "+esc(a.ratingSource):"")+" reviews)":""}`:"",
+      rvPrint(a),
       a.notes?esc(a.notes):""]}));
   d.dining.filter(x=>x.date).forEach(x=>ev.push({date:x.date,time:x.time,kind:"dining",label:"Dining",
     title:x.name||"",
@@ -5077,7 +5145,7 @@ function doPrint(){const d=data,p=[];
       x.time?`Time: ${esc(x.time)}`:"",
       x.address?esc(x.address):"",
       x.confirmation?`Confirmation: ${esc(x.confirmation)}`:"",
-      x.rating?`Rating: ${esc(x.rating)}${x.reviews?" ("+esc(x.reviews)+(x.ratingSource?" "+esc(x.ratingSource):"")+" reviews)":""}`:"",
+      rvPrint(x),
       x.notes?esc(x.notes):""]}));
 
   // Same per-day ordering as the Itinerary screen: transport → hotel → timed → untimed.
@@ -5108,7 +5176,7 @@ function doPrint(){const d=data,p=[];
     p.push(`<h2>Planning &amp; ideas</h2>`);
     plan.forEach(x=>{
       const bits=[x.type,x.city,x.driveTime].filter(Boolean).map(esc).join(" · ");
-      const rate=x.rating?`Rating: ${esc(x.rating)}${x.reviews?" ("+esc(x.reviews)+(x.ratingSource?" "+esc(x.ratingSource):"")+" reviews)":""}`:"";
+      const rate=rvPrint(x);
       const extra=[bits,x.leadType?("self"===x.leadType?"Self-led":"guided"===x.leadType?"Guided":esc(x.leadType)):"",rate,x.details?esc(x.details):"",x.outfitterConfirmation?`Confirmation: ${esc(x.outfitterConfirmation)}`:""].filter(Boolean);
       p.push(`<div class="pi"><b>${esc(x.name)}${x.researchStatus?" ["+esc(x.researchStatus)+"]":""}</b>${extra.length?"<br>"+extra.join("<br>"):""}</div>`);
     });
