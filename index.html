@@ -745,6 +745,9 @@ a.lstep-btn{color:var(--ink)}
 .planmapcard .pmap{height:min(62vh,520px)}
 .gm-busy{color:var(--navy);font-weight:600}
 .lpin.tm-stay .lpin-dot{background:var(--green);border-radius:3px}
+.lpin.gm-approx .lpin-dot::after{content:"";position:absolute;left:2px;top:2px;right:2px;bottom:2px;border-radius:inherit;background:#fff}
+.lpin.gm-approx .lpin-dot{width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
+.gm-near{margin-right:6px}
 .lpin.tm-act .lpin-dot{background:var(--purple)}
 .lpin.tm-meal .lpin-dot{background:var(--red);border-radius:2px;transform:rotate(45deg)}
 .lpin.tm-leg .lpin-dot{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-width:3px}
@@ -3637,7 +3640,7 @@ function renderTrips(){
     </div>`;
 }
 
-const APP_VERSION="v70", DOCS_UPDATED="December 26, 2026";
+const APP_VERSION="v71", DOCS_UPDATED="December 27, 2026";
 function renderDocs(){
   const h=(t)=>`<div class="sec" style="margin:22px 2px 8px"><h2 style="font-size:17px">${t}</h2></div>`;
   const p=(html)=>`<p style="font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px">${html}</p>`;
@@ -3678,7 +3681,7 @@ function renderDocs(){
         Back in the app, tap <b>Bring results back</b>, then <b>Choose a file</b> and pick the results file (in Claude, first tap the file and choose <b>Save as TXT</b>). Short results can still use <b>Paste from clipboard</b>. Check the preview and confirm. Results add and update; nothing is erased. The round's date becomes “Last researched.” Use <b>Add</b> on the Library to name a new country.`)}
     ${h("Add to Library (from a trip)")}
     ${p(`Every trip’s <b>Trip details</b> (under Legs) has <b>Add to Library</b>, or shows the linked country with <b>Change</b>. Pick the country the trip is about (two for a trip across two countries), or add it as a new country. The country’s Library page then shows <b>From your trips</b>: what you saved in that trip and your own After ratings, read live from the trip. Once linked, the button becomes a link to the country (“Research this in the Library” for trips still being planned). Optional: link only the trips you want there.`)}
-    ${p(`<b>Trip map</b> (every trip, past ones too): the top of a trip’s home shows a map with every stay (green squares), activity (purple circles) and meal (red diamonds); tap a dot to open it. The app finds each place from its address or town, so the first time a trip’s map opens, dots appear one by one (“Finding places on the map…”); after that they show at once. Anything the app can’t find shows under the map as “N couldn’t be placed ›”: tap it to see which, then open one to add a town or a fuller address. Tap ⤢ in the map’s corner, or tap any empty part of the map, to open it full screen, where you can drag with one finger and pinch to zoom; Close (or Escape) brings you back. When one stop is far from the rest (a night in Miami on the way to Martinique), the map shows the main area and adds buttons such as “Miami (1)” under it to jump between them. Legs that come from Library regions show as larger dots in the leg’s color. Tap one, a place's name bar in the Itinerary, or a leg’s colored pill at the top of the trip (pills that are Library regions show a small arrow) to open that region’s Library page; its back button then returns to the trip.<br>
+    ${p(`<b>Trip map</b> (every trip, past ones too): the top of a trip’s home shows a map with every stay (green squares), activity (purple circles) and meal (red diamonds); tap a dot to open it. The app finds each place from its address or town, so the first time a trip’s map opens, dots appear one by one (“Finding places on the map…”). Each place found is saved in its card, so after that the map shows at once, on both phones. A place the app can only find by its town sits at that town as a hollow dot; “N placed by town only ›” under the map lists them. Anything it can’t find at all shows as “N couldn’t be placed ›”. Tap either to see which, then open one to add a town or a fuller address (the map looks it up again after you change it). Tap ⤢ in the map’s corner, or tap any empty part of the map, to open it full screen, where you can drag with one finger and pinch to zoom; Close (or Escape) brings you back. When one stop is far from the rest (a night in Miami on the way to Martinique), the map shows the main area and adds buttons such as “Miami (1)” under it to jump between them. Legs that come from Library regions show as larger dots in the leg’s color. Tap one, a place's name bar in the Itinerary, or a leg’s colored pill at the top of the trip (pills that are Library regions show a small arrow) to open that region’s Library page; its back button then returns to the trip.<br>
       <b>Trip details</b> lists any leg that isn't in your Library yet under “Not in your Library yet”, each with <b>Add to Library</b>: pick which country it belongs to and it becomes a region there.`)}
     ${p(`<b>Ground transport</b> holds trains, rental cars and transfers (taxis, shuttles, ferries, buses) in one date-ordered list. <b>Add ground transport</b> first asks which kind, then shows only that kind’s form.`)}
     ${p(`<b>Legs you add by hand join the Library.</b> Add a leg in Trip details and save: if the trip is linked to one Library country, the leg becomes a region there (or links to a region with the same name), marked Top choice, and the app looks up its location on Wikipedia for the map. If the trip is linked to several countries, you’re asked which; if to none, you’re asked to add it to the Library first.`)}
@@ -3688,7 +3691,7 @@ function renderDocs(){
     ${p(`Open any stay, activity, meal or Planning card and use <b>After</b> at the bottom of the form: your own stars and impressions, separate from Google and Must Do, saved with the date. They show on the card, and on the Library item it came from. For a booked Planning card, add them on the itinerary copy.`)}
     ${h("Planning labels")}
     ${p(`Planning cards are <b>Idea</b>, <b>Shortlist</b> or <b>Booked</b>. Types include <b>On the water</b> (kayaks, paddle boards, boat rentals, charters, sailing, whale and dolphin trips) and <b>Fishing</b> (any kind); cards that said Cruise / Boat Trip or Fishing Charter changed over by themselves. The type buttons and the sections below them run A to Z. While you scroll, the search box and the Idea / Shortlist / Booked buttons stay at the top; the leg and type rows scroll away with the list.`)}
-    ${p(`<b>Review sites:</b> Planning cards, stays, activities and meals list the same review sites every time: TripAdvisor and Google, plus Booking.com on stays. Each line shows the score and number of reviews, or dashes when none are saved yet. Tap a site’s name to open it (its page for the place if a link is saved, otherwise a search) to read reviews and see photos. To fill one in, open the card and type the score and number of reviews under Review sites. Booking a Planning card brings its ratings along.`)}
+    ${p(`<b>Review sites:</b> Planning cards, stays, activities and meals list the same review sites every time: TripAdvisor and Google, plus Booking.com on stays. An Airbnb or Vrbo stay also shows that site first, linked to the listing. Each line shows the score and number of reviews, or dashes when none are saved yet. Tap a site’s name to open it (its page for the place if a link is saved, otherwise a search) to read reviews and see photos. To fill one in, open the card and type the score and number of reviews under Review sites. Booking a Planning card brings its ratings along.`)}
     ${p(`<b>In short and Town:</b> a Planning card can carry a one-line summary in bold under its name (“Sandy swim beach · calm · busy weekends”) and the town it’s actually in, shown with a pin. Fill them in on the card’s form under <b>In short</b> and <b>Town</b>. When a trip has only one leg, cards don’t repeat the leg’s name; with several legs, cards show “Town · Leg”. Search also looks in both.`)}
     ${h("Recipes, grocery lists, food shops and car rentals")}
     ${p(`Planning also holds what you cook and where you shop. <b>Meal to make</b> cards are recipes, <b>Grocery list</b> cards are shopping lists, and <b>Trip Tip</b> cards are practical notes: all three show their full text without tapping, with no ratings or Book it button. <b>Market / Food shop</b> is for markets, fish landings, bakeries and supermarkets. <b>Car rental</b> cards are rental companies you're weighing: when you book one, tap <b>Book it</b> and it goes to <b>Ground transport</b> as a rental car. Notes on every Planning card keep their line breaks.`)}
@@ -3718,7 +3721,7 @@ function renderDocs(){
     ${h("Where the Library is stored")}
     ${p(`In the same Supabase table as trips, in its own row (<span class="mono">library</span>), so trip syncing stays fast. If the database ever refuses that row, the app keeps the Library inside the shared trips row instead, by itself. No settings to change either way. <b>Back Up All</b> includes the Library.`)}
     ${h("Import / Restore")}
-    ${p(`Use <b>Import / Restore</b> on the <b>My Trips</b> screen (next to <b>Back Up All</b>) to load a file from Claude or a backup. Importing <b>merges — it never erases</b>: it adds new trips and new items (flights, hotels, ferries…), updates items Claude changed, and leaves everything you entered in the app alone. You don't need to export anything first — just send Claude the confirmations and name the trip. Import never deletes; to remove an item or trip, delete it in the app. A Back Up All file also restores the Library, and a saved results block from Claude opens the Library preview.`)}
+    ${p(`Use <b>Import / Restore</b> on the <b>My Trips</b> screen (next to <b>Back Up All</b>) or at the bottom of any trip’s home (next to <b>Back Up This Trip</b>; it works the same and a file for another trip still goes to that trip) to load a file from Claude or a backup. Importing <b>merges — it never erases</b>: it adds new trips and new items (flights, hotels, ferries…), updates items Claude changed, and leaves everything you entered in the app alone. You don't need to export anything first — just send Claude the confirmations and name the trip. Import never deletes; to remove an item or trip, delete it in the app. A Back Up All file also restores the Library, and a saved results block from Claude opens the Library preview.`)}
     <p style="font-size:12px;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:12px">App ${APP_VERSION} · Docs updated ${DOCS_UPDATED}</p>
   `;
   return `<header class="band"><div class="band__bg" style="background:linear-gradient(135deg,#0E2A45,#16395c)"></div><div class="band__in">
@@ -3935,6 +3938,7 @@ function renderHome(){
         <button class="mbtn" data-edit="trip:_">${svg(I.itinerary,16)} Trip details</button>
         <button class="mbtn" id="printBtn">${svg(I.info,16)} Print / Share</button>
         <button class="mbtn" id="exportBtn">${svg(I.copy,16)} Back Up This Trip</button>
+        <button class="mbtn" id="importBtn">${svg(I.copy,16)} Import / Restore</button><input type="file" id="importFile" accept="application/json,text/plain,.json,.txt" hidden>
         <button class="mbtn mbtn-danger" data-trip-del="${data.id}">${svg(I.trash,16)} Delete this trip</button>
       </div>
     </div>`;
@@ -4233,7 +4237,7 @@ function renderExplore(){
    blank ones still link to that site's search. Stored as item.ratings [{site, score, reviews, url}];
    the old single rating/reviews/ratingSource still shows under its site until the item is saved. */
 const RV_BASE=["TripAdvisor","Google"], RV_STAY="Booking.com";
-function rvSite(s){ s=String(s||"").trim(); if(/trip\s*advisor/i.test(s)) return "TripAdvisor"; if(/google/i.test(s)) return "Google"; if(/booking/i.test(s)) return "Booking.com"; if(/yelp/i.test(s)) return "Yelp"; return s; }
+function rvSite(s){ s=String(s||"").trim(); if(/airbnb/i.test(s)) return "Airbnb"; if(/vrbo/i.test(s)) return "Vrbo"; if(/trip\s*advisor/i.test(s)) return "TripAdvisor"; if(/google/i.test(s)) return "Google"; if(/booking/i.test(s)) return "Booking.com"; if(/yelp/i.test(s)) return "Yelp"; return s; }
 function rvIsStay(kind,it){ return kind==="hotel"||(kind==="explore"&&bookAsDefault(it&&it.type)==="hotel"); }
 function rvSearchUrl(site,it){
   const q=encodeURIComponent([it&&it.name,it&&(it.town||it.city)].filter(Boolean).join(" "));
@@ -4241,6 +4245,8 @@ function rvSearchUrl(site,it){
   if(site==="Google") return "https://www.google.com/maps/search/?api=1&query="+q;
   if(site==="Booking.com") return "https://www.booking.com/searchresults.html?ss="+q;
   if(site==="Yelp") return "https://www.yelp.com/search?find_desc="+q;
+  if(site==="Airbnb") return "https://www.airbnb.com/s/"+encodeURIComponent((it&&(it.town||it.city))||"")+"/homes";
+  if(site==="Vrbo") return "https://www.vrbo.com/search?destination="+encodeURIComponent((it&&(it.town||it.city))||"");
   return "https://www.google.com/search?q="+encodeURIComponent(site+" ")+q;
 }
 function rvStored(it){ // what's on file, by site (new list first, then the old single rating)
@@ -4250,8 +4256,15 @@ function rvStored(it){ // what's on file, by site (new list first, then the old 
   if(it&&String(it.rating||"").trim()){ const s=rvSite(it.ratingSource||"Google")||"Google"; if(!m.has(s)) m.set(s,{site:s,score:String(it.rating).trim(),reviews:String(it.reviews||"").replace(/\s*reviews\s*$/i,"").trim(),url:""}); }
   return m;
 }
+/* v71: an Airbnb or Vrbo listing always shows that site first, linked to the listing */
+function rvRental(it){ const txt=[it&&it.source,it&&it.name,it&&it.website,it&&it.url].map(x=>String(x||"")).join(" ");
+  if(/airbnb\./i.test(txt)||/\bairbnb\b/i.test(txt)) return "Airbnb"; if(/vrbo\./i.test(txt)||/\bvrbo\b/i.test(txt)) return "Vrbo";
+  const r=(Array.isArray(it&&it.ratings)?it.ratings:[]).map(x=>rvSite(x&&x.site)).find(x=>x==="Airbnb"||x==="Vrbo"); return r||""; }
+function rvListingUrl(it,site){ const re=site==="Airbnb"?/https?:\/\/[^\s"']*airbnb\.[^\s"']+/i:/https?:\/\/[^\s"']*vrbo\.[^\s"']+/i;
+  for(const f of [it&&it.source,it&&it.website,it&&it.url,it&&it.details,it&&it.notes]){ const mm=String(f||"").match(re); if(mm) return mm[0].replace(/[).,;]+$/,""); } return ""; }
 function rvRows(it,stay){
-  const m=rvStored(it), sites=[...RV_BASE,...(stay?[RV_STAY]:[])];
+  const rent=rvRental(it), m=rvStored(it), sites=[...(rent?[rent]:[]),...RV_BASE,...(stay?[RV_STAY]:[])];
+  if(rent){ const r=m.get(rent)||{site:rent,score:"",reviews:"",url:""}; if(!r.url) r.url=rvListingUrl(it,rent); m.set(rent,r); }
   [...m.keys()].forEach(s=>{ if(!sites.includes(s)) sites.push(s); });
   return sites.map(s=>{ const r=m.get(s)||{site:s,score:"",reviews:"",url:""}; return {...r,href:/^https?:\/\//i.test(r.url)?r.url:rvSearchUrl(s,it)}; });
 }
@@ -6929,21 +6942,38 @@ async function geoTripAnchor(t){
   return geoLookup(t.trip&&t.trip.title);
 }
 function geoItemName(it){ return geoNorm(it.name||it.title||it.company||it.provider); }
-async function geoFindItem(t,it){
-  const own=geoLL(it); if(own) return own;
-  let a=it.city?await geoLegAnchor(t,it.city):null; if(!a) a=await geoTripAnchor(t);
+/* v71: what an item's position was looked up from; a saved position is redone when this changes */
+function geoItemKey(it){ return [geoNorm(it.leadType==="guided"&&it.outfitterAddress?it.outfitterAddress:(it.address||it.location)),geoNorm(it.town),geoItemName(it),geoNorm(it.city)].join("|").toLowerCase(); }
+var geoTitleLL={};
+async function geoTitleAnchor(t){ const ti=geoNorm(t.trip&&t.trip.title); if(!ti) return null; if(!(ti in geoTitleLL)) geoTitleLL[ti]=await geoLookup(ti); return geoTitleLL[ti]; }
+/* v71: returns {ll, approx, offline}. approx = placed by its town only. */
+async function geoFindItemX(t,it){
+  const own=geoLL(it);
+  if(own&&!(it.geo&&it.geoKey&&it.geoKey!==geoItemKey(it))) return {ll:own,approx:it.geo==="town"};
+  const title=geoNorm(t.trip&&t.trip.title);
+  const legA=it.city?await geoLegAnchor(t,it.city):null, titleA=await geoTitleAnchor(t);
+  let a=legA;
+  /* a leg name that isn't really a place ("North Caribbean coast") can match somewhere far away; trust the trip's own place then */
+  if(legA&&titleA&&libKmApart(legA,titleA)>300) a=null;
+  if(!a) a=titleA||await geoTripAnchor(t);
+  const boxes=[geoBox(a)]; if(legA&&a!==legA) boxes.push(geoBox(legA));
   const name=geoItemName(it), town=geoNorm(it.town), addr=geoNorm(it.leadType==="guided"&&it.outfitterAddress?it.outfitterAddress:(it.address||it.location));
-  const box=geoBox(a), full=addr.length>8&&/\d/.test(addr)&&addr.includes(",");
+  const full=addr.length>8&&/\d/.test(addr)&&addr.includes(",");
   const rest=addr.includes(",")?geoNorm(addr.split(",").slice(1).join(",")):"";
-  /* v69: a full street address is specific enough to search anywhere (a Miami hotel can't be hidden by a Martinique-sized box);
-     when the street itself isn't known, drop its first part and try the town that follows ("27 rue du Surf, Tartane, …" → "Tartane, …") */
-  const tries=a?[[addr.length>4?addr:"",box],[full?addr:"",null],[rest.length>3?rest:"",box],[name&&town?`${name}, ${town}`:"",box],[name,box],[town,box]]
-              :[[full?addr:"",null],[rest.length>3&&full?rest:"",null]];
-  const seen=new Set();
-  for(const [q,b] of tries){ if(!q) continue; const k=q.toLowerCase()+(b?"|b":""); if(seen.has(k)) continue; seen.add(k);
-    const ll=await geoLookup(q,b); if(ll) return ll; }
-  return null;
+  const withT=q=>q&&title&&!q.toLowerCase().includes(title.toLowerCase())?`${q}, ${title}`:q;
+  const tries=[];
+  boxes.filter(Boolean).forEach(bx=>{ tries.push([addr.length>4?addr:"",bx,/\d/.test(addr)?0:1],[name&&town?`${name}, ${town}`:"",bx,0],[name,bx,0]); });
+  tries.push([full?addr:"",null,0]);
+  boxes.filter(Boolean).forEach(bx=>{ tries.push([rest.length>3?rest:"",bx,1],[town,bx,1]); });
+  tries.push([town?withT(town):"",null,1],[rest.length>3?withT(rest):"",null,1]);
+  if(!boxes[0]) tries.push([rest.length>3&&full?rest:"",null,1]);
+  const seen=new Set(); let offline=false;
+  for(const [q,bx,ap] of tries){ if(!q) continue; const k=q.toLowerCase()+(bx?"|"+bx.join(","):""); if(seen.has(k)) continue; seen.add(k);
+    const ll=await geoLookup(q,bx); if(ll) return {ll,approx:!!ap,fresh:true};
+    if(geoDown&&Date.now()-geoDown<60000) offline=true; }
+  return {ll:null,offline};
 }
+async function geoFindItem(t,it){ const r=await geoFindItemX(t,it); return r.ll; }
 /* v69: dots more than ~500 km apart form separate groups (Martinique vs. a Miami stop-over); the map fits the biggest group */
 function geoGroups(pts){
   const g=[]; pts.forEach(p=>{ let hit=null; for(const x of g){ if(x.pts.some(q=>libKmApart(q.ll,p.ll)<500)){ hit=x; break; } }
@@ -6986,27 +7016,38 @@ async function geoPlotMap(o){
   const items=o.items||[], n=items.length, missed=[]; let done=0, viewed=!!v||pts.length>0;
   if(o.say) o.say(0,n,missed);
   if(!viewed&&!items.some(x=>geoLL(x.it))){ const a=await geoTripAnchor(t); if(!document.body.contains(box)) return m; if(a&&!user&&!pts.length){ prog=true; m.setView(a,10,{animate:false}); setTimeout(()=>{prog=false},700); } }
+  const approx=[], offline=[]; let saved=0;
+  const place=(x,r)=>{ pts.push({ll:r.ll,name:geoItemName(x.it),cls:x.cls+(r.approx?" gm-approx":""),rank:x.rank||0,click:x.click,leg:geoNorm(x.it.city),item:true});
+    if(r.approx) approx.push(x);
+    /* v71: keep what was found in the card itself, so it's looked up once and both phones share it */
+    if(r.fresh){ x.it.lat=+r.ll[0].toFixed(5); x.it.lng=+r.ll[1].toFixed(5); x.it.geo=r.approx?"town":"address"; x.it.geoKey=geoItemKey(x.it); saved++; } };
   for(const x of items){
     if(!document.body.contains(box)) return m;
-    const ll=await geoFindItem(t,x.it);
+    const r=await geoFindItemX(t,x.it);
     if(!document.body.contains(box)) return m;
     done++;
-    if(ll){ pts.push({ll,name:geoItemName(x.it),cls:x.cls,rank:x.rank||0,click:x.click,leg:geoNorm(x.it.city),item:true}); try{ cl.draw(); }catch(e){} if(pts.length<=2||done%15===0) fitAll(); }
-    else missed.push(x);
-    if(o.say) o.say(done,n,missed);
+    if(r.ll){ place(x,r); try{ cl.draw(); }catch(e){} if(pts.length<=2||done%15===0) fitAll(); }
+    else (r.offline?offline:missed).push(x);
+    if(o.say) o.say(done,n,missed.concat(offline),approx);
   }
+  /* no connection for a moment: wait and try those once more instead of calling them unplaceable */
+  if(offline.length){ await new Promise(res=>setTimeout(res,Math.max(1000,60500-(Date.now()-geoDown))));
+    for(const x of offline.splice(0)){ if(!document.body.contains(box)) return m; const r=await geoFindItemX(t,x.it); if(!document.body.contains(box)) return m;
+      if(r.ll){ place(x,r); try{ cl.draw(); }catch(e){} } else missed.push(x); if(o.say) o.say(done,n,missed,approx); } }
+  if(saved){ try{ save(); }catch(e){} }
   if(user){ groups=geoGroups(pts); tell(); } else fitAll();
   try{ cl.draw(); }catch(e){}
   return m;
 }
-function geoSayHTML(done,n,missed,src){
+function geoSayHTML(done,n,missed,src,approx){
   if(done<n) return `<span class="gm-busy">Finding places on the map… ${done} of ${n}</span>`;
-  return missed.length?`<button type="button" class="gm-miss" data-geomiss="${src}">${missed.length} couldn’t be placed ›</button>`:"";
+  return (approx&&approx.length?`<button type="button" class="gm-miss gm-near" data-geonear="${src}">${approx.length} placed by town only ›</button>`:"")+
+    (missed.length?`<button type="button" class="gm-miss" data-geomiss="${src}">${missed.length} couldn’t be placed ›</button>`:"");
 }
-var geoMissed={trip:[],plan:[]};
-function geoShowMissed(src){
-  const list=geoMissed[src]||[]; if(!list.length) return;
-  const b=libSheet("Not on the map",`<p class="lfine" style="margin:0 0 10px">The app couldn’t find where these are. Tap one to open it and add a town or a fuller address.</p>
+var geoMissed={trip:[],plan:[]}, geoNear={trip:[],plan:[]};
+function geoShowMissed(src,near){
+  const list=(near?geoNear:geoMissed)[src]||[]; if(!list.length) return;
+  const b=libSheet(near?"Placed by town only":"Not on the map",`<p class="lfine" style="margin:0 0 10px">${near?"The app couldn’t find these exactly, so each sits at its town as a hollow dot. Tap one to open it and add a fuller address.":"The app couldn’t find where these are. Tap one to open it and add a town or a fuller address."}</p>
     ${list.map((x,i)=>`<button type="button" class="gm-row" data-gmi="${i}"><b>${esc(geoItemName(x.it))}</b><span>${esc([x.it.city,x.it.address||x.it.location||x.it.town].filter(Boolean).join(" · ")||"No address or town")}</span></button>`).join("")}`);
   b.onclick=e=>{ const r=e.target.closest("[data-gmi]"); if(!r) return; const x=list[+r.dataset.gmi]; const d=document.getElementById("libDlg");
     try{ d.close(); }catch(err){} document.body.classList.remove("modal-open"); geoCloseFull(); if(x&&x.click) x.click(); };
@@ -7019,6 +7060,7 @@ function geoGroupsHTML(groups,shown){
 function geoKeyWire(el,src,getGo){
   if(!el) return;
   el.onclick=e=>{ const ms=e.target.closest("[data-geomiss]"); if(ms){ geoShowMissed(src); return; }
+    if(e.target.closest("[data-geonear]")){ geoShowMissed(src,true); return; }
     const g=e.target.closest("[data-geogrp]"); if(g){ const go=getGo(); if(go) go(+g.dataset.geogrp); } };
 }
 /* trip home map: Library regions as leg dots, plus every stay, activity and meal */
@@ -7048,7 +7090,7 @@ function tripMapOpts(t,box,full){
   geoKeyWire(document.getElementById(full?"geoFullKey":"tripMapKey"),"trip",()=>go);
   return {box,t,base,items:tripMapEntries(t),full,
     getView:()=>full?null:tripMapViews[tid], setView:v=>{ if(!full) tripMapViews[tid]=v; },
-    say:(d,n,missed)=>{ geoMissed.trip=missed; const s=document.getElementById(pre+"Say"); if(s) s.innerHTML=geoSayHTML(d,n,missed,"trip"); },
+    say:(d,n,missed,ap)=>{ geoMissed.trip=missed; geoNear.trip=ap||[]; const s=document.getElementById(pre+"Say"); if(s) s.innerHTML=geoSayHTML(d,n,missed,"trip",ap); },
     groups:(gs,shown,fn)=>{ go=fn; const s=document.getElementById(pre+"Groups"); if(s) s.innerHTML=geoGroupsHTML(gs,shown); },
     onFull:full?null:m=>geoOpenFull("trip",m)};
 }
@@ -7076,7 +7118,7 @@ function planMapOpts(t,box,full){
   geoKeyWire(document.getElementById(full?"geoFullKey":"planMapKey"),"plan",()=>go);
   return {box,t,base:[],items,full,
     getView:()=>full?null:planMapViews[key], setView:v=>{ if(!full) planMapViews[key]=v; },
-    say:(d,n,missed)=>{ geoMissed.plan=missed; const s=document.getElementById(pre+"Say"); if(s) s.innerHTML=geoSayHTML(d,n,missed,"plan"); },
+    say:(d,n,missed,ap)=>{ geoMissed.plan=missed; geoNear.plan=ap||[]; const s=document.getElementById(pre+"Say"); if(s) s.innerHTML=geoSayHTML(d,n,missed,"plan",ap); },
     groups:(gs,shown,fn)=>{ go=fn; const s=document.getElementById(pre+"Groups"); if(s) s.innerHTML=geoGroupsHTML(gs,shown); },
     onFull:full?null:m=>geoOpenFull("plan",m)};
 }
