@@ -268,6 +268,10 @@
   .exprice .exprice-lbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .badge-stack{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;max-width:72%}
   .exshort{font:600 15px/1.35 Inter;color:var(--ink);margin:0 0 6px}
+  .sitelink{display:flex;width:fit-content;align-items:center;gap:6px;min-height:44px;margin:-8px 0 -4px;max-width:100%;color:var(--blue-ink,#21465f);font:600 13.5px Inter;text-decoration:none}
+  .sitelink span:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sitelink .sl-ch{color:var(--muted)}
+  .sitelink svg{flex:none}
   .card.exaside{opacity:.62}
   .exwhy{font:400 13.5px/1.4 Inter;color:var(--stone-ink);margin:0 0 6px}
   .rsb.setaside.active{background:var(--stone-soft);border-color:var(--stone);color:var(--stone-ink)}
@@ -3651,7 +3655,7 @@ function renderTrips(){
     </div>`;
 }
 
-const APP_VERSION="v73", DOCS_UPDATED="December 27, 2026";
+const APP_VERSION="v74", DOCS_UPDATED="December 27, 2026";
 function renderDocs(){
   const h=(t)=>`<div class="sec" style="margin:22px 2px 8px"><h2 style="font-size:17px">${t}</h2></div>`;
   const p=(html)=>`<p style="font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px">${html}</p>`;
@@ -3702,6 +3706,7 @@ function renderDocs(){
     ${p(`Open any stay, activity, meal or Planning card and use <b>After</b> at the bottom of the form: your own stars and impressions, separate from Google and Must Do, saved with the date. They show on the card, and on the Library item it came from. For a booked Planning card, add them on the itinerary copy.`)}
     ${h("Planning labels")}
     ${p(`Planning cards are <b>Idea</b>, <b>Shortlist</b>, <b>Booked</b> or <b>Set aside</b>. Set aside is for places you’ve ruled out (booked up, too far, not for us): pick it in the card’s Status and add a short “Why not?”. Set-aside cards leave <b>All</b>, the other filters and the map; the <b>Set aside</b> button in the status row shows them, faded, with the reason, and you can move one back to Shortlist anytime. Types include <b>On the water</b> (kayaks, paddle boards, boat rentals, charters, sailing, whale and dolphin trips) and <b>Fishing</b> (any kind); cards that said Cruise / Boat Trip or Fishing Charter changed over by themselves. The type buttons and the sections below them run A to Z. While you scroll, the search box and the Idea / Shortlist / Booked buttons stay at the top; the leg and type rows scroll away with the list.`)}
+    ${p(`<b>Websites:</b> a place’s own website shows as a small link right under its name (like “habitation-anse-couleuvre.com ›”); tap it to open the site. Add or change it in the card’s <b>Website</b> box. Booking a Planning card carries it along.`)}
     ${p(`<b>Review sites:</b> Planning cards, stays, activities and meals list the same review sites every time: TripAdvisor and Google, plus Booking.com on stays. An Airbnb or Vrbo stay also shows that site first, linked to the listing. On stays, the Airbnb, Vrbo and Booking.com lines open with your dates and 2 adults filled in (shown in grey, like “Mar 16–25”: the stay’s own dates, else its leg’s dates, else the trip’s), so one tap shows whether it’s free. Each line shows the score and number of reviews, or dashes when none are saved yet. Tap a site’s name to open it (its page for the place if a link is saved, otherwise a search) to read reviews and see photos. To fill one in, open the card and type the score and number of reviews under Review sites. Booking a Planning card brings its ratings along.`)}
     ${p(`<b>In short and Town:</b> a Planning card can carry a one-line summary in bold under its name (“Sandy swim beach · calm · busy weekends”) and the town it’s actually in, shown with a pin. Fill them in on the card’s form under <b>In short</b> and <b>Town</b>. When a trip has only one leg, cards don’t repeat the leg’s name; with several legs, cards show “Town · Leg”. Search also looks in both.`)}
     ${h("Recipes, grocery lists, food shops and car rentals")}
@@ -4110,13 +4115,13 @@ function renderHotels(){
     return `<div class="card tap" data-edit="hotel:${h.id}"><div class="cardpad">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
         <div><div class="hotelname">${esc(h.name)}</div>
-        <div class="hotelbrand">${esc([h.propertyType,h.brand,h.city].map(x=>String(x||"").trim()).filter(Boolean).join(" · "))}</div></div>
+        <div class="hotelbrand">${esc([h.propertyType,h.brand,h.city].map(x=>String(x||"").trim()).filter(Boolean).join(" · "))}</div>${siteLinkHTML(h)}</div>
         ${h.city?`<span class="citypill ${col}" style="flex:none;max-width:48%"><span class="dot"></span><span class="lbl">${esc(h.city)}</span></span>`:""}</div>
       <div class="ci">${dateBox("Check-in",h.checkIn,h.checkInTime)}${dateBox("Check-out",h.checkOut,h.checkOutTime)}</div>
       ${conf?`<div class="conflist"><div class="lbl">Confirmation numbers</div>${conf}</div>`:""}
       ${h.address?`<div class="meta">${svg(I.pin,16)}<span>${esc(h.address)}</span></div>`:""}
       ${rvBlock(h,true)}
-      ${(h.phone||h.email||h.website)?`<div class="linkrow">${h.phone?`<a href="tel:${esc(h.phone)}">${svg(I.phone,16)}Call</a>`:""}${h.email?`<a href="mailto:${esc(h.email)}">${svg(I.globe,16)}Email</a>`:""}${h.website?`<a href="${esc(h.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a>`:""}</div>`:""}
+      ${(h.phone||h.email||(h.website&&!siteUrl(h)))?`<div class="linkrow">${h.phone?`<a href="tel:${esc(h.phone)}">${svg(I.phone,16)}Call</a>`:""}${h.email?`<a href="mailto:${esc(h.email)}">${svg(I.globe,16)}Email</a>`:""}${h.website&&!siteUrl(h)?`<a href="${esc(h.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a>`:""}</div>`:""}
       ${h.notes?`<div class="info ${col==='amber'?'amber':col==='green'?'green':col==='blue'?'blue':''}">${svg(I.info,16)}<span>${esc(h.notes)}</span></div>`:""}</div></div>`;
   }).join("");
   body+=`<button class="addbtn" data-add="hotel">${svg(I.plus,16)} Add a stay</button>`;
@@ -4132,6 +4137,7 @@ function renderActivities(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:2px">
         <div class="hotelname" style="font-size:20px;flex:1;min-width:0">${esc(a.name)}</div>
         ${a.city?`<span class="citypill ${col}" style="flex:none"><span class="dot"></span><span class="lbl">${esc(a.city)}</span></span>`:""}</div>
+      ${siteLinkHTML(a)}
       ${a.type?`<div class="tagrow"><span class="ftag type">${esc(a.type)}</span></div>`:""}
       ${rvBlock(a,false)}
       ${(a.date||a.time)?`<div class="meta">${svg(I.clock,16)}<span>${esc(fmtMid(a.date))}${a.time?` · ${esc(a.time)}`:""}</span></div>`:""}
@@ -4139,7 +4145,7 @@ function renderActivities(){
       ${a.location?`<div class="meta">${svg(I.pin,16)}<span>${esc(a.location)}</span></div>`:""}
       ${a.price?`<div class="meta">${svg(I.euro,16)}<span>${esc(a.price)}</span></div>`:""}
       ${a.confirmation?`<div class="conf">${svg(I.hash,16)}<span class="k">Booking</span><span class="v">${esc(a.confirmation)}</span></div>`:""}
-      ${a.website?`<div class="linkrow"><a href="${esc(a.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a></div>`:""}
+      ${a.website&&!siteUrl(a)?`<div class="linkrow"><a href="${esc(a.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a></div>`:""}
       ${a.notes?`<div class="info purple">${svg(I.info,16)}<span>${esc(a.notes)}</span></div>`:""}</div></div>`;
   }).join("");
   body+=`<button class="addbtn" data-add="activity">${svg(I.plus,16)} Add activity</button>`;
@@ -4163,7 +4169,7 @@ function renderDining(){
 function diningCard(d){const col=cityColor(d.city),confirmed=d.status==="confirmed",details=(d.mustTry||d.notes);
   return `<div class="card stripe ${col} tap" data-edit="dining:${d.id}"><div class="cardpad">
     <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px">${d.city?`<span class="citypill ${col}" style="font-size:11.5px"><span class="dot"></span><span class="lbl" style="padding:4px 10px">${esc(d.city)}</span></span>`:""}${confirmed?`<span class="badge green">${svg(I.check,13)}Confirmed</span>`:`<span class="badge purple">${svg(I.sparkle,13)}Suggested</span>`}</div>
-    <div><div class="hotelname" style="font-size:20px">${esc(d.name||"Unnamed restaurant")}</div><div class="hotelbrand">${esc(d.cuisine||"")}${d.price?` · <span class="price">${esc(d.price)}</span>`:""}</div></div>
+    <div><div class="hotelname" style="font-size:20px">${esc(d.name||"Unnamed restaurant")}</div><div class="hotelbrand">${esc(d.cuisine||"")}${d.price?` · <span class="price">${esc(d.price)}</span>`:""}</div>${siteLinkHTML(d)}</div>
     ${rvBlock(d,false)}
     ${(d.date||d.time)?`<div class="meta">${svg(I.clock,16)}<span>${esc(fmtMid(d.date))}${d.time?` · ${esc(d.time)}`:""}</span></div>`:""}
     ${d.address?`<div class="meta">${svg(I.pin,16)}<span>${esc(d.address)}</span></div>`:""}
@@ -4194,7 +4200,7 @@ function renderExplore(){
     if(statusFilter==="all"){ if(stOf(e)==="setaside") return false; } else if(stOf(e)!==statusFilter) return false;
     if(exploreSearch){
       const q=exploreSearch.toLowerCase();
-      return [e.name,e.city,e.town,e.inShort,e.type,e.details,e.outfitterName].some(f=>String(f||"").toLowerCase().includes(q));
+      return [e.name,e.city,e.town,e.inShort,e.type,e.details,e.outfitterName,e.website].some(f=>String(f||"").toLowerCase().includes(q));
     }
     return true;
   });
@@ -4270,7 +4276,12 @@ function rvStored(it){ // what's on file, by site (new list first, then the old 
   return m;
 }
 /* v71: an Airbnb or Vrbo listing always shows that site first, linked to the listing */
-function rvRental(it){ const txt=[it&&it.source,it&&it.name,it&&it.website,it&&it.url].map(x=>String(x||"")).join(" ");
+/* v74: the place's own website, shown under its name */
+function siteUrl(it){ let u=String(it&&it.website||"").trim(); if(!u) return ""; if(!/^https?:\/\//i.test(u)) u="https://"+u;
+  if(/(airbnb|vrbo|booking\.com|tripadvisor)\./i.test(u)) return ""; return u; }
+function siteLinkHTML(it){ const u=siteUrl(it); if(!u) return ""; let dom=u.replace(/^https?:\/\//i,"").replace(/^www\./i,"").split(/[\/?#]/)[0];
+  return `<a class="sitelink" data-lookup href="${esc(u)}" target="_blank" rel="noopener">${svg(I.globe,15)}<span>${esc(dom)}</span><span class="sl-ch">›</span></a>`; }
+function rvRental(it){ const txt=[it&&it.source,it&&it.name,it&&it.website,it&&it.url,it&&it.propertyType].map(x=>String(x||"")).join(" ");
   if(/airbnb\./i.test(txt)||/\bairbnb\b/i.test(txt)) return "Airbnb"; if(/vrbo\./i.test(txt)||/\bvrbo\b/i.test(txt)) return "Vrbo";
   const r=(Array.isArray(it&&it.ratings)?it.ratings:[]).map(x=>rvSite(x&&x.site)).find(x=>x==="Airbnb"||x==="Vrbo"); return r||""; }
 function rvListingUrl(it,site){ const re=site==="Airbnb"?/https?:\/\/[^\s"']*airbnb\.[^\s"']+/i:/https?:\/\/[^\s"']*vrbo\.[^\s"']+/i;
@@ -4300,9 +4311,11 @@ function rvWithDates(site,url,dt){
   return url;
 }
 const RV_DATED=["Airbnb","Vrbo","Booking.com"];
+function rvTAUrl(it){ for(const f of [it&&it.source,it&&it.website,it&&it.url,it&&it.details,it&&it.notes]){ const mm=String(f||"").match(/https?:\/\/[^\s"']*tripadvisor\.[^\s"']+/i); if(mm) return mm[0].replace(/[).,;]+$/,""); } return ""; }
 function rvRows(it,stay){
   const rent=rvRental(it), m=rvStored(it), sites=[...(rent?[rent]:[]),...RV_BASE,...(stay?[RV_STAY]:[])];
   if(rent){ const r=m.get(rent)||{site:rent,score:"",reviews:"",url:""}; if(!r.url) r.url=rvListingUrl(it,rent); m.set(rent,r); }
+  { const ta=rvTAUrl(it); if(ta){ const r=m.get("TripAdvisor")||{site:"TripAdvisor",score:"",reviews:"",url:""}; if(!r.url) r.url=ta; m.set("TripAdvisor",r); } } /* v74 */
   [...m.keys()].forEach(s=>{ if(!sites.includes(s)) sites.push(s); });
   const dt=stay||rent?rvStayDates(it):null;
   return sites.map(s=>{ const r=m.get(s)||{site:s,score:"",reviews:"",url:""}; const base=/^https?:\/\//i.test(r.url)?r.url:rvSearchUrl(s,it);
@@ -4392,6 +4405,7 @@ function exploreCard(e){
         <span class="badge ${col==='rust'?'':col}" style="background:var(--${col}-soft);color:var(--${col}-ink);white-space:nowrap">${badgeLbl}</span>
       </div>
     </div>
+    ${siteLinkHTML(e)}
     ${e.inShort?`<div class="exshort">${esc(e.inShort)}</div>`:""}
     ${status==="setaside"&&String(e.whyNot||"").trim()?`<div class="exwhy"><b>Set aside:</b> ${esc(e.whyNot)}</div>`:""}
     ${(()=>{ /* v66: show the town; show the leg only when the trip has more than one */
@@ -4526,7 +4540,7 @@ function syncCopyToExplore(ex, copy){
   if(copy.time) bits.push("Time: "+copy.time);
   if(copy.cuisine) bits.push("Cuisine: "+copy.cuisine);
   if(copy.phone) bits.push("Phone: "+copy.phone);
-  if(copy.website) bits.push("Website: "+copy.website);
+  if(copy.website) ex.website=copy.website; /* v74: kept as the card's website, not folded into notes */
   if(bits.length){
     const add=bits.join(" · ");
     ex.details=ex.details?(ex.details+"\n\n[From itinerary] "+add):add;
@@ -4566,11 +4580,11 @@ function bookItActivity(e){
       const addr=src.address||src.outfitterAddress||"";
       dlg.close();
       if(kind==="activity"){
-        data.activities.push({id:uid(),fromExplore:src.id,name:src.name,city:src.city||"",date:src.plannedDate||"",time:src.plannedTime||"",location:addr,price:"",confirmation:"",email:"",website:"",notes:src.details||""});
+        data.activities.push({id:uid(),fromExplore:src.id,name:src.name,city:src.city||"",date:src.plannedDate||"",time:src.plannedTime||"",location:addr,price:"",confirmation:"",email:"",website:src.website||"",notes:src.details||""});
       } else if(kind==="dining"){
-        data.dining.push({id:uid(),fromExplore:src.id,name:src.name,city:src.city||"",status:"suggested",cuisine:src.type||"",price:"",date:src.plannedDate||"",time:src.plannedTime||"",address:addr,confirmation:"",email:"",mustTry:"",notes:src.details||""});
+        data.dining.push({id:uid(),fromExplore:src.id,website:src.website||"",name:src.name,city:src.city||"",status:"suggested",cuisine:src.type||"",price:"",date:src.plannedDate||"",time:src.plannedTime||"",address:addr,confirmation:"",email:"",mustTry:"",notes:src.details||""});
       } else if(kind==="hotel"){
-        data.hotels.push({id:uid(),fromExplore:src.id,name:src.name,city:src.city||"",checkIn:src.plannedDate||"",checkInTime:"",checkOut:"",checkOutTime:"",address:addr,phone:"",email:"",website:"",confirmations:[],notes:src.details||""});
+        data.hotels.push({id:uid(),fromExplore:src.id,name:src.name,city:src.city||"",checkIn:src.plannedDate||"",checkInTime:"",checkOut:"",checkOutTime:"",address:addr,phone:"",email:"",website:src.website||"",confirmations:[],notes:src.details||""});
       } else if(kind==="rental"){
         data.rentals.push({id:uid(),fromExplore:src.id,company:src.name,city:src.city||"",pickupDate:src.plannedDate||"",pickupTime:src.plannedTime||"",dropoffDate:"",dropoffTime:"",pickupLocation:addr,dropoffLocation:"",vehicleType:"",cost:"",confirmation:"",phone:"",email:"",website:"",notes:src.details||""});
       } else if(kind==="transfer"){
@@ -4745,6 +4759,7 @@ const SCHEMA={
     {k:"researchStatus",l:"Status",t:"statusbtns"},
     {k:"name",l:"Name"},
     {k:"inShort",l:"In short (shows on the card)",t:"textarea-sm",ph:"e.g. Sandy swim beach · calm · busy weekends"},
+    {k:"website",l:"Website (their own site)",t:"url",ph:"https://"},
     {k:"type",l:"Type",t:"select",opts:TYPE_OPTS},
     {k:"city",l:"Leg",t:"citypick"},
     {k:"town",l:"Town (where it actually is)",ph:"e.g. Sainte-Anne"},
