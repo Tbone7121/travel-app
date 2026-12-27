@@ -1044,6 +1044,9 @@ i.k-top{background:var(--green)} i.k-maybe{background:var(--amber)} i.k-setaside
 /* N10: clustered pins look stacked */
 .lpin.lclu .lpin-dot{box-shadow:3px -3px 0 -1px #fff,3px -3px 0 1px rgba(14,42,69,.45),0 1px 4px rgba(14,42,69,.5)}
 .lpin.lclu .lpin-lbl b{font-weight:800}
+.lclu-n{position:absolute;left:50%;top:50%;margin:-19px 0 0 1px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--navy);color:#fff;border:1.5px solid #fff;font:800 10.5px/14px "Inter",sans-serif;text-align:center;box-shadow:0 1px 3px rgba(14,42,69,.4);pointer-events:none}
+.lpin-lbl{max-width:min(190px,48vw);overflow:hidden;text-overflow:ellipsis}
+.lpin.lft .lpin-lbl{left:auto;right:24px}
 .lclu-list{display:flex;flex-direction:column;gap:4px;min-width:150px}
 .lclu-list button{min-height:40px;border:1px solid var(--line-2);border-radius:10px;background:#fff;font:600 13.5px Inter,sans-serif;color:var(--navy);text-align:left;padding:0 10px;cursor:pointer}
 .rph-map{cursor:pointer}
@@ -3640,7 +3643,7 @@ function renderTrips(){
     </div>`;
 }
 
-const APP_VERSION="v71", DOCS_UPDATED="December 27, 2026";
+const APP_VERSION="v72", DOCS_UPDATED="December 27, 2026";
 function renderDocs(){
   const h=(t)=>`<div class="sec" style="margin:22px 2px 8px"><h2 style="font-size:17px">${t}</h2></div>`;
   const p=(html)=>`<p style="font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px">${html}</p>`;
@@ -3681,7 +3684,7 @@ function renderDocs(){
         Back in the app, tap <b>Bring results back</b>, then <b>Choose a file</b> and pick the results file (in Claude, first tap the file and choose <b>Save as TXT</b>). Short results can still use <b>Paste from clipboard</b>. Check the preview and confirm. Results add and update; nothing is erased. The round's date becomes “Last researched.” Use <b>Add</b> on the Library to name a new country.`)}
     ${h("Add to Library (from a trip)")}
     ${p(`Every trip’s <b>Trip details</b> (under Legs) has <b>Add to Library</b>, or shows the linked country with <b>Change</b>. Pick the country the trip is about (two for a trip across two countries), or add it as a new country. The country’s Library page then shows <b>From your trips</b>: what you saved in that trip and your own After ratings, read live from the trip. Once linked, the button becomes a link to the country (“Research this in the Library” for trips still being planned). Optional: link only the trips you want there.`)}
-    ${p(`<b>Trip map</b> (every trip, past ones too): the top of a trip’s home shows a map with every stay (green squares), activity (purple circles) and meal (red diamonds); tap a dot to open it. The app finds each place from its address or town, so the first time a trip’s map opens, dots appear one by one (“Finding places on the map…”). Each place found is saved in its card, so after that the map shows at once, on both phones. A place the app can only find by its town sits at that town as a hollow dot; “N placed by town only ›” under the map lists them. Anything it can’t find at all shows as “N couldn’t be placed ›”. Tap either to see which, then open one to add a town or a fuller address (the map looks it up again after you change it). Tap ⤢ in the map’s corner, or tap any empty part of the map, to open it full screen, where you can drag with one finger and pinch to zoom; Close (or Escape) brings you back. When one stop is far from the rest (a night in Miami on the way to Martinique), the map shows the main area and adds buttons such as “Miami (1)” under it to jump between them. Legs that come from Library regions show as larger dots in the leg’s color. Tap one, a place's name bar in the Itinerary, or a leg’s colored pill at the top of the trip (pills that are Library regions show a small arrow) to open that region’s Library page; its back button then returns to the trip.<br>
+    ${p(`<b>Trip map</b> (every trip, past ones too): the top of a trip’s home shows a map with every stay (green squares), activity (purple circles) and meal (red diamonds); tap a dot to open it. Places too close to tell apart share one dot with a small number on it (how many); tap it to zoom in, or to pick from a list when they sit on the same spot. The app finds each place from its address or town, so the first time a trip’s map opens, dots appear one by one (“Finding places on the map…”). Each place found is saved in its card, so after that the map shows at once, on both phones. A place the app can only find by its town sits at that town as a hollow dot; “N placed by town only ›” under the map lists them. Anything it can’t find at all shows as “N couldn’t be placed ›”. Tap either to see which, then open one to add a town or a fuller address (the map looks it up again after you change it). Tap ⤢ in the map’s corner, or tap any empty part of the map, to open it full screen, where you can drag with one finger and pinch to zoom; Close (or Escape) brings you back. When one stop is far from the rest (a night in Miami on the way to Martinique), the map shows the main area and adds buttons such as “Miami (1)” under it to jump between them. Legs that come from Library regions show as larger dots in the leg’s color. Tap one, a place's name bar in the Itinerary, or a leg’s colored pill at the top of the trip (pills that are Library regions show a small arrow) to open that region’s Library page; its back button then returns to the trip.<br>
       <b>Trip details</b> lists any leg that isn't in your Library yet under “Not in your Library yet”, each with <b>Add to Library</b>: pick which country it belongs to and it becomes a region there.`)}
     ${p(`<b>Ground transport</b> holds trains, rental cars and transfers (taxis, shuttles, ferries, buses) in one date-ordered list. <b>Add ground transport</b> first asks which kind, then shows only that kind’s form.`)}
     ${p(`<b>Legs you add by hand join the Library.</b> Add a leg in Trip details and save: if the trip is linked to one Library country, the leg becomes a region there (or links to a region with the same name), marked Top choice, and the app looks up its location on Wikipedia for the map. If the trip is linked to several countries, you’re asked which; if to none, you’re asked to add it to the Library first.`)}
@@ -6350,7 +6353,7 @@ function libCluster(m,items,o){
       const c=cl.find(c=>hit(c.box,mine)||Math.hypot(c.p.x-pt.p.x,c.p.y-pt.p.y)<16);
       if(c){ c.items.push(pt); c.box=boxOf(c.p,`${c.items[0].it.name} +${c.items.length-1}`); } else cl.push({p:pt.p,items:[pt],box:mine}); });
     cl.forEach(c=>{ const lead=c.items[0].it, n=c.items.length;
-      const html=`<div class="lpin ${lead.cls||""}${n>1?" lclu":""}"><span class="lpin-dot"></span><span class="lpin-lbl">${esc(lead.name)}${n>1?` <b>+${n-1}</b>`:""}</span></div>`;
+      const html=`<div class="lpin ${lead.cls||""}${n>1?" lclu":""}"><span class="lpin-dot"></span>${n>1?`<span class="lclu-n" aria-label="${n} places">${n}</span>`:""}<span class="lpin-lbl">${esc(lead.name)}</span></div>`; /* v72: count on the dot, label capped */
       const mk=L.marker(lead.ll,{icon:L.divIcon({className:"lpin-wrap",html,iconSize:[30,30],iconAnchor:[15,15]}),title:c.items.map(x=>x.it.name).join(", "),keyboard:false,interactive,zIndexOffset:(n>1?400:0)-(lead.rank||0)*10});
       if(interactive) mk.on("click",()=>{ if(n===1){ if(lead.click) lead.click(); return; }
         const b=L.latLngBounds(c.items.map(x=>x.it.ll)), z=m.getZoom();
@@ -6362,8 +6365,14 @@ function libCluster(m,items,o){
         m.flyToBounds(b,{padding:[90,90],maxZoom:Math.max(tz,z+1),duration:.5}); });
       mk.addTo(layer); });
   };
-  m.on("zoomend",draw); draw();
-  return {layer,draw};
+  /* v72: a label that would run off the map's right edge goes on the dot's left instead */
+  const flip=()=>{ try{ const cr=m._container.getBoundingClientRect();
+    m._container.querySelectorAll(".lpin").forEach(el=>{ el.classList.remove("lft"); const lb=el.querySelector(".lpin-lbl"), dt=el.querySelector(".lpin-dot"); if(!lb||!dt) return;
+      const r=lb.getBoundingClientRect(), d=dt.getBoundingClientRect();
+      if(r.right>cr.right-4&&d.left-r.width-10>cr.left) el.classList.add("lft"); }); }catch(e){} };
+  const draw2=()=>{ draw(); flip(); };
+  m.on("zoomend",draw2); m.on("moveend",flip); draw2();
+  return {layer,draw:draw2};
 }
 function libRegionItem(r,cls,click,rank){ const g=r.group||"maybe"; return {ll:libRegionLL(r),name:String(r.short||r.name||""),cls:`g-${g}${cls?" "+cls:""}`,rank:rank!==undefined?rank:(g==="top"?2:g==="maybe"?3:4),click}; }
 function libTownItems(r){ return libList(libRD(r).pins).map((pn,i)=>{ const la=parseFloat(pn&&pn.lat), ln=parseFloat(pn&&pn.lng); return isFinite(la)&&isFinite(ln)?{ll:[la,ln],name:pn.name||"",cls:"rpin",rank:1+i/100}:null; }).filter(Boolean); }
