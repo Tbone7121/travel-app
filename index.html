@@ -740,6 +740,16 @@ a.lstep-btn{color:var(--ink)}
 .pmap-key i.k-shortlist{background:var(--amber);width:13px;height:13px}
 .pmap-key i.k-booked{background:var(--green);border-radius:2px}
 .planctl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.mapexp{position:absolute;right:10px;top:10px;z-index:1001;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(14,42,69,.18);cursor:pointer}
+.rmap-hint.bl{right:auto;left:58px;top:12px}
+.gm-miss,.gm-grp{font:600 13px "Inter",sans-serif;color:var(--navy);background:#fff;border:1px solid var(--line-2);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
+.gm-miss{color:var(--rust);border-color:currentColor}
+.gm-groups{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+.gm-grp[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gm-row{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 8px;min-height:48px;cursor:pointer;font:15px "Inter",sans-serif;color:var(--ink)}
+.gm-row b{display:block;color:var(--navy)}
+.gm-row span{display:block;font-size:13px;color:var(--muted,#6b7280);margin-top:2px}
+#geoFull .fullmap-key{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
 .planctl .lseg{flex:none}
 .tselwrap{flex:1;min-width:0;position:relative;display:block}
 .tselwrap::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg);pointer-events:none}
@@ -3608,7 +3618,7 @@ function renderTrips(){
     </div>`;
 }
 
-const APP_VERSION="v68", DOCS_UPDATED="December 26, 2026";
+const APP_VERSION="v69", DOCS_UPDATED="December 26, 2026";
 function renderDocs(){
   const h=(t)=>`<div class="sec" style="margin:22px 2px 8px"><h2 style="font-size:17px">${t}</h2></div>`;
   const p=(html)=>`<p style="font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px">${html}</p>`;
@@ -3649,7 +3659,7 @@ function renderDocs(){
         Back in the app, tap <b>Bring results back</b>, then <b>Choose a file</b> and pick the results file (in Claude, first tap the file and choose <b>Save as TXT</b>). Short results can still use <b>Paste from clipboard</b>. Check the preview and confirm. Results add and update; nothing is erased. The round's date becomes “Last researched.” Use <b>Add</b> on the Library to name a new country.`)}
     ${h("Add to Library (from a trip)")}
     ${p(`Every trip’s <b>Trip details</b> (under Legs) has <b>Add to Library</b>, or shows the linked country with <b>Change</b>. Pick the country the trip is about (two for a trip across two countries), or add it as a new country. The country’s Library page then shows <b>From your trips</b>: what you saved in that trip and your own After ratings, read live from the trip. Once linked, the button becomes a link to the country (“Research this in the Library” for trips still being planned). Optional: link only the trips you want there.`)}
-    ${p(`<b>Trip map</b> (every trip, past ones too): the top of a trip’s home shows a map with every stay (green squares), activity (purple circles) and meal (red diamonds); tap a dot to open it. The app finds each place from its address or town, so the first time a trip’s map opens, dots appear one by one (“Finding places on the map…”); after that they show at once. Anything with no address or town is counted under the map as not found. Legs that come from Library regions show as larger dots in the leg’s color. Tap one, a place's name bar in the Itinerary, or a leg’s colored pill at the top of the trip (pills that are Library regions show a small arrow) to open that region’s Library page; its back button then returns to the trip.<br>
+    ${p(`<b>Trip map</b> (every trip, past ones too): the top of a trip’s home shows a map with every stay (green squares), activity (purple circles) and meal (red diamonds); tap a dot to open it. The app finds each place from its address or town, so the first time a trip’s map opens, dots appear one by one (“Finding places on the map…”); after that they show at once. Anything the app can’t find shows under the map as “N couldn’t be placed ›”: tap it to see which, then open one to add a town or a fuller address. Tap ⤢ in the map’s corner, or tap any empty part of the map, to open it full screen, where you can drag with one finger and pinch to zoom; Close (or Escape) brings you back. When one stop is far from the rest (a night in Miami on the way to Martinique), the map shows the main area and adds buttons such as “Miami (1)” under it to jump between them. Legs that come from Library regions show as larger dots in the leg’s color. Tap one, a place's name bar in the Itinerary, or a leg’s colored pill at the top of the trip (pills that are Library regions show a small arrow) to open that region’s Library page; its back button then returns to the trip.<br>
       <b>Trip details</b> lists any leg that isn't in your Library yet under “Not in your Library yet”, each with <b>Add to Library</b>: pick which country it belongs to and it becomes a region there.`)}
     ${p(`<b>Ground transport</b> holds trains, rental cars and transfers (taxis, shuttles, ferries, buses) in one date-ordered list. <b>Add ground transport</b> first asks which kind, then shows only that kind’s form.`)}
     ${p(`<b>Legs you add by hand join the Library.</b> Add a leg in Trip details and save: if the trip is linked to one Library country, the leg becomes a region there (or links to a region with the same name), marked Top choice, and the app looks up its location on Wikipedia for the map. If the trip is linked to several countries, you’re asked which; if to none, you’re asked to add it to the Library first.`)}
@@ -6855,88 +6865,188 @@ async function geoFindItem(t,it){
   const own=geoLL(it); if(own) return own;
   let a=it.city?await geoLegAnchor(t,it.city):null; if(!a) a=await geoTripAnchor(t);
   const name=geoItemName(it), town=geoNorm(it.town), addr=geoNorm(it.leadType==="guided"&&it.outfitterAddress?it.outfitterAddress:(it.address||it.location));
-  const qs=a?geoUniq([addr.length>4?addr:"",name&&town?`${name}, ${town}`:"",name,town]):geoUniq([addr.length>8?addr:""]);
-  for(const q of qs){ const ll=await geoLookup(q,geoBox(a)); if(ll) return ll; }
+  const box=geoBox(a), full=addr.length>8&&/\d/.test(addr)&&addr.includes(",");
+  const rest=addr.includes(",")?geoNorm(addr.split(",").slice(1).join(",")):"";
+  /* v69: a full street address is specific enough to search anywhere (a Miami hotel can't be hidden by a Martinique-sized box);
+     when the street itself isn't known, drop its first part and try the town that follows ("27 rue du Surf, Tartane, …" → "Tartane, …") */
+  const tries=a?[[addr.length>4?addr:"",box],[full?addr:"",null],[rest.length>3?rest:"",box],[name&&town?`${name}, ${town}`:"",box],[name,box],[town,box]]
+              :[[full?addr:"",null],[rest.length>3&&full?rest:"",null]];
+  const seen=new Set();
+  for(const [q,b] of tries){ if(!q) continue; const k=q.toLowerCase()+(b?"|b":""); if(seen.has(k)) continue; seen.add(k);
+    const ll=await geoLookup(q,b); if(ll) return ll; }
   return null;
 }
-/* shared map: base pins (Library regions) plus items placed one by one as they're found */
+/* v69: dots more than ~500 km apart form separate groups (Martinique vs. a Miami stop-over); the map fits the biggest group */
+function geoGroups(pts){
+  const g=[]; pts.forEach(p=>{ let hit=null; for(const x of g){ if(x.pts.some(q=>libKmApart(q.ll,p.ll)<500)){ hit=x; break; } }
+    if(hit) hit.pts.push(p); else g.push({pts:[p]}); });
+  /* merge groups that a later point joined */
+  for(let i=0;i<g.length;i++) for(let j=i+1;j<g.length;j++){ if(g[i].pts.some(p=>g[j].pts.some(q=>libKmApart(p.ll,q.ll)<500))){ g[i].pts=g[i].pts.concat(g[j].pts); g.splice(j,1); j=i; } }
+  g.forEach(x=>{ const c={}; x.pts.forEach(p=>{ if(p.leg) c[p.leg]=(c[p.leg]||0)+1; }); x.name=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||"";
+    x.n=x.pts.filter(p=>p.item).length; });
+  g.sort((a,b)=>b.n-a.n||b.pts.length-a.pts.length);
+  return g;
+}
+/* shared map: base pins (Library regions) plus items placed one by one as they're found.
+   o.full: the full-screen version (one-finger drag, zoom buttons). Otherwise a small map with a ⤢ button;
+   tapping an empty part of it also opens full screen (o.onFull). */
 async function geoPlotMap(o){
   const box=o.box, t=o.t; if(!box||!t) return null;
   box.innerHTML=`<div class="libmap-msg">Loading the map…</div>`;
   try{ await libLoadLeaflet(); }catch(e){ if(document.body.contains(box)) box.innerHTML=`<div class="libmap-msg">The map needs an internet connection.</div>`; return null; }
   if(!document.body.contains(box)) return null; box.innerHTML="";
-  const touch=libIsTouch(), m=L.map(box,{zoomSnap:0.5,scrollWheelZoom:false,dragging:!touch,tap:false});
+  const touch=libIsTouch(), m=L.map(box,o.full?{zoomSnap:0.5}:{zoomSnap:0.5,scrollWheelZoom:false,dragging:!touch,tap:false});
   libBaseTiles(m); if(o.onMap) o.onMap(m);
-  if(touch) box.insertAdjacentHTML("beforeend",`<div class="rmap-hint">Two fingers to move · tap a dot</div>`);
-  const pts=(o.base||[]).slice(); let prog=true, user=false;
+  if(!o.full){
+    box.insertAdjacentHTML("beforeend",`<button type="button" class="mapexp" aria-label="Make the map bigger">${svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',20)}</button>`);
+    if(touch) box.insertAdjacentHTML("beforeend",`<div class="rmap-hint bl">Tap the map to make it bigger</div>`);
+    const b=box.querySelector(".mapexp"); L.DomEvent.disableClickPropagation(b); b.onclick=e=>{ e.preventDefault(); if(o.onFull) o.onFull(m); };
+    m.on("click",()=>{ if(o.onFull) o.onFull(m); });
+  }
+  const pts=(o.base||[]).slice(); let prog=true, user=false, shown=0, groups=[];
   const v=o.getView();
   m.on("movestart",()=>{ if(!prog) user=true; });
   m.on("moveend",()=>{ if(user) o.setView({c:m.getCenter(),z:m.getZoom()}); });
-  const fitAll=()=>{ if(user) return; const ll=pts.map(p=>p.ll); if(!ll.length) return; prog=true;
-    if(ll.length>1) m.fitBounds(ll,{paddingTopLeft:[30,30],paddingBottomRight:[110,30],maxZoom:14,animate:false}); else m.setView(ll[0],12,{animate:false});
+  const fitPts=ps=>{ const ll=ps.map(p=>p.ll); if(!ll.length) return; prog=true;
+    if(ll.length>1) m.fitBounds(ll,{paddingTopLeft:[30,30],paddingBottomRight:[o.full?44:110,30],maxZoom:14,animate:false}); else m.setView(ll[0],12,{animate:false});
     setTimeout(()=>{ prog=false; },700); };
+  const fitAll=()=>{ if(user) return; groups=geoGroups(pts); fitPts(groups.length?groups[0].pts:pts); shown=0; tell(); };
+  const tell=()=>{ if(o.groups) o.groups(groups.length>1?groups:[],shown,i=>{ shown=i; user=false; fitPts(groups[i].pts); setTimeout(()=>{ user=false; },750); tell(); }); };
   if(v){ m.setView(v.c,v.z); user=true; } else if(pts.length) fitAll(); else m.setView([20,0],2);
   setTimeout(()=>{ prog=false; try{ m.invalidateSize(); }catch(e){} },700);
   const cl=libCluster(m,()=>pts);
-  const items=o.items||[], n=items.length; let done=0, miss=0, viewed=!!v||pts.length>0;
-  if(o.say) o.say(0,n,0);
+  const items=o.items||[], n=items.length, missed=[]; let done=0, viewed=!!v||pts.length>0;
+  if(o.say) o.say(0,n,missed);
   if(!viewed&&!items.some(x=>geoLL(x.it))){ const a=await geoTripAnchor(t); if(!document.body.contains(box)) return m; if(a&&!user&&!pts.length){ prog=true; m.setView(a,10,{animate:false}); setTimeout(()=>{prog=false},700); } }
   for(const x of items){
     if(!document.body.contains(box)) return m;
     const ll=await geoFindItem(t,x.it);
     if(!document.body.contains(box)) return m;
-    done++; if(ll){ pts.push({ll,name:geoItemName(x.it),cls:x.cls,rank:x.rank||0,click:x.click}); try{ cl.draw(); }catch(e){} if(pts.length<=2||done%15===0) fitAll(); } else miss++;
-    if(o.say) o.say(done,n,miss);
+    done++;
+    if(ll){ pts.push({ll,name:geoItemName(x.it),cls:x.cls,rank:x.rank||0,click:x.click,leg:geoNorm(x.it.city),item:true}); try{ cl.draw(); }catch(e){} if(pts.length<=2||done%15===0) fitAll(); }
+    else missed.push(x);
+    if(o.say) o.say(done,n,missed);
   }
-  fitAll(); try{ cl.draw(); }catch(e){}
+  if(user){ groups=geoGroups(pts); tell(); } else fitAll();
+  try{ cl.draw(); }catch(e){}
   return m;
 }
-function geoSayHTML(done,n,miss){ return done<n?`<span class="gm-busy">Finding places on the map… ${done} of ${n}</span>`:(miss?`<span>${miss} not found on the map (no address or town)</span>`:""); }
+function geoSayHTML(done,n,missed,src){
+  if(done<n) return `<span class="gm-busy">Finding places on the map… ${done} of ${n}</span>`;
+  return missed.length?`<button type="button" class="gm-miss" data-geomiss="${src}">${missed.length} couldn’t be placed ›</button>`:"";
+}
+var geoMissed={trip:[],plan:[]};
+function geoShowMissed(src){
+  const list=geoMissed[src]||[]; if(!list.length) return;
+  const b=libSheet("Not on the map",`<p class="lfine" style="margin:0 0 10px">The app couldn’t find where these are. Tap one to open it and add a town or a fuller address.</p>
+    ${list.map((x,i)=>`<button type="button" class="gm-row" data-gmi="${i}"><b>${esc(geoItemName(x.it))}</b><span>${esc([x.it.city,x.it.address||x.it.location||x.it.town].filter(Boolean).join(" · ")||"No address or town")}</span></button>`).join("")}`);
+  b.onclick=e=>{ const r=e.target.closest("[data-gmi]"); if(!r) return; const x=list[+r.dataset.gmi]; const d=document.getElementById("libDlg");
+    try{ d.close(); }catch(err){} document.body.classList.remove("modal-open"); geoCloseFull(); if(x&&x.click) x.click(); };
+}
+function geoGroupsHTML(groups,shown){
+  if(!groups.length) return "";
+  return `<span class="gm-groups">${groups.map((g,i)=>`<button type="button" class="gm-grp" data-geogrp="${i}" aria-pressed="${i===shown}">${esc(g.name||"Here")} (${g.n})</button>`).join("")}</span>`;
+}
+/* the key under a map: legend, groups, progress; wires its own buttons */
+function geoKeyWire(el,src,getGo){
+  if(!el) return;
+  el.onclick=e=>{ const ms=e.target.closest("[data-geomiss]"); if(ms){ geoShowMissed(src); return; }
+    const g=e.target.closest("[data-geogrp]"); if(g){ const go=getGo(); if(go) go(+g.dataset.geogrp); } };
+}
 /* trip home map: Library regions as leg dots, plus every stay, activity and meal */
 function tripMapEntries(t){
   const out=[], nm=it=>it&&geoItemName(it);
   (t.hotels||[]).forEach(h=>{ if(nm(h)) out.push({it:h,kind:"hotel",cls:"tm-stay",rank:1}); });
   (t.activities||[]).forEach(a=>{ if(nm(a)) out.push({it:a,kind:"activity",cls:"tm-act",rank:2}); });
   (t.dining||[]).forEach(d=>{ if(nm(d)) out.push({it:d,kind:"dining",cls:"tm-meal",rank:3}); });
-  out.forEach(x=>{ x.click=()=>openForm(x.kind,x.it.id); });
+  out.forEach(x=>{ x.click=()=>{ geoCloseFull(); openForm(x.kind,x.it.id); }; });
   return out;
+}
+function tripMapKeys(ents){
+  const has=k=>ents.some(x=>x.kind===k);
+  return [has("hotel")?`<span><i class="k-stay"></i>Stays</span>`:"",has("activity")?`<span><i class="k-act"></i>Activities</span>`:"",has("dining")?`<span><i class="k-meal"></i>Meals</span>`:""].filter(Boolean).join("");
 }
 function tripMapHTML(t){
   if(!t||!t.trip) return "";
   const legs=(t.trip.cities||[]).some(c=>c&&c.name), ents=tripMapEntries(t);
   if(!legs&&!ents.length) return ""; /* nothing to place yet */
-  const has=k=>ents.some(x=>x.kind===k);
-  const keys=[has("hotel")?`<span><i class="k-stay"></i>Stays</span>`:"",has("activity")?`<span><i class="k-act"></i>Activities</span>`:"",has("dining")?`<span><i class="k-meal"></i>Meals</span>`:""].filter(Boolean).join("");
   return `<div class="card pmapcard tmapcard"><div id="tripMap" class="pmap" role="application" aria-label="Map of this trip"></div>
-    <p class="pmap-key">${keys}${ents.length?`<span>Tap a dot to open it</span>`:`<span>Stays, activities and meals show here once you add them</span>`}<span id="tripMapSay"></span></p></div>`;
+    <p class="pmap-key" id="tripMapKey">${tripMapKeys(ents)}${ents.length?`<span>Tap a dot to open it</span>`:`<span>Stays, activities and meals show here once you add them</span>`}<span id="tripMapGroups"></span><span id="tripMapSay"></span></p></div>`;
+}
+function tripMapOpts(t,box,full){
+  let base=[]; try{ base=libTripRegions(t).filter(x=>libHasLL(x.r)).map(x=>({ll:libRegionLL(x.r),name:x.c.name||x.r.name||"",cls:`lc-${libLegCol(x.c)} tm-leg`,rank:0,leg:geoNorm(x.c.name),click:()=>{ geoCloseFull(); libAct("tripregion",`${t.id}|${x.p.id}|${x.r.id}`); }})); }catch(e){}
+  const tid=t.id, pre=full?"geoFull":"tripMap";
+  let go=null;
+  geoKeyWire(document.getElementById(full?"geoFullKey":"tripMapKey"),"trip",()=>go);
+  return {box,t,base,items:tripMapEntries(t),full,
+    getView:()=>full?null:tripMapViews[tid], setView:v=>{ if(!full) tripMapViews[tid]=v; },
+    say:(d,n,missed)=>{ geoMissed.trip=missed; const s=document.getElementById(pre+"Say"); if(s) s.innerHTML=geoSayHTML(d,n,missed,"trip"); },
+    groups:(gs,shown,fn)=>{ go=fn; const s=document.getElementById(pre+"Groups"); if(s) s.innerHTML=geoGroupsHTML(gs,shown); },
+    onFull:full?null:m=>geoOpenFull("trip",m)};
 }
 function tripInitMap(){
   const box=document.getElementById("tripMap"), t=data; if(!box||!t) return;
   if(tripMapObj){ try{tripMapObj.remove()}catch(e){} tripMapObj=null; }
-  let base=[]; try{ base=libTripRegions(t).filter(x=>libHasLL(x.r)).map((x,i)=>({ll:libRegionLL(x.r),name:x.c.name||x.r.name||"",cls:`lc-${libLegCol(x.c)} tm-leg`,rank:0,click:()=>libAct("tripregion",`${t.id}|${x.p.id}|${x.r.id}`)})); }catch(e){}
-  const tid=t.id;
-  geoPlotMap({box,t,base,items:tripMapEntries(t),onMap:m=>{ tripMapObj=m; },
-    getView:()=>tripMapViews[tid], setView:v=>{ tripMapViews[tid]=v; },
-    say:(d,n,x)=>{ const s=document.getElementById("tripMapSay"); if(s) s.innerHTML=geoSayHTML(d,n,x); }});
+  const o=tripMapOpts(t,box,false); o.onMap=m=>{ tripMapObj=m; };
+  geoPlotMap(o);
 }
 /* Planning's map: the cards the filters show, colored by Idea / Shortlist / Booked */
+function planMapKeys(list){
+  const has=s=>list.some(e=>(e.researchStatus||"research")===s);
+  return EXPLORE_STATUS.filter(has).map(s=>`<span><i class="k-${s}"></i>${STATUS_LABEL[s]}</span>`).join("");
+}
 function planMapHTML(list){
   planMapIds=list.map(e=>e.id);
-  const has=s=>list.some(e=>(e.researchStatus||"research")===s);
-  const keys=EXPLORE_STATUS.filter(has).map(s=>`<span><i class="k-${s}"></i>${STATUS_LABEL[s]}</span>`).join("");
   return `<div class="card pmapcard planmapcard"><div id="planMap" class="pmap" role="application" aria-label="Map of these Planning cards"></div>
-    <p class="pmap-key">${list.length?`${keys}<span>Tap a dot to open its card</span>`:`<span>No cards match these filters</span>`}<span id="planMapSay"></span></p></div>`;
+    <p class="pmap-key" id="planMapKey">${list.length?`${planMapKeys(list)}<span>Tap a dot to open its card</span>`:`<span>No cards match these filters</span>`}<span id="planMapGroups"></span><span id="planMapSay"></span></p></div>`;
+}
+function planMapCards(t){ return planMapIds.map(id=>(t.explore||[]).find(e=>e&&e.id===id)).filter(Boolean); }
+function planMapOpts(t,box,full){
+  const key=t.id+"|"+planMapIds.join(","), pre=full?"geoFull":"planMap";
+  const items=planMapCards(t).map(e=>{ const s=e.researchStatus||"research"; return {it:e,cls:`pc-${s}`,rank:s==="booked"?1:s==="shortlist"?2:3,click:()=>{ geoCloseFull(); openForm("explore",e.id); }}; });
+  let go=null;
+  geoKeyWire(document.getElementById(full?"geoFullKey":"planMapKey"),"plan",()=>go);
+  return {box,t,base:[],items,full,
+    getView:()=>full?null:planMapViews[key], setView:v=>{ if(!full) planMapViews[key]=v; },
+    say:(d,n,missed)=>{ geoMissed.plan=missed; const s=document.getElementById(pre+"Say"); if(s) s.innerHTML=geoSayHTML(d,n,missed,"plan"); },
+    groups:(gs,shown,fn)=>{ go=fn; const s=document.getElementById(pre+"Groups"); if(s) s.innerHTML=geoGroupsHTML(gs,shown); },
+    onFull:full?null:m=>geoOpenFull("plan",m)};
 }
 function planInitMap(){
   const box=document.getElementById("planMap"), t=data; if(!box||!t) return;
   if(planMapObj){ try{planMapObj.remove()}catch(e){} planMapObj=null; }
-  const ids=planMapIds.slice(), key=t.id+"|"+ids.join(","), cards=ids.map(id=>(t.explore||[]).find(e=>e&&e.id===id)).filter(Boolean);
-  const items=cards.map(e=>{ const s=e.researchStatus||"research"; return {it:e,cls:`pc-${s}`,rank:s==="booked"?1:s==="shortlist"?2:3,click:()=>openForm("explore",e.id)}; });
-  geoPlotMap({box,t,base:[],items,onMap:m=>{ planMapObj=m; },
-    getView:()=>planMapViews[key], setView:v=>{ planMapViews[key]=v; },
-    say:(d,n,x)=>{ const s=document.getElementById("planMapSay"); if(s) s.innerHTML=geoSayHTML(d,n,x); }});
+  const o=planMapOpts(t,box,false); o.onMap=m=>{ planMapObj=m; };
+  geoPlotMap(o);
 }
+/* v69: full-screen trip / Planning map (same pattern as the Library's region map) */
+var geoFullObj=null, geoFullSmall=null;
+function geoCloseFull(){
+  const ov=document.getElementById("geoFull"); if(!ov) return;
+  const big=geoFullObj, small=geoFullSmall; geoFullObj=null; geoFullSmall=null;
+  try{ if(big&&small&&document.body.contains(small._container)) small.setView(big.getCenter(),Math.max(2,big.getZoom()-1),{animate:false}); }catch(e){}
+  try{ if(big) big.remove(); }catch(e){}
+  ov.remove();
+  if(!document.querySelector("dialog[open]")) document.body.classList.remove("modal-open");
+}
+function geoOpenFull(src,small){
+  const t=data; if(!t) return;
+  geoCloseFull(); geoFullSmall=small||null;
+  const sub=src==="plan"?"Planning":"Trip map", title=t.trip&&t.trip.title||"Map";
+  const keys=src==="plan"?planMapKeys(planMapCards(t)):tripMapKeys(tripMapEntries(t));
+  const ov=document.createElement("div"); ov.id="geoFull"; ov.className="fullmap"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label",`Map of ${title}`);
+  ov.innerHTML=`<div class="fullmap-hd"><div class="fullmap-t"><p>${esc(sub)}</p><h2>${esc(title)}</h2></div><button type="button" class="fullmap-x" id="geoFullX">Close</button></div>
+    <div class="fullmap-map" id="geoFullMap"><div class="libmap-msg">Loading the map…</div></div>
+    <p class="fullmap-key pmap-key" id="geoFullKey">${keys}<span class="fullmap-tip">Drag to move · pinch or use + and − to zoom · tap a dot to open it</span><span id="geoFullGroups"></span><span id="geoFullSay"></span></p>`;
+  document.body.appendChild(ov); document.body.classList.add("modal-open");
+  document.getElementById("geoFullX").onclick=geoCloseFull;
+  const box=document.getElementById("geoFullMap");
+  const o=src==="plan"?planMapOpts(t,box,true):tripMapOpts(t,box,true);
+  o.onMap=m=>{ geoFullObj=m; };
+  geoPlotMap(o);
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&document.getElementById("geoFull")) geoCloseFull(); });
 function tripMapsAfter(){
+  if(document.getElementById("geoFull")&&!document.getElementById("tripMap")&&!document.getElementById("planMap")) geoCloseFull();
   if(document.getElementById("tripMap")) tripInitMap();
   else if(tripMapObj&&!document.body.contains(tripMapObj._container)){ try{tripMapObj.remove()}catch(e){} tripMapObj=null; }
   const sel=document.getElementById("planTypeSel");
