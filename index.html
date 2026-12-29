@@ -3657,7 +3657,7 @@ function renderTrips(){
     </div>`;
 }
 
-const APP_VERSION="v75", DOCS_UPDATED="December 28, 2026";
+const APP_VERSION="v76", DOCS_UPDATED="December 29, 2026";
 function renderDocs(){
   const h=(t)=>`<div class="sec" style="margin:22px 2px 8px"><h2 style="font-size:17px">${t}</h2></div>`;
   const p=(html)=>`<p style="font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px">${html}</p>`;
@@ -3708,7 +3708,7 @@ function renderDocs(){
     ${p(`Open any stay, activity, meal or Planning card and use <b>After</b> at the bottom of the form: your own stars and impressions, separate from Google and Must Do, saved with the date. They show on the card, and on the Library item it came from. For a booked Planning card, add them on the itinerary copy.`)}
     ${h("Planning labels")}
     ${p(`Planning cards are <b>Idea</b>, <b>Shortlist</b>, <b>Booked</b> or <b>Set aside</b>. Set aside is for places you’ve ruled out (booked up, too far, not for us): pick it in the card’s Status and add a short “Why not?”. Set-aside cards leave <b>All</b>, the other filters and the map; the <b>Set aside</b> button in the status row shows them, faded, with the reason, and you can move one back to Shortlist anytime. Types include <b>On the water</b> (kayaks, paddle boards, boat rentals, charters, sailing, whale and dolphin trips) and <b>Fishing</b> (any kind); cards that said Cruise / Boat Trip or Fishing Charter changed over by themselves. The type buttons and the sections below them run A to Z. While you scroll, the search box and the Idea / Shortlist / Booked buttons stay at the top; the leg and type rows scroll away with the list.`)}
-    ${p(`<b>Websites:</b> a place’s own website shows as a small link right under its name (like “habitation-anse-couleuvre.com ›”); tap it to open the site. Add or change it in the card’s <b>Website</b> box. Booking a Planning card carries it along. A stay without its own website shows its <b>Airbnb</b>, <b>Vrbo</b> or <b>Booking.com</b> page there instead, opened with your dates.`)}
+    ${p(`<b>Link under the name:</b> stays, activities, restaurants, rental cars and Planning cards show a small link right under the name (like “Vrbo ›” or “habitation-anse-couleuvre.com ›”); tap it to open the page. To add or change it, tap the card and paste into the <b>Link</b> box under the name. Any link works: the place’s own website, Airbnb, Vrbo, Booking.com or TripAdvisor. On stays, Airbnb, Vrbo and Booking.com open with your dates. With nothing in the box, a card shows an Airbnb, Vrbo, Booking.com (stays) or TripAdvisor page if one is already saved on it. Booking a Planning card carries the link along.`)}
     ${p(`<b>Review sites:</b> Planning cards, stays, activities and meals list the same review sites every time: TripAdvisor and Google, plus Booking.com on stays. An Airbnb or Vrbo stay also shows that site first, linked to the listing. On stays, the Airbnb, Vrbo and Booking.com lines open with your dates and 2 adults filled in (shown in grey, like “Mar 16–25”: the stay’s own dates, else its leg’s dates, else the trip’s), so one tap shows whether it’s free. Each line shows the score and number of reviews, or dashes when none are saved yet. Tap a site’s name to open it (its page for the place if a link is saved, otherwise a search) to read reviews and see photos. To fill one in, open the card and type the score and number of reviews under Review sites. Booking a Planning card brings its ratings along.`)}
     ${p(`<b>In short and Town:</b> a Planning card can carry a one-line summary in bold under its name (“Sandy swim beach · calm · busy weekends”) and the town it’s actually in, shown with a pin. Fill them in on the card’s form under <b>In short</b> and <b>Town</b>. When a trip has only one leg, cards don’t repeat the leg’s name; with several legs, cards show “Town · Leg”. Search also looks in both.`)}
     ${h("Recipes, grocery lists, food shops and car rentals")}
@@ -4057,6 +4057,7 @@ function rentalCard(r){ return `<div class="card stripe orange tap" data-edit="r
     <div class="cardhead"><span class="glyph" style="background:#FDE8D4;color:#E8731A">${svg(I.rental,20)}</span>
       <span><span class="ttl">${esc(r.company||"Rental car")}</span><span class="subttl">${esc([r.city,r.vehicleType].map(x=>String(x||"").trim()).filter(Boolean).join(" · "))}</span></span>
       <span class="rt"><span class="badge" style="background:#FDE8D4;color:#9a4710">Car</span></span></div>
+    ${siteLinkHTML(r)}
     <div class="ci">
       ${dateBox("Pick-up",r.pickupDate,r.pickupTime)}${dateBox("Drop-off",r.dropoffDate,r.dropoffTime)}
     </div>
@@ -4064,7 +4065,7 @@ function rentalCard(r){ return `<div class="card stripe orange tap" data-edit="r
     ${r.dropoffLocation?`<div class="meta">${svg(I.pin,16)}<span><b>Drop off:</b> ${esc(r.dropoffLocation)}</span></div>`:""}
     ${r.cost?`<div class="meta">${svg(I.euro,16)}<span>${esc(r.cost)}</span></div>`:""}
     ${r.confirmation?`<div class="conf">${svg(I.hash,16)}<span class="k">Confirmation</span><span class="v">${esc(r.confirmation)}</span></div>`:""}
-    ${(r.phone||r.email||r.website)?`<div class="linkrow">${r.phone?`<a href="tel:${esc(r.phone)}">${svg(I.phone,16)}Call</a>`:""}${r.email?`<a href="mailto:${esc(r.email)}">${svg(I.globe,16)}Email</a>`:""}${r.website?`<a href="${esc(r.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a>`:""}</div>`:""}
+    ${(r.phone||r.email)?`<div class="linkrow">${r.phone?`<a href="tel:${esc(r.phone)}">${svg(I.phone,16)}Call</a>`:""}${r.email?`<a href="mailto:${esc(r.email)}">${svg(I.globe,16)}Email</a>`:""}</div>`:""}
     ${r.notes?`<div class="info blue">${svg(I.info,16)}<span>${esc(r.notes)}</span></div>`:""}</div></div>`; }
 
 function transferModeLabel(m){ return m||"Transfer"; }
@@ -4123,7 +4124,7 @@ function renderHotels(){
       ${conf?`<div class="conflist"><div class="lbl">Confirmation numbers</div>${conf}</div>`:""}
       ${h.address?`<div class="meta">${svg(I.pin,16)}<span>${esc(h.address)}</span></div>`:""}
       ${rvBlock(h,true)}
-      ${(h.phone||h.email||(h.website&&!siteLinkHTML(h,true)))?`<div class="linkrow">${h.phone?`<a href="tel:${esc(h.phone)}">${svg(I.phone,16)}Call</a>`:""}${h.email?`<a href="mailto:${esc(h.email)}">${svg(I.globe,16)}Email</a>`:""}${h.website&&!siteLinkHTML(h,true)?`<a href="${esc(h.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a>`:""}</div>`:""}
+      ${(h.phone||h.email)?`<div class="linkrow">${h.phone?`<a href="tel:${esc(h.phone)}">${svg(I.phone,16)}Call</a>`:""}${h.email?`<a href="mailto:${esc(h.email)}">${svg(I.globe,16)}Email</a>`:""}</div>`:""}
       ${h.notes?`<div class="info ${col==='amber'?'amber':col==='green'?'green':col==='blue'?'blue':''}">${svg(I.info,16)}<span>${esc(h.notes)}</span></div>`:""}</div></div>`;
   }).join("");
   body+=`<button class="addbtn" data-add="hotel">${svg(I.plus,16)} Add a stay</button>`;
@@ -4147,7 +4148,6 @@ function renderActivities(){
       ${a.location?`<div class="meta">${svg(I.pin,16)}<span>${esc(a.location)}</span></div>`:""}
       ${a.price?`<div class="meta">${svg(I.euro,16)}<span>${esc(a.price)}</span></div>`:""}
       ${a.confirmation?`<div class="conf">${svg(I.hash,16)}<span class="k">Booking</span><span class="v">${esc(a.confirmation)}</span></div>`:""}
-      ${a.website&&!siteUrl(a)?`<div class="linkrow"><a href="${esc(a.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a></div>`:""}
       ${a.notes?`<div class="info purple">${svg(I.info,16)}<span>${esc(a.notes)}</span></div>`:""}</div></div>`;
   }).join("");
   body+=`<button class="addbtn" data-add="activity">${svg(I.plus,16)} Add activity</button>`;
@@ -4279,26 +4279,39 @@ function rvStored(it){ // what's on file, by site (new list first, then the old 
 }
 /* v71: an Airbnb or Vrbo listing always shows that site first, linked to the listing */
 /* v74: the place's own website, shown under its name */
-function siteUrl(it){ let u=String(it&&it.website||"").trim(); if(!u) return ""; if(!/^https?:\/\//i.test(u)) u="https://"+u;
-  if(/(airbnb|vrbo|booking\.com|tripadvisor)\./i.test(u)) return ""; return u; }
+/* v76: a usable link from whatever was typed or pasted (adds https://, picks the link out of shared text); "" if there is none */
+function siteNorm(t){ t=String(t||"").trim(); const m=t.match(/https?:\/\/[^\s"'<>]+/i); if(m) return m[0].replace(/[).,;]+$/,"");
+  const b=t.match(/(?:^|\s)((?:[a-z0-9-]+\.)+[a-z]{2,}(?:[\/?#][^\s"'<>]*)?)/i); return b?"https://"+b[1].replace(/[).,;]+$/,""):""; }
+function siteHost(u){ return String(u||"").replace(/^https?:\/\//i,"").split(/[\/?#:]/)[0].replace(/^www\./i,"").toLowerCase(); }
+function siteKnown(u){ const h=siteHost(u); return /(^|\.)(airbnb|vrbo|tripadvisor)\./.test(h)||/(^|\.)booking\.com$/.test(h)?rvSite(h):""; }
+function siteUrl(it){ const u=siteNorm(it&&it.website); return u&&!siteKnown(u)?u:""; }
 /* v75: a stay with no website of its own links to its Airbnb, Vrbo or Booking.com page instead (only a stored page, never a search) */
 function siteListing(it){
-  const page=u=>{ u=String(u||"").trim(); return /^https?:\/\//i.test(u)&&!/searchresults|\/s\/|\/search\b/i.test(u)?u:""; };
+  const page=u=>{ u=siteNorm(u); return /^https?:\/\//i.test(u)&&!/searchresults|\/s\/|\/search\b/i.test(u)?u:""; };
   const m=rvStored(it), rent=rvRental(it);
   if(rent){ const u=page((m.get(rent)||{}).url)||page(rvListingUrl(it,rent)); if(u) return {site:rent,url:u}; }
   let bu=page((m.get("Booking.com")||{}).url);
-  if(!bu) for(const f of [it.source,it.website,it.url,it.details,it.notes]){ const mm=String(f||"").match(/https?:\/\/[^\s"']*booking\.com\/[^\s"']+/i); if(mm&&(bu=page(mm[0].replace(/[).,;]+$/,"")))) break; }
+  if(!bu) for(const f of [it.source,siteNorm(it.website),it.url,it.details,it.notes]){ const mm=String(f||"").match(/https?:\/\/[^\s"']*booking\.com\/[^\s"']+/i); if(mm&&(bu=page(mm[0].replace(/[).,;]+$/,"")))) break; }
   return bu?{site:"Booking.com",url:bu}:null;
 }
-function siteLinkHTML(it,stay){ let u=siteUrl(it), lbl="";
-  if(u) lbl=u.replace(/^https?:\/\//i,"").replace(/^www\./i,"").split(/[\/?#]/)[0];
-  else if(stay){ const l=siteListing(it); if(!l) return ""; u=rvWithDates(l.site,l.url,rvStayDates(it)); lbl=l.site; }
-  else return "";
-  return `<a class="sitelink" data-lookup href="${esc(u)}" target="_blank" rel="noopener">${svg(I.globe,15)}<span>${esc(lbl)}</span><span class="sl-ch">›</span></a>`; }
+/* v76: what shows under the name: the link typed on the card, else a stay's stored listing, else the Planning card it was booked from, else a stored TripAdvisor page. Never a search. */
+function siteLink(it,stay){
+  const u=siteNorm(it&&it.website), k=u?siteKnown(u):"";
+  if(u) return {url:stay&&k?rvWithDates(k,u,rvStayDates(it)):u,lbl:k||siteHost(u)};
+  if(stay){ const l=siteListing(it); if(l) return {url:rvWithDates(l.site,l.url,rvStayDates(it)),lbl:l.site}; }
+  if(it&&it.fromExplore){ const ex=(data.explore||[]).find(x=>x.id===it.fromExplore);
+    if(ex){ const o=siteNorm(ex.website), ok=o?siteKnown(o):"", l=o?{site:ok,url:o}:(stay?siteListing(ex):null);
+      if(l) return {url:stay&&l.site?rvWithDates(l.site,l.url,rvStayDates(it)):l.url,lbl:l.site||siteHost(l.url)}; } }
+  const ta=siteNorm((rvStored(it).get("TripAdvisor")||{}).url)||rvTAUrl(it);
+  return ta&&siteKnown(ta)==="TripAdvisor"&&!/\/search\b/i.test(ta)?{url:ta,lbl:"TripAdvisor"}:null;
+}
+function siteLinkHTML(it,stay){ const l=siteLink(it,stay); if(!l) return "";
+  return `<a class="sitelink" data-lookup href="${esc(l.url)}" target="_blank" rel="noopener">${svg(I.globe,15)}<span>${esc(l.lbl)}</span><span class="sl-ch">›</span></a>`; }
 function rvRental(it){ const txt=[it&&it.source,it&&it.name,it&&it.website,it&&it.url,it&&it.propertyType].map(x=>String(x||"")).join(" ");
   if(/airbnb\./i.test(txt)||/\bairbnb\b/i.test(txt)) return "Airbnb"; if(/vrbo\./i.test(txt)||/\bvrbo\b/i.test(txt)) return "Vrbo";
   const r=(Array.isArray(it&&it.ratings)?it.ratings:[]).map(x=>rvSite(x&&x.site)).find(x=>x==="Airbnb"||x==="Vrbo"); return r||""; }
 function rvListingUrl(it,site){ const re=site==="Airbnb"?/https?:\/\/[^\s"']*airbnb\.[^\s"']+/i:/https?:\/\/[^\s"']*vrbo\.[^\s"']+/i;
+  { const w=siteNorm(it&&it.website); if(w&&siteKnown(w)===site) return w; } /* v76 */
   for(const f of [it&&it.source,it&&it.website,it&&it.url,it&&it.details,it&&it.notes]){ const mm=String(f||"").match(re); if(mm) return mm[0].replace(/[).,;]+$/,""); } return ""; }
 /* v73: stay links open with our dates filled in (card's own dates, else its leg's range, else the trip's) */
 const RV_MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
@@ -4317,15 +4330,16 @@ function rvStayDates(it){
 function rvDatesLbl(dt){ if(!dt) return ""; const mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const [y1,m1,d1]=dt.a.split("-").map(Number),[y2,m2,d2]=dt.b.split("-").map(Number);
   return m1===m2?`${mn[m1-1]} ${d1}–${d2}`:`${mn[m1-1]} ${d1}–${mn[m2-1]} ${d2}`; }
-function rvWithDates(site,url,dt){
-  if(!dt||!url) return url; const j=url.includes("?")?"&":"?";
-  if(site==="Airbnb") return url+j+`check_in=${dt.a}&check_out=${dt.b}&adults=2`;
-  if(site==="Vrbo") return url+j+`startDate=${dt.a}&endDate=${dt.b}&adults=2`;
-  if(site==="Booking.com") return url+j+`checkin=${dt.a}&checkout=${dt.b}&group_adults=2&no_rooms=1`;
-  return url;
+function rvWithDates(site,url,dt){ /* v76: replaces dates and guests already in a copied link */
+  if(!dt||!url) return url;
+  const add={Airbnb:`check_in=${dt.a}&check_out=${dt.b}&adults=2`,Vrbo:`startDate=${dt.a}&endDate=${dt.b}&adults=2`,"Booking.com":`checkin=${dt.a}&checkout=${dt.b}&group_adults=2&no_rooms=1`}[site];
+  if(!add) return url;
+  const base=url.split("#")[0], q=base.indexOf("?"), path=q<0?base:base.slice(0,q);
+  const keep=(q<0?"":base.slice(q+1)).split("&").filter(x=>x&&!/^(check_?in|check_?out|chkin|chkout|start_?date|end_?date|d1|d2|adults|guests|group_adults|no_rooms|req_adults)(=|$)/i.test(x));
+  return path+"?"+[...keep,add].join("&");
 }
 const RV_DATED=["Airbnb","Vrbo","Booking.com"];
-function rvTAUrl(it){ for(const f of [it&&it.source,it&&it.website,it&&it.url,it&&it.details,it&&it.notes]){ const mm=String(f||"").match(/https?:\/\/[^\s"']*tripadvisor\.[^\s"']+/i); if(mm) return mm[0].replace(/[).,;]+$/,""); } return ""; }
+function rvTAUrl(it){ for(const f of [it&&it.source,siteNorm(it&&it.website),it&&it.url,it&&it.details,it&&it.notes]){ const mm=String(f||"").match(/https?:\/\/[^\s"']*tripadvisor\.[^\s"']+/i); if(mm) return mm[0].replace(/[).,;]+$/,""); } return ""; }
 function rvRows(it,stay){
   const rent=rvRental(it), m=rvStored(it), sites=[...(rent?[rent]:[]),...RV_BASE,...(stay?[RV_STAY]:[])];
   if(rent){ const r=m.get(rent)||{site:rent,score:"",reviews:"",url:""}; if(!r.url) r.url=rvListingUrl(it,rent); m.set(rent,r); }
@@ -4600,7 +4614,7 @@ function bookItActivity(e){
       } else if(kind==="hotel"){
         data.hotels.push({id:uid(),fromExplore:src.id,name:src.name,city:src.city||"",checkIn:src.plannedDate||"",checkInTime:"",checkOut:"",checkOutTime:"",address:addr,phone:"",email:"",website:src.website||"",confirmations:[],notes:src.details||""});
       } else if(kind==="rental"){
-        data.rentals.push({id:uid(),fromExplore:src.id,company:src.name,city:src.city||"",pickupDate:src.plannedDate||"",pickupTime:src.plannedTime||"",dropoffDate:"",dropoffTime:"",pickupLocation:addr,dropoffLocation:"",vehicleType:"",cost:"",confirmation:"",phone:"",email:"",website:"",notes:src.details||""});
+        data.rentals.push({id:uid(),fromExplore:src.id,company:src.name,city:src.city||"",pickupDate:src.plannedDate||"",pickupTime:src.plannedTime||"",dropoffDate:"",dropoffTime:"",pickupLocation:addr,dropoffLocation:"",vehicleType:"",cost:"",confirmation:"",phone:"",email:"",website:src.website||"",notes:src.details||""});
       } else if(kind==="transfer"){
         data.transfers.push({id:uid(),fromExplore:src.id,mode:"",provider:src.name||"",fromCity:"",toCity:"",city:src.city||"",date:src.plannedDate||"",time:src.plannedTime||"",cost:"",confirmation:"",notes:src.details||""});
       }
@@ -4724,12 +4738,13 @@ const SCHEMA={
     {k:"booking",l:"How to book",ph:"Buy at station or DB Navigator app"},{k:"email",l:"Email",t:"email",ph:"operator@example.com"},{k:"notes",l:"Notes",t:"textarea"}]},
   rental:{title:"Rental car",fields:[
     {k:"company",l:"Company",ph:"Hertz, Europcar…"},
+    {k:"website",l:"Link (website, Airbnb, Vrbo…)",t:"link",ph:"Paste a link; it shows under the name"},
     {k:"confirmation",l:"Confirmation"},
     {k:"pickupDate",l:"Pick-up date",t:"date"},{k:"pickupTime",l:"Pick-up time",t:"time"},
     {k:"dropoffDate",l:"Drop-off date",t:"date"},{k:"dropoffTime",l:"Drop-off time",t:"time"},
     {k:"pickupLocation",l:"Pick-up location",t:"textarea-sm"},{k:"dropoffLocation",l:"Drop-off location",t:"textarea-sm"},
     {k:"vehicleType",l:"Vehicle type",ph:"Economy, SUV, Convertible…"},
-    {k:"cost",l:"Cost",ph:"$150"},{k:"phone",l:"Phone"},{k:"email",l:"Email",t:"email",ph:"rentals@hertz.com"},{k:"website",l:"Website",ph:"https://"},{k:"notes",l:"Notes",t:"textarea"},
+    {k:"cost",l:"Cost",ph:"$150"},{k:"phone",l:"Phone"},{k:"email",l:"Email",t:"email",ph:"rentals@hertz.com"},{k:"notes",l:"Notes",t:"textarea"},
     ...RESEARCH_FIELDS]},
   transfer:{title:"Transfer",fields:[
     {k:"mode",l:"Mode",t:"select",opts:[["","— Select mode —"],["Taxi","Taxi"],["Rideshare","Rideshare (Uber / Lyft)"],["Shuttle","Shuttle / Bus"],["Walk","Walk"],["Ferry","Ferry"],["Other","Other"]]},
@@ -4741,28 +4756,33 @@ const SCHEMA={
     {k:"cost",l:"Cost",ph:"$35"},{k:"notes",l:"Notes",t:"textarea"}]},
   hotel:{title:"Stay",fields:[
     {k:"propertyType",l:"Type",t:"select",opts:[["","— Select type —"],["Hotel","Hotel"],["Airbnb","Airbnb"],["VRBO","VRBO"],["Friends / Family","Friends / Family"],["Other","Other"]]},
-    {k:"name",l:"Property name"},{k:"city",l:"Leg",t:"citypick"},
+    {k:"name",l:"Property name"},
+    {k:"website",l:"Link (website, Airbnb, Vrbo…)",t:"link",ph:"Paste a link; it shows under the name"},
+    {k:"city",l:"Leg",t:"citypick"},
     {k:"confirmations",l:"Confirmation numbers",t:"confs"},
     {k:"brand",l:"Host / Brand / Chain",ph:"e.g. Hyatt, John's Airbnb"},
     {k:"checkIn",l:"Check-in date",t:"date"},{k:"checkInTime",l:"Check-in time",t:"time"},
     {k:"checkOut",l:"Check-out date",t:"date"},{k:"checkOutTime",l:"Check-out time",t:"time"},
     {k:"address",l:"Address",t:"textarea-sm"},
-    {k:"phone",l:"Phone"},{k:"email",l:"Email",t:"email",ph:"host@example.com"},{k:"website",l:"Website URL",ph:"https://"},{k:"notes",l:"Notes",t:"textarea"},
+    {k:"phone",l:"Phone"},{k:"email",l:"Email",t:"email",ph:"host@example.com"},{k:"notes",l:"Notes",t:"textarea"},
     {k:"researchDivider",l:"Reviews & source",t:"divider"},
     {k:"mustDoRating",l:"Must Do Rating",t:"mustdo"},
     {k:"ratings",l:"Review sites",t:"ratings"}]},
   activity:{title:"Activity",fields:[
     {k:"name",l:"Activity"},
+    {k:"website",l:"Link (website, Airbnb, Vrbo…)",t:"link",ph:"Paste a link; it shows under the name"},
     {k:"type",l:"Type",t:"select",opts:TYPE_OPTS},
     {k:"leadType",l:"Self-led or Guided?",t:"select",opts:[["","— Select —"],["self","Self-led"],["guided","Guided"]]},
     {k:"city",l:"Leg",t:"citypick"},{k:"date",l:"Date",t:"date"},{k:"time",l:"Time",t:"time"},{k:"duration",l:"Duration",ph:"e.g. 2 hours"},
     {k:"location",l:"Location / meeting point",t:"textarea-sm"},{k:"price",l:"Price",ph:"$100"},{k:"confirmation",l:"Booking / confirmation"},
-    {k:"email",l:"Email",t:"email",ph:"booking@example.com"},{k:"website",l:"Website URL",ph:"https://"},{k:"notes",l:"Notes",t:"textarea"},
+    {k:"email",l:"Email",t:"email",ph:"booking@example.com"},{k:"notes",l:"Notes",t:"textarea"},
     {k:"researchDivider",l:"Reviews & source",t:"divider"},
     {k:"mustDoRating",l:"Must Do Rating",t:"mustdo"},
     {k:"ratings",l:"Review sites",t:"ratings"}]},
   dining:{title:"Restaurant",fields:[
-    {k:"name",l:"Restaurant"},{k:"status",l:"Status",t:"select",opts:[["confirmed","Confirmed reservation"],["suggested","Suggested"]]},
+    {k:"name",l:"Restaurant"},
+    {k:"website",l:"Link (website, Airbnb, Vrbo…)",t:"link",ph:"Paste a link; it shows under the name"},
+    {k:"status",l:"Status",t:"select",opts:[["confirmed","Confirmed reservation"],["suggested","Suggested"]]},
     {k:"city",l:"Leg",t:"citypick"},{k:"cuisine",l:"Cuisine"},{k:"price",l:"Price",ph:"€€€"},{k:"date",l:"Date",t:"date"},{k:"time",l:"Time",t:"time"},
     {k:"mealBreakfast",l:"Breakfast",t:"check"},{k:"mealLunch",l:"Lunch",t:"check"},{k:"mealDinner",l:"Dinner",t:"check"},
     {k:"address",l:"Address",t:"textarea-sm"},{k:"confirmation",l:"Confirmation"},{k:"email",l:"Email",t:"email",ph:"reservations@example.com"},{k:"notes",l:"Notes",t:"textarea"},
@@ -4772,8 +4792,8 @@ const SCHEMA={
   explore:{title:"Place / Idea",fields:[
     {k:"researchStatus",l:"Status",t:"statusbtns"},
     {k:"name",l:"Name"},
+    {k:"website",l:"Link (website, Airbnb, Vrbo…)",t:"link",ph:"Paste a link; it shows under the name"},
     {k:"inShort",l:"In short (shows on the card)",t:"textarea-sm",ph:"e.g. Sandy swim beach · calm · busy weekends"},
-    {k:"website",l:"Website (their own site)",t:"url",ph:"https://"},
     {k:"type",l:"Type",t:"select",opts:TYPE_OPTS},
     {k:"city",l:"Leg",t:"citypick"},
     {k:"town",l:"Town (where it actually is)",ph:"e.g. Sainte-Anne"},
@@ -4938,6 +4958,7 @@ function fieldHTML(f,obj){
   if(f.t==="textarea")ctrl=`<textarea data-k="${f.k}" placeholder="${f.ph||""}">${esc(v||"")}</textarea>`;
   else if(f.t==="textarea-sm")ctrl=`<textarea class="sm" data-k="${f.k}" placeholder="${f.ph||""}">${esc(v||"")}</textarea>`;
   else if(f.t==="select")ctrl=`<select data-k="${f.k}">${(f.k==="type"&&f.opts===TYPE_OPTS?planTypeOpts(v):f.opts).map(([val,lab])=>val.startsWith("__hdr_")?`<option value="" disabled style="font-weight:700;color:#888;font-size:12px">${lab}</option>`:`<option value="${val}" ${v===val?"selected":""}>${lab}</option>`).join("")}</select>`;
+  else if(f.t==="link")ctrl=`<input data-k="${f.k}" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${f.ph||""}" value="${esc(v||"")}">`; /* v76: plain text so a link without https:// can be saved */
   else ctrl=`<input data-k="${f.k}" type="${f.t||"text"}" placeholder="${f.ph||""}" value="${esc(v||"")}">`;
   return `<div class="fld"><label>${f.l}</label>${ctrl}</div>`;
 }
