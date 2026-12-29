@@ -972,20 +972,33 @@ i.k-top{background:var(--green)} i.k-maybe{background:var(--amber)} i.k-setaside
 .stickbar{position:sticky;top:0;z-index:10;background:var(--paper);margin:0 -18px;padding:4px 18px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -9px rgba(14,42,69,.35)}
 .lstick{margin:0 -18px 6px;padding:4px 18px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -9px rgba(14,42,69,.35);z-index:6}
 .statrow{gap:5px}.statrow .filt{padding:9px 10px;font-size:13px}
-/* N5: Research with Claude: three status tiles, then two buttons */
-.lresearch2{margin-top:14px}.lresearch2 .lh2{margin-bottom:10px}
-.rtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
-.rtile{border-radius:12px;padding:9px 6px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
-.rtile .rt-nm{font-weight:700;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
-.rtile .rt-st{font-size:12px;margin-top:5px;line-height:1.25;display:block}.rtile .rt-st svg{vertical-align:-2px}
-.rtiles4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.rtile{box-shadow:none!important;min-height:58px}.rtile.part{border-width:1px;border-color:#9CC9A8}.rtile.no{border-width:1px}
-.rtile.done{background:var(--green-soft);color:var(--green-ink)}
-.rtile.no{border:1.5px dashed #BDB6A8;color:#7A746A}
-.rtile.part{border:1.5px solid var(--green);color:var(--ink)}
-.rt-btn{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
-.rt-bring{margin-top:8px;background:#fff}
-.lresearch2+.lbig{margin-top:2px}
+/* v75: two research levels, Good to know, notes */
+.lvlbox{margin-top:14px}.lvlbox+.lvlbox{margin-top:0}
+.lvl-h{margin:0;font:700 23px/1.2 "Playfair Display",serif;color:var(--navy)}
+.lvl-n{margin:3px 0 6px;font:700 16.5px/1.3 "Inter",sans-serif;color:var(--navy);overflow-wrap:anywhere}
+.lvl-d{margin:0 0 12px;font-size:14.5px;line-height:1.45;color:#46555F}
+.lvl-btn{width:100%;min-height:50px;box-sizing:border-box;border:2px solid var(--navy);border-radius:14px;background:var(--navy);color:#fff;font:600 16px/1.3 "Inter",sans-serif;padding:7px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;overflow-wrap:anywhere}
+.lvl-btn small{font-size:14px;font-weight:400}
+.lvl-btn.line{background:#fff;color:var(--navy)}
+.lvl-btn:disabled{background:#66788A;border-color:#66788A;cursor:default}
+.lvl-btn+.lvl-btn{margin-top:10px}
+.lvl-fold{flex-direction:row;justify-content:space-between;text-align:left}.lvl-fold svg{flex:none;transition:transform .15s}.lvl-fold[aria-expanded=true] svg{transform:rotate(180deg)}
+.lvl-first{border:2px dashed #A9B4BD;border-radius:14px;background:#F4F6F8;padding:15px;text-align:center;font-size:15px;line-height:1.45;color:#3E4C56}.lvl-first b{color:var(--ink)}
+.lvl-regs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.lvl-reg{min-height:48px;padding:5px 8px;box-sizing:border-box;border:2px solid var(--line-2);border-radius:14px;background:#fff;color:var(--ink);font:600 14.5px/1.25 "Inter",sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.lvl-reg.on{border-color:var(--navy);background:#DCE7EF}.lvl-reg.on>span::before{content:"● "}
+.lvl-reg small{display:block;margin-top:1px;font-size:12.5px;color:var(--green-ink)}.lvl-reg small.part{color:var(--amber-ink)}
+.lvl-reg.add{border:2px dashed #8A97A1;color:var(--navy)}
+.lvl-add{display:flex;gap:8px;margin:0 0 10px}.lvl-add input{flex:1;min-width:0;height:48px;box-sizing:border-box;border:2px solid var(--navy);border-radius:14px;padding:0 12px;font:400 16px "Inter",sans-serif;background:#fff;color:var(--ink)}.lvl-add button{height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:600 15px "Inter",sans-serif;cursor:pointer}
+.lvl-part{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--amber-ink)}
+.lvl-wait{background:var(--amber-soft);color:#5E3C0A;border-radius:14px;padding:13px 14px;margin:0 0 12px;font-size:16px;font-weight:700;line-height:1.35}.lvl-wait small{display:block;font-size:14px;font-weight:500;margin-top:2px}
+.lvl-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.lvl-two .btn{min-height:46px;border-radius:14px;font-size:14.5px;padding:8px}
+.lknow .lh2{margin-bottom:4px}
+.lknow details+details{border-top:1px solid var(--line)}
+.lknow summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;font:600 15px "Inter",sans-serif;cursor:pointer}.lknow summary::-webkit-details-marker{display:none}
+.lknow summary svg{flex:none;transition:transform .15s}.lknow details[open] summary svg{transform:rotate(180deg)}
+.lknow p{margin:0 0 10px;font-size:14.5px;line-height:1.5}
+.lnotes-ta{display:block;width:100%;box-sizing:border-box;margin:6px 0 10px;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.45 "Inter",sans-serif;resize:vertical}
 /* N8: trips a region is in */
 .lconn-h{margin:10px 2px 0;font-size:12.5px;font-weight:700;color:var(--muted)}
 .lconnin .lconn-h{margin:10px 0 0}
@@ -1016,21 +1029,10 @@ i.k-top{background:var(--green)} i.k-maybe{background:var(--amber)} i.k-setaside
 .rfit-e{padding:8px 0;border-top:1px solid var(--line)}
 .rfit-n{margin:0 0 4px!important;font-weight:700;font-size:15px!important;color:var(--navy)}
 .rfit-e p{font-size:14.5px;line-height:1.5;margin:0 0 6px}
-/* N6: open questions */
-.qbadge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#C62828;color:#fff;font:800 12.5px Inter,sans-serif;vertical-align:3px;margin-left:4px;box-sizing:border-box}
-.lq-g{margin:12px 0 2px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.lq-g:first-of-type{margin-top:2px}
-.lq-note{margin:0 0 2px}
-.lq{display:flex;align-items:flex-start;gap:9px;padding:7px 0;font-size:14.5px;line-height:1.45}
-.lq-why{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
-.lq.ready .lq-m{color:#fff;background:#C62828;border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center;font-size:12px;margin-top:1px}
-.lq.ready .lq-t{color:#A61D1D}.lq.ready .lq-why{color:#A61D1D;font-weight:600}
-.lq-dec{display:inline-flex;align-items:center;gap:5px;margin-top:6px;min-height:40px;padding:0 14px;border:1px solid var(--green);border-radius:999px;background:#fff;color:var(--green-ink);font:700 13px Inter,sans-serif;cursor:pointer}
 .ldecs{margin:10px 0 2px;border-top:1px solid var(--line);padding-top:6px}
 .ldecs>summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer}
 .ldecs>summary::-webkit-details-marker{display:none}
 .ldec{padding:6px 0;border-top:1px solid var(--line)}.ldec p{margin:0 0 3px;font-size:14px;line-height:1.4}
-.lqchk .lo-nm{font-weight:600;font-size:14px;line-height:1.35}.lqchk.ready{border-color:#C62828}.lqchk.ready .lo-sub{color:#A61D1D;font-weight:600}
 /* N9: mosaic */
 .phm{position:fixed;inset:0;z-index:990;background:#05090d;color:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 .phm-top{display:flex;align-items:center;gap:6px;padding:6px 10px 8px 4px;flex:none}
@@ -3655,7 +3657,7 @@ function renderTrips(){
     </div>`;
 }
 
-const APP_VERSION="v74", DOCS_UPDATED="December 27, 2026";
+const APP_VERSION="v75", DOCS_UPDATED="December 28, 2026";
 function renderDocs(){
   const h=(t)=>`<div class="sec" style="margin:22px 2px 8px"><h2 style="font-size:17px">${t}</h2></div>`;
   const p=(html)=>`<p style="font-size:14px;line-height:1.55;color:var(--ink);margin:0 0 10px">${html}</p>`;
@@ -3681,19 +3683,19 @@ function renderDocs(){
     ${p(`A trip is made of <b>legs</b>: each place you stay, in trip order. A leg can be a city or a region (“Seto Inland Sea”). Set them in <b>Trip details → Legs</b>. They drive the colored pills, the Itinerary, and the <b>All Legs</b> filter in Planning.`)}
     ${h("The Library")}
     ${p(`Tap <b>Library</b> at the top of My Trips. It holds countries you might go someday, A to Z. The search box (“Find a country, region or thing to do…”) keeps what you typed when you come back, and countries whose own name matches come first. <b>Where / When</b> filters by part of the world and months; <b>Map</b> shows pins (purple Interesting, amber Researching, navy squares Have a trip; tap one for a preview).<br>
-        A country's page starts with a strip that begins with a map of its regions (tap it for a full-screen map: green dots Top choice, amber Maybe; tap a dot to open the region), then photos from its regions, each labeled with the region. Then a TripAdvisor button, <b>Research with Claude</b> and <b>Add to a trip…</b>, the best time to go, why it might suit you, its regions, open questions, <b>From your trips</b> and research history. If it has a trip, the <b>Has a trip</b> badge at the top opens it (or lists them, if there are several).<br>
+        A country's page starts with a strip that begins with a map of its regions (tap it for a full-screen map: green dots Top choice, amber Maybe; tap a dot to open the region), then photos from its regions, each labeled with the region. Then a TripAdvisor button, the two <b>research levels</b>, <b>Add to a trip…</b>, the best time to go, why it might suit you, <b>Good to know</b> (the kind of trip, what to consider, visas, cost, getting there, health and safety; tap a row to open it), its regions, <b>Your notes and questions</b>, <b>From your trips</b> and research history. If it has a trip, the <b>Has a trip</b> badge at the top opens it (or lists them, if there are several).<br>
         Regions sit in sections that open and close, each listed A to Z: <b>Added to a trip</b> (regions that are stops on a trip still being planned or upcoming), <b>Top choices</b>, <b>Maybes</b> and <b>Set aside</b> (closed at first). Each card shows the towns, its group, the Fit for us score, the best months and how many places it holds (Stays 2 · Food 1…). A region in a trip shows “Currently added to trip:” (or “trips:”) with one line per trip; tap a line to open that trip, and its back button brings you back here. Tap anywhere else on a card to open the region; the pencil renames it or changes its group. With more than three regions, <b>Find a region…</b> narrows the list. <b>Compare regions</b> lines them up side by side.<br>
         <b>Photos:</b> tap any photo in a strip (on a country or a region) to open all its photos as a mosaic, grouped by region (on a country) or by town, then Your photos, then Other photos (on a region). Tap a photo there to see it full screen and swipe through the rest in the same order; close it to return to the mosaic. On a country page, the photo says which region it's from, with a link to open that region.<br>
         <b>Maps:</b> places too close together to label show as one dot with the main name and a number (“Apollonia +2”). Tap it to zoom in until they separate.<br>
-        <b>Open questions</b> come in two groups. <b>Needs your decision</b>: when you've decided, tap <b>Decided…</b> and say what you chose; the question leaves the list and your answer goes into later research chats as a settled fact (see <b>Your decisions</b> to put one back). <b>Not known until later</b>: each says why it's open and when to check again. Once that date passes, the heading shows a red circle with a number and the question turns red. When you start research, tick which questions Claude should try again (ready ones come ticked).`)}
+        <b>Your notes and questions</b> is yours: nothing is filled in for you. Type anything you want Claude to know or look into, and it goes into the next prompt.`)}
     ${h("Region pages")}
-    ${p(`A region's page opens with a strip of photos that starts with its map (tap the map for a full-screen one; pinch out to see the rest of the country and tap another region to open it). Up to 15 photos load from Wikipedia and Wikimedia Commons; tap one for the mosaic. Then <b>+ Add your photos</b>, a <b>TripAdvisor</b> button, the <b>Research with Claude</b> card (three tiles: filled green means done, with the date; a dashed outline means not yet), <b>Add to a trip…</b>, and, when the region is in a trip, “Currently added to trip:” with a line for each trip.<br>
+    ${p(`A region's page opens with a strip of photos that starts with its map (tap the map for a full-screen one; pinch out to see the rest of the country and tap another region to open it). Up to 15 photos load from Wikipedia and Wikimedia Commons; tap one for the mosaic. Then <b>+ Add your photos</b>, a <b>TripAdvisor</b> button, a <b>Level 2 Research</b> box for that region, <b>Add to a trip…</b>, and, when the region is in a trip, “Currently added to trip:” with a line for each trip.<br>
         Then <b>The case for going</b>: Claude's rating out of 10 and its reason on the left, and on the right <b>+ Add your rating and comment</b> (once added, your rating and comment show there, with Edit). Below them, <b>E-biking</b> and <b>On the water</b> always appear with a rating: Strong under <b>Why you'd go</b>; Some, Thin or None under <b>Why you might not</b>. Then <b>When to go</b>: the good months with a <b>Crowds</b> line under them, and a month-by-month strip (tap a month, or <b>See the whole year</b>). Then where you'd stay and what it costs (Availability: Many, Some, Few or None; then typical stays and the price key). Below that, sections open one at a time: About (a short summary with links to the full Wikipedia article and Wikivoyage guide), <b>How [region] fits us</b> (the five topics and your themes, grouped Strong, Meh, and Thin or absent), Places to stay, eat and do, In others' words, Read watch listen (including any source worth reading), Watch-outs, and Your notes and questions.<br>
         Claude's rating comes from your travel philosophy; later research updates only Claude's, never yours. Temperatures load live from Open-Meteo once a region has a map point; tap °F or °C to switch.`)}
     ${h("Research with Claude")}
-    ${p(`Research happens in a Claude chat, not in the app, in three steps: <b>Quick look</b> (fit score, month ratings, stays and costs, e-biking, getting on the water, how it fits us and a short summary), <b>Full profile</b> (the case for going, every month in detail, writers' views, things to read and watch) and <b>On the ground</b> (where to stay, eat and do, including ways onto the water). The same <b>Research with Claude</b> card sits on a country and on each region: three tiles show what's done, then <b>Start a research chat</b> and <b>Bring results back</b>. On a country there are four boxes: <b>regions and timing</b>, then Quick look, Full profile and On the ground (“3 of 7 regions”). The boxes only show progress; they aren’t buttons. On a country, Start a research chat offers <b>Find the regions and timing</b> (later <b>Look again: more regions and timing</b>: regions we missed, a timing check, group changes), <b>Quick looks for several regions</b> (about six per chat) or <b>Summaries for researched regions</b>. On a region it lets you tick one, two or all three steps for one chat.<br>
-        Then follow the numbered steps: tap <b>Start research chat (copies the summary)</b>, open the Claude project, start a new chat, paste and send. Talk as long as you like; Claude ends each reply by asking if you're ready to wrap up. Type <b>wrap up</b> and Claude replies with one results file.<br>
-        Back in the app, tap <b>Bring results back</b>, then <b>Choose a file</b> and pick the results file (in Claude, first tap the file and choose <b>Save as TXT</b>). Short results can still use <b>Paste from clipboard</b>. Check the preview and confirm. Results add and update; nothing is erased. The round's date becomes “Last researched.” Use <b>Add</b> on the Library to name a new country.`)}
+    ${p(`Research happens in a Claude chat, not in the app, at two levels, in order. <b>Level 1, the country</b>: is it for you, when to go, visas, cost and getting there, and the regions worth visiting. <b>Level 2, regions in depth</b>: tap <b>Pick up to 3 regions</b>, choose them, and Claude covers festivals, things to do, places to stay, restaurants, costs and more. Use <b>+ Add a region</b> for one that isn’t listed. A region’s own page has a Level 2 box for just that region. Once something is done, its button says Redo with the date it was last done; “Partly done” means earlier research covered only some of it.<br>
+        Tap <b>Copy level 1 prompt</b> (or level 2), then <b>Open Claude</b>, start a new chat, paste and send. Talk as long as you like; Claude ends each reply by asking if you're ready to wrap up. Type <b>wrap up</b> and Claude replies with one results file.<br>
+        Back in the app, tap <b>Bring results back</b>, then <b>Choose a file</b> and pick the results file (in Claude, first tap the file and choose <b>Save as TXT</b>). Short results can still use <b>Paste from clipboard</b>. Check the preview and confirm. Results add and update; nothing is erased. If the box isn’t waiting for results any more, <b>Import / Restore</b> on My Trips takes the file too. The date becomes “Last researched.” Use <b>Add</b> on the Library to name a new country.`)}
     ${h("Add to Library (from a trip)")}
     ${p(`Every trip’s <b>Trip details</b> (under Legs) has <b>Add to Library</b>, or shows the linked country with <b>Change</b>. Pick the country the trip is about (two for a trip across two countries), or add it as a new country. The country’s Library page then shows <b>From your trips</b>: what you saved in that trip and your own After ratings, read live from the trip. Once linked, the button becomes a link to the country (“Research this in the Library” for trips still being planned). Optional: link only the trips you want there.`)}
     ${p(`<b>Trip map</b> (every trip, past ones too): the top of a trip’s home shows a map with every stay (green squares), activity (purple circles) and meal (red diamonds); tap a dot to open it. Places too close to tell apart share one dot with a small number on it (how many); tap it to zoom in, or to pick from a list when they sit on the same spot. The app finds each place from its address or town, so the first time a trip’s map opens, dots appear one by one (“Finding places on the map…”). Each place found is saved in its card, so after that the map shows at once, on both phones. A place the app can only find by its town sits at that town as a hollow dot; “N placed by town only ›” under the map lists them. Anything it can’t find at all shows as “N couldn’t be placed ›”. Tap either to see which, then open one to add a town or a fuller address (the map looks it up again after you change it). Tap ⤢ in the map’s corner, or tap any empty part of the map, to open it full screen, where you can drag with one finger and pinch to zoom; Close (or Escape) brings you back. When one stop is far from the rest (a night in Miami on the way to Martinique), the map shows the main area and adds buttons such as “Miami (1)” under it to jump between them. Legs that come from Library regions show as larger dots in the leg’s color. Tap one, a place's name bar in the Itinerary, or a leg’s colored pill at the top of the trip (pills that are Library regions show a small arrow) to open that region’s Library page; its back button then returns to the trip.<br>
@@ -3706,7 +3708,7 @@ function renderDocs(){
     ${p(`Open any stay, activity, meal or Planning card and use <b>After</b> at the bottom of the form: your own stars and impressions, separate from Google and Must Do, saved with the date. They show on the card, and on the Library item it came from. For a booked Planning card, add them on the itinerary copy.`)}
     ${h("Planning labels")}
     ${p(`Planning cards are <b>Idea</b>, <b>Shortlist</b>, <b>Booked</b> or <b>Set aside</b>. Set aside is for places you’ve ruled out (booked up, too far, not for us): pick it in the card’s Status and add a short “Why not?”. Set-aside cards leave <b>All</b>, the other filters and the map; the <b>Set aside</b> button in the status row shows them, faded, with the reason, and you can move one back to Shortlist anytime. Types include <b>On the water</b> (kayaks, paddle boards, boat rentals, charters, sailing, whale and dolphin trips) and <b>Fishing</b> (any kind); cards that said Cruise / Boat Trip or Fishing Charter changed over by themselves. The type buttons and the sections below them run A to Z. While you scroll, the search box and the Idea / Shortlist / Booked buttons stay at the top; the leg and type rows scroll away with the list.`)}
-    ${p(`<b>Websites:</b> a place’s own website shows as a small link right under its name (like “habitation-anse-couleuvre.com ›”); tap it to open the site. Add or change it in the card’s <b>Website</b> box. Booking a Planning card carries it along.`)}
+    ${p(`<b>Websites:</b> a place’s own website shows as a small link right under its name (like “habitation-anse-couleuvre.com ›”); tap it to open the site. Add or change it in the card’s <b>Website</b> box. Booking a Planning card carries it along. A stay without its own website shows its <b>Airbnb</b>, <b>Vrbo</b> or <b>Booking.com</b> page there instead, opened with your dates.`)}
     ${p(`<b>Review sites:</b> Planning cards, stays, activities and meals list the same review sites every time: TripAdvisor and Google, plus Booking.com on stays. An Airbnb or Vrbo stay also shows that site first, linked to the listing. On stays, the Airbnb, Vrbo and Booking.com lines open with your dates and 2 adults filled in (shown in grey, like “Mar 16–25”: the stay’s own dates, else its leg’s dates, else the trip’s), so one tap shows whether it’s free. Each line shows the score and number of reviews, or dashes when none are saved yet. Tap a site’s name to open it (its page for the place if a link is saved, otherwise a search) to read reviews and see photos. To fill one in, open the card and type the score and number of reviews under Review sites. Booking a Planning card brings its ratings along.`)}
     ${p(`<b>In short and Town:</b> a Planning card can carry a one-line summary in bold under its name (“Sandy swim beach · calm · busy weekends”) and the town it’s actually in, shown with a pin. Fill them in on the card’s form under <b>In short</b> and <b>Town</b>. When a trip has only one leg, cards don’t repeat the leg’s name; with several legs, cards show “Town · Leg”. Search also looks in both.`)}
     ${h("Recipes, grocery lists, food shops and car rentals")}
@@ -4115,13 +4117,13 @@ function renderHotels(){
     return `<div class="card tap" data-edit="hotel:${h.id}"><div class="cardpad">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
         <div><div class="hotelname">${esc(h.name)}</div>
-        <div class="hotelbrand">${esc([h.propertyType,h.brand,h.city].map(x=>String(x||"").trim()).filter(Boolean).join(" · "))}</div>${siteLinkHTML(h)}</div>
+        <div class="hotelbrand">${esc([h.propertyType,h.brand,h.city].map(x=>String(x||"").trim()).filter(Boolean).join(" · "))}</div>${siteLinkHTML(h,true)}</div>
         ${h.city?`<span class="citypill ${col}" style="flex:none;max-width:48%"><span class="dot"></span><span class="lbl">${esc(h.city)}</span></span>`:""}</div>
       <div class="ci">${dateBox("Check-in",h.checkIn,h.checkInTime)}${dateBox("Check-out",h.checkOut,h.checkOutTime)}</div>
       ${conf?`<div class="conflist"><div class="lbl">Confirmation numbers</div>${conf}</div>`:""}
       ${h.address?`<div class="meta">${svg(I.pin,16)}<span>${esc(h.address)}</span></div>`:""}
       ${rvBlock(h,true)}
-      ${(h.phone||h.email||(h.website&&!siteUrl(h)))?`<div class="linkrow">${h.phone?`<a href="tel:${esc(h.phone)}">${svg(I.phone,16)}Call</a>`:""}${h.email?`<a href="mailto:${esc(h.email)}">${svg(I.globe,16)}Email</a>`:""}${h.website&&!siteUrl(h)?`<a href="${esc(h.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a>`:""}</div>`:""}
+      ${(h.phone||h.email||(h.website&&!siteLinkHTML(h,true)))?`<div class="linkrow">${h.phone?`<a href="tel:${esc(h.phone)}">${svg(I.phone,16)}Call</a>`:""}${h.email?`<a href="mailto:${esc(h.email)}">${svg(I.globe,16)}Email</a>`:""}${h.website&&!siteLinkHTML(h,true)?`<a href="${esc(h.website)}" target="_blank" rel="noopener">${svg(I.globe,16)}Website</a>`:""}</div>`:""}
       ${h.notes?`<div class="info ${col==='amber'?'amber':col==='green'?'green':col==='blue'?'blue':''}">${svg(I.info,16)}<span>${esc(h.notes)}</span></div>`:""}</div></div>`;
   }).join("");
   body+=`<button class="addbtn" data-add="hotel">${svg(I.plus,16)} Add a stay</button>`;
@@ -4279,8 +4281,20 @@ function rvStored(it){ // what's on file, by site (new list first, then the old 
 /* v74: the place's own website, shown under its name */
 function siteUrl(it){ let u=String(it&&it.website||"").trim(); if(!u) return ""; if(!/^https?:\/\//i.test(u)) u="https://"+u;
   if(/(airbnb|vrbo|booking\.com|tripadvisor)\./i.test(u)) return ""; return u; }
-function siteLinkHTML(it){ const u=siteUrl(it); if(!u) return ""; let dom=u.replace(/^https?:\/\//i,"").replace(/^www\./i,"").split(/[\/?#]/)[0];
-  return `<a class="sitelink" data-lookup href="${esc(u)}" target="_blank" rel="noopener">${svg(I.globe,15)}<span>${esc(dom)}</span><span class="sl-ch">›</span></a>`; }
+/* v75: a stay with no website of its own links to its Airbnb, Vrbo or Booking.com page instead (only a stored page, never a search) */
+function siteListing(it){
+  const page=u=>{ u=String(u||"").trim(); return /^https?:\/\//i.test(u)&&!/searchresults|\/s\/|\/search\b/i.test(u)?u:""; };
+  const m=rvStored(it), rent=rvRental(it);
+  if(rent){ const u=page((m.get(rent)||{}).url)||page(rvListingUrl(it,rent)); if(u) return {site:rent,url:u}; }
+  let bu=page((m.get("Booking.com")||{}).url);
+  if(!bu) for(const f of [it.source,it.website,it.url,it.details,it.notes]){ const mm=String(f||"").match(/https?:\/\/[^\s"']*booking\.com\/[^\s"']+/i); if(mm&&(bu=page(mm[0].replace(/[).,;]+$/,"")))) break; }
+  return bu?{site:"Booking.com",url:bu}:null;
+}
+function siteLinkHTML(it,stay){ let u=siteUrl(it), lbl="";
+  if(u) lbl=u.replace(/^https?:\/\//i,"").replace(/^www\./i,"").split(/[\/?#]/)[0];
+  else if(stay){ const l=siteListing(it); if(!l) return ""; u=rvWithDates(l.site,l.url,rvStayDates(it)); lbl=l.site; }
+  else return "";
+  return `<a class="sitelink" data-lookup href="${esc(u)}" target="_blank" rel="noopener">${svg(I.globe,15)}<span>${esc(lbl)}</span><span class="sl-ch">›</span></a>`; }
 function rvRental(it){ const txt=[it&&it.source,it&&it.name,it&&it.website,it&&it.url,it&&it.propertyType].map(x=>String(x||"")).join(" ");
   if(/airbnb\./i.test(txt)||/\bairbnb\b/i.test(txt)) return "Airbnb"; if(/vrbo\./i.test(txt)||/\bvrbo\b/i.test(txt)) return "Vrbo";
   const r=(Array.isArray(it&&it.ratings)?it.ratings:[]).map(x=>rvSite(x&&x.site)).find(x=>x==="Airbnb"||x==="Vrbo"); return r||""; }
@@ -4405,7 +4419,7 @@ function exploreCard(e){
         <span class="badge ${col==='rust'?'':col}" style="background:var(--${col}-soft);color:var(--${col}-ink);white-space:nowrap">${badgeLbl}</span>
       </div>
     </div>
-    ${siteLinkHTML(e)}
+    ${siteLinkHTML(e,rvIsStay("explore",e))}
     ${e.inShort?`<div class="exshort">${esc(e.inShort)}</div>`:""}
     ${status==="setaside"&&String(e.whyNot||"").trim()?`<div class="exwhy"><b>Set aside:</b> ${esc(e.whyNot)}</div>`:""}
     ${(()=>{ /* v66: show the town; show the leg only when the trip has more than one */
@@ -5350,7 +5364,6 @@ const LIB_SAMPLE={
     {id:"sample-slovenia-ljubljana",name:"Ljubljana",places:"",group:"setaside",items:[],summary:"The small, walkable capital.",
      whyNot:"A city. A day or two on arrival or departure, not a base."}
   ],
-  openQuestions:["Can we rent e-bikes in Kobarid itself, or only in Bovec?","Which Karst osmice are open in late September?"],
   researchLog:[{date:"2026-11-01",note:"Sample written from Claude’s general knowledge (not a real research round)"}],
   linkedTripIds:[]
 };
@@ -5526,7 +5539,6 @@ function libLinkedTrips(p){
 }
 function libStage(p){ if(libLinkedTrips(p).length) return "trip"; return p.stage==="interesting"?"interesting":"researching"; }
 function libStageBadge(p){const s=libStage(p);return `<span class="stg ${s}">${LIB_STAGES[s]}</span>`;}
-function libItemCount(r){return (r.items||[]).length;}
 function libPlacements(itemId){
   const out=[];
   app.trips.forEach(t=>(t.explore||[]).forEach(e=>{
@@ -5538,7 +5550,7 @@ function libPlacements(itemId){
   return out;
 }
 function libSearchText(p){
-  const bits=[p.name,p.short,p.area,p.country,p.drew,p.whySuits,(p.tags||[]).join(" ")];
+  const bits=[p.name,p.short,p.area,p.country,p.drew,p.whySuits,(p.tags||[]).join(" "),...LIB_KNOW.map(([k])=>((p.about||{})[k]||{}).text||"")];
   (p.regions||[]).forEach(r=>{ bits.push(r.name,r.places,r.localName); (r.items||[]).forEach(i=>bits.push(i.name)); });
   return libNormTxt(bits.join(" "));
 }
@@ -5643,7 +5655,7 @@ function libRowHTML(p,w){
     ${p.area||p.country?`<div class="lrow-area">${esc([p.country,p.area].filter(Boolean).join(" · "))}</div>`:""}
     ${best||why?`<div class="lrow-why">${best?`<b>${esc(best)}</b>${why?" · ":""}`:""}${esc(why)}</div>`:(p.drew?`<div class="lrow-why">${esc(p.drew)}</div>`:"")}
     ${worth}
-    <div class="lrow-ft">${p.openRound?`<span class="lround-dot"></span>Research round open · `:""}${esc(ft)}</div>
+    <div class="lrow-ft">${p.openRound?`<span class="lround-dot"></span>Waiting for results · `:""}${esc(ft)}</div>
   </div>`;
 }
 function libResultsHTML(){
@@ -5698,7 +5710,7 @@ function libShort(p){return p.short||p.name;}
 function libMapNoteHTML(rows){
   const off=rows.map(r=>r.p).filter(p=>!libHasLL(p));
   if(!off.length) return "";
-  return `<b>Not on the map yet</b> (a pin appears after the first research round): ${off.map(p=>`<button class="llink" data-lib="open" data-arg="${esc(p.id)}">${esc(p.name)}</button>`).join(", ")}`;
+  return `<b>Not on the map yet</b> (a pin appears after level 1 research): ${off.map(p=>`<button class="llink" data-lib="open" data-arg="${esc(p.id)}">${esc(p.name)}</button>`).join(", ")}`;
 }
 function libMapCardHTML(){
   const p=libUI.sel?libP(libUI.sel):null; if(!p) return "";
@@ -5842,9 +5854,7 @@ function libRenderPossibility(p){
   const pftrip=libUI.placeFromTrip?app.trips.find(x=>x.id===libUI.placeFromTrip):null;
   let h=libBand({back:pftrip?{act:"backtripp",label:(pftrip.trip&&pftrip.trip.title)||"Trip"}:{act:"list",label:"Library"},eyebrow:`In your library${p.area?" · "+p.area:""}`,title:p.name,extra:stageRow,grad:"linear-gradient(135deg,#0E2A45,#2C5C7A)"});
   h+=`<div class="body">`;
-  if(p.sample) h+=`<div class="lsample">${svg(I.info,16)}<span><b>Sample destination</b> for trying the Library. Claude wrote it from general knowledge, not a real research round, so nothing here has been checked. Delete it at the bottom of this page whenever you like.</span></div>`;
-  if(p.openRound) h+=`<div class="lroundbar"><div><b>Research round open</b> since ${esc(libFmtDay(p.openRound.started))}${p.openRound.layer==="survey"?` · survey of ${(p.openRound.regionIds||[]).length} region${(p.openRound.regionIds||[]).length===1?"":"s"}`:p.openRound.regionId&&libR(p,p.openRound.regionId)?` · ${esc(libR(p,p.openRound.regionId).name)}${p.openRound.layer==="overview"?" deeper dive":p.openRound.layer==="planning"?" places":""}`:""}. When Claude gives you results, bring them back.</div>
-    <div class="lroundbtns"><button class="btn btn--primary" data-lib="bring">Bring results back</button><button class="btn" data-lib="cancelround">Close round</button></div></div>`;
+  if(p.sample) h+=`<div class="lsample">${svg(I.info,16)}<span><b>Sample destination</b> for trying the Library. Claude wrote it from general knowledge, not real research, so nothing here has been checked. Delete it at the bottom of this page whenever you like.</span></div>`;
   h+=libCountryStripHTML(p);
   h+=libTABtn(libTAPlace(p));
   h+=libResearchCardHTML(p,null);
@@ -5858,7 +5868,7 @@ function libRenderPossibility(p){
       ${detKeys.length?`<button class="ltime-btn" data-lib="timing" aria-expanded="${libUI.timingOpen}">${libUI.timingOpen?"Hide details":"Details: festivals, crowds, weather, booking"} <span class="chev${libUI.timingOpen?" up":""}">${svg(I.chev,15)}</span></button>
       ${libUI.timingOpen?`<div class="ltime-det">${detKeys.map(([k,l])=>`<p class="ltd-h">${l}</p><p>${esc(det[k])}</p>`).join("")}${tm.sources?`<p class="ltd-src">Sources: ${esc(tm.sources)}${p.researched?` · researched ${esc(libFmtMonth(p.researched))}`:""}</p>`:""}</div>`:""}`:""}
     </div>`;
-  } else h+=`<div class="ltime ltime-empty"><p class="lkick">Best time to go</p><p class="ltime-why">Timing comes with the first research round.</p></div>`;
+  } else h+=`<div class="ltime ltime-empty"><p class="lkick">Best time to go</p><p class="ltime-why">Timing comes with level 1 research.</p></div>`;
   // Why this might suit you
   if(p.whySuits||(p.tags||[]).length){
     const det2=p.whySuitsDetails||{}; const hasDet=(det2.themes||[]).length||(det2.watchOuts||[]).length;
@@ -5866,33 +5876,30 @@ function libRenderPossibility(p){
       ${(p.tags||[]).length?`<div class="ltags">${p.tags.map((t,i)=>`<button class="ltag t${i%5}" data-lib="suits" data-arg="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}
       ${hasDet?`<button class="btn lsuit-btn" data-lib="suits">Details: ${esc(p.name)}, for us ${svg(I.right,15)}</button>`:""}</div></div>`;
   }
+  h+=libKnowHTML(p);
   // Candidate regions
   h+=`<div class="sec"><h2>Candidate regions</h2><span class="count">${regs.length} region${regs.length===1?"":"s"}</span></div>`;
   if(regs.filter(r=>r.group!=="setaside").length>1) h+=`<button class="lcmpbtn" data-lib="compare">${svg('<path d="M4 6h16M4 12h10M4 18h6"/>',16)} Compare regions</button>`;
-  if(!regs.length) h+=`<div class="empty"><p>No regions yet. The first research chat proposes them.</p></div>`;
+  if(!regs.length) h+=`<div class="empty"><p>No regions yet. Level 1 research finds them.</p></div>`;
   if(regs.length) h+=libRegionSectionsHTML(p);
-  // Open questions (v61: two groups; ready ones in red)
-  const pqs=libQList(p.openQuestions), prq=libQReadyCount(p.openQuestions);
-  if(pqs.length||libList(p.decisions).length){
-    h+=`<div class="card lqs"><div class="cardpad"><h2 class="lh2">Open questions ${libQBadge(prq)}</h2>
-      ${libQsHTML(p.openQuestions,"p")}
-      ${libDecisionsHTML(p.decisions,"p")}
-      <p class="lfine">When you start research, you can choose to include these.</p>
-      <button class="ladd2" data-lib="addq">${svg(I.plus,14)} Add a question</button></div></div>`;
-  }
+  // Your notes and questions (v75): typed by hand only; goes into the next prompt
+  h+=`<div class="card lnotes"><div class="cardpad"><h2 class="lh2">Your notes and questions</h2>
+    <label class="lfine" for="libPNotes">Anything you write here goes into the next prompt.</label>
+    <textarea class="lnotes-ta" id="libPNotes" rows="4">${esc(p.notes||"")}</textarea>
+    <button type="button" class="btn" data-lib="savepnotes" style="min-height:44px">Save</button>
+    ${libDecisionsHTML(p.decisions)}</div></div>`;
   // Trips and history
   const trips=libLinkedTrips(p);
   if(trips.length) h+=libFromTripsHTML(p);
   else h+=`<div class="lmeta">${svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',16)}<div><b>Trips from this:</b> none yet. On a trip’s home screen, <b>Add to Library</b> links it here.</div></div>`;
-  h+=`<div class="lmeta">${svg(I.clock,16)}<div><b>Research history:</b> ${(p.researchLog||[]).length?p.researchLog.map(e=>`${esc(e.note||"Research round")}, ${esc(libFmtDay(e.date))}`).join(" · "):"none yet"}</div></div>`;
-  h+=`<div class="lfootbtns"><button class="mbtn" data-lib="editp">${svg('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',15)} Edit country</button>${(p.openQuestions||[]).length||libList(p.decisions).length?"":`<button class="mbtn" data-lib="addq">${svg(I.plus,15)} Open question</button>`}<button class="mbtn mbtn-danger" data-lib="delp">${svg(I.trash,15)} Delete</button></div>`;
+  h+=`<div class="lmeta">${svg(I.clock,16)}<div><b>Research history:</b> ${(p.researchLog||[]).length?p.researchLog.map(e=>`${esc(e.note||"Research")}, ${esc(libFmtDay(e.date))}`).join(" · "):"none yet"}</div></div>`;
+  h+=`<div class="lfootbtns"><button class="mbtn" data-lib="editp">${svg('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',15)} Edit country</button><button class="mbtn mbtn-danger" data-lib="delp">${svg(I.trash,15)} Delete</button></div>`;
   return h+`</div>`;
 }
 
 /* ---------- region pages (v51): write-ups, months, climate, Wikipedia ---------- */
 /* ===== v61 shared Library helpers ===== */
 /* N5: research progress tiles. Done dates per step live in r.stepDates / p.stepDates (set on import); older data falls back to the write-up's checked date */
-function libDoneTxt(d){ d=String(d||""); const m=d.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return `Done ${LIB_MON[+m[2]-1]} ${+m[3]}`; const n=d.match(/^(\d{4})-(\d{2})/); if(n) return `Done ${LIB_MON[+n[2]-1]} ${n[1]}`; return "Done"; }
 function libStepDate(r,k){ const sd=r.stepDates||{}; if(sd[k]) return sd[k]; const d=libRD(r);
   let v=k==="planning"?((r.items||[]).map(i=>String(i.checked||"")).filter(x=>/^\d{4}-\d{2}/.test(x)).sort().pop()||d.checked||""):(d.checked||"");
   if(v&&!/^\d{4}-\d{2}-\d{2}/.test(v)){ /* only a month known: use the latest research round that names this region */
@@ -5900,53 +5907,91 @@ function libStepDate(r,k){ const sd=r.stepDates||{}; if(sd[k]) return sd[k]; con
     const hit=p?(p.researchLog||[]).filter(e=>e.date&&String(e.date).startsWith(v.slice(0,7))&&nm&&libNormTxt(e.note).includes(nm)).map(e=>e.date).sort().pop():"";
     if(hit) v=hit; }
   return v; }
-function libLiveRegs(p){ return (p.regions||[]).filter(r=>r.group!=="setaside"); }
-function libResearchTiles(p,r){
-  if(r) return LIB_STEPS.map(s=>{ const dn=libStepDone(r,s.k); return {l:s.l,st:dn?"done":"no",t:dn?libDoneTxt(libStepDate(r,s.k)):"Not yet"}; });
-  const regs=p.regions||[], live=libLiveRegs(p), M=live.length;
-  const firstLog=(p.researchLog||[]).filter(e=>!/^Sample/.test(e.note||"")).map(e=>e.date).filter(Boolean).sort()[0]||p.researched||"";
-  const regDone=regs.length>0;
-  const tile=(l,n,dateOf)=>{ if(!M) return {l,st:"no",t:"Not yet"}; if(!n) return {l,st:"no",t:`0 of ${M} regions`}; if(n<M) return {l,st:"part",t:`${n} of ${M} regions`};
-    const d=live.map(dateOf).filter(Boolean).sort().pop(); return {l,st:"done",t:libDoneTxt(d)}; };
-  const rt=`${p.short||p.name}: regions and timing`;
-  return [
-    regDone?{l:rt,st:"done",t:libDoneTxt((p.stepDates||{}).regions||firstLog)}:{l:rt,st:"no",t:"Not yet"},
-    ...LIB_STEPS.map(s=>tile(s.l,live.filter(x=>libStepDone(x,s.k)).length,x=>libStepDate(x,s.k)))];
-}
+/* v75: two research levels. Level 1 = the country; level 2 = up to three regions in depth. */
+const LIB_KNOW=[["tripType","The kind of trip"],["consider","What to consider"],["visas","Visas and entry"],["cost","Cost"],["gettingThere","Getting there and around"],["health","Health and safety"]];
+function libLongDay(d){ const m=String(d||"").match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/); return m?`${LIB_MONTH_FULL[+m[2]-1]}${m[3]?` ${+m[3]},`:""} ${m[1]}`:""; }
+function libLastDone(d){ const t=libLongDay(d); return t?`<small>(last done ${t})</small>`:""; }
+function libL1Done(p){ return !!((p.stepDates||{}).regions||((p.researchLog||[]).some(e=>!/^Sample/.test(e.note||""))&&(libBestLabel(p)||p.whySuits))); }
+function libL1Date(p){ return (p.stepDates||{}).regions||(p.researchLog||[]).filter(e=>!/^Sample/.test(e.note||"")).map(e=>e.date).filter(Boolean).sort()[0]||p.researched||""; }
+/* done = a full write-up and places, or a level 2 round; part = older research that covered only some of it */
+function libL2(r){ const d=libRD(r), sd=r.stepDates||{}, it=(r.items||[]).length>0, full=d.layer==="overview";
+  if(sd.level2||(full&&it)) return {st:"done",date:sd.level2||[libStepDate(r,"overview"),libStepDate(r,"planning")].filter(Boolean).sort().pop()||""};
+  return {st:d.layer||it?"part":"no",date:""}; }
+function libPicks(p){ const id=p?p.id:""; if(!libUI.picks||libUI.picks.pid!==id) libUI.picks={pid:id,sel:new Set(),open:false,adding:false}; const k=libUI.picks;
+  if(p) [...k.sel].forEach(x=>{ const r=libR(p,x); if(!r||r.group==="setaside") k.sel.delete(x); }); return k; }
+function libJoin(a){ return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
+function libRoundIds(o){ return o?((o.regionIds||[]).length?o.regionIds:[o.regionId].filter(Boolean)):[]; }
+function libLevelBox(n,name,desc,body){ return `<div class="card lvlbox"><div class="cardpad"><h2 class="lvl-h">Level ${n} Research:</h2><p class="lvl-n">${name}</p><p class="lvl-d">${desc}</p>${body}</div></div>`; }
 function libResearchCardHTML(p,r){
-  const arg=r?` data-arg="${esc(r.id)}"`:"";
-  return `<div class="card lresearch2"><div class="cardpad"><h2 class="lh2">Research with Claude</h2>
-    <div class="rtiles${r?"":" rtiles4"}">${libResearchTiles(p,r).map(t=>`<div class="rtile ${t.st}"><span class="rt-nm">${esc(t.l)}</span><span class="rt-st">${t.st==="done"?svg(I.check,12)+" ":""}${esc(t.t)}</span></div>`).join("")}</div>
-    <button type="button" class="btn btn--primary rt-btn" data-lib="research"${arg}>${svg(I.copy,16)} Start a research chat</button>
-    <button type="button" class="btn rt-btn rt-bring" data-lib="bring"${arg}>${svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',16)} Bring results back</button>
-  </div></div>`;
+  const o=p.openRound;
+  if(o&&(!r||libRoundIds(o).includes(r.id))) return libWaitHTML(p,r);
+  if(r){ const l=libL2(r), arg=esc(r.id);
+    return libLevelBox(2,"This region in depth","Festivals, things to do, places to stay, restaurants and costs.",
+      l.st==="done"?`<button type="button" class="lvl-btn line" data-lib="copyl2" data-arg="${arg}"><span>Redo level 2 research</span>${libLastDone(l.date)}</button>`
+      :`${l.st==="part"?`<p class="lvl-part">Partly done. This fills in what’s missing.</p>`:""}<button type="button" class="lvl-btn" data-lib="copyl2" data-arg="${arg}">Copy level 2 prompt</button>`); }
+  const d1=libL1Done(p), k=libPicks(p), regs=p.regions||[];
+  const live=regs.filter(x=>x.group!=="setaside").sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{sensitivity:"base"}));
+  const one=libLevelBox(1,"The country",d1?"Redo it to look for regions we missed and recheck timing, visas and cost.":"Looks at the whole country: is it for us, when to go, visas, cost and getting there. Then finds the regions worth visiting.",
+    d1?`<button type="button" class="lvl-btn line" data-lib="copyl1"><span>Redo level 1 research</span>${libLastDone(libL1Date(p))}</button>`:`<button type="button" class="lvl-btn" data-lib="copyl1">Copy level 1 prompt</button>`);
+  const pick=!d1&&!regs.length?`<div class="lvl-first"><b>Do level 1 first.</b><br>Your regions will then show here.</div>`
+    :`<button type="button" class="lvl-btn line lvl-fold" data-lib="l2open" aria-expanded="${k.open}"><span>Pick up to 3 regions</span>${svg(I.chev,18)}</button>
+    ${k.open?`<div class="lvl-regs">${live.map(x=>{ const on=k.sel.has(x.id), l=libL2(x); return `<button type="button" class="lvl-reg${on?" on":""}" data-lib="l2pick" data-arg="${esc(x.id)}" aria-pressed="${on}"><span>${esc(x.name)}</span>${l.st==="done"?`<small>✓ Done${l.date?" "+esc(libFmtDay(l.date).replace(/, \d{4}$/,"")):""}</small>`:l.st==="part"?`<small class="part">Partly done</small>`:""}</button>`; }).join("")}${k.adding?"":`<button type="button" class="lvl-reg add" data-lib="l2add">+ Add a region</button>`}</div>
+    ${k.adding?`<div class="lvl-add"><input id="libNewReg" aria-label="Region name" placeholder="Region name" autocomplete="off"><button type="button" data-lib="l2addgo">Add</button></div>`:""}
+    <button type="button" class="lvl-btn" data-lib="copyl2"${k.sel.size?"":" disabled"}>Copy level 2 prompt</button>`:""}`;
+  return one+libLevelBox(2,"Regions in depth","Pick from the regions level 1 found and go deeper: festivals, things to do, places to stay, restaurants and costs.",pick);
 }
+/* after copying: one card until the results come back */
+function libWaitHTML(p,r){
+  const o=p.openRound, lvl=o.level||(o.layer?2:1), names=lvl===2?libRoundIds(o).map(id=>(libR(p,id)||{}).name).filter(Boolean):[];
+  const fresh=libUI.copied===p.id, fail=libUI.promptFail&&libUI.promptFail.pid===p.id?libUI.promptFail.txt:"";
+  return `<div class="card lvlbox" id="libWait"><div class="cardpad"><div class="lvl-wait">${fresh&&!fail?`Level ${lvl} prompt copied`:`Level ${lvl} research is waiting for results`}${names.length||!fresh?`<small>${esc([libJoin(names),fresh?"":`started ${libFmtDay(o.started)}`].filter(Boolean).join(" · "))}</small>`:""}</div>
+    ${fail?`<p class="lwarn">Your phone didn’t copy it automatically. Tap in the box, tap <b>Select All</b>, then <b>Copy</b>.</p><textarea class="lsumta" id="libPromptTa" readonly>${esc(fail)}</textarea>`:""}
+    <p class="lvl-d">Paste it into a new chat. When you’re finished there, type <b>wrap up</b> and save the file Claude gives you.</p>
+    <a class="lvl-btn" href="${CLAUDE_PROJECT_URL}" target="_blank" rel="noopener">Open Claude</a>
+    <button type="button" class="lvl-btn line" data-lib="bring"${r?` data-arg="${esc(r.id)}"`:""}>Bring results back</button>
+    <div class="lvl-two"><button type="button" class="btn" data-lib="copyagain">Copy again</button><button type="button" class="btn" data-lib="cancelround">Cancel</button></div></div></div>`;
+}
+/* notes are saved when you leave the box, tap Save, or copy a prompt */
+function libKeepNotes(){ const p=libP(libUI.pid); if(!p) return; const a=document.getElementById("libPNotes"), b=document.getElementById("libRNotes"), r=b?libR(p,libUI.rid):null; let ch=false;
+  if(a&&a.value.trim()!==String(p.notes||"")){ p.notes=a.value.trim(); ch=true; } if(b&&r&&b.value.trim()!==String(r.notes||"")){ r.notes=b.value.trim(); ch=true; }
+  if(ch){ libTouch(p); libSave(); } }
+/* level 0 = copy the open round's prompt again */
+function libCopyPrompt(p,level,ids,rid){
+  if(!p) return; libKeepNotes(); const o=p.openRound;
+  if(!level){ if(!o) return; level=o.level||(o.layer?2:1); ids=libRoundIds(o); }
+  else { ids=level===2?(ids||[]).slice(0,3):[]; if(level===2&&!ids.length) return;
+    p.openRound={started:libToday(),level,layer:level===2?"level2":"",regionId:rid||"",regionIds:ids}; libTouch(p); libSave(); }
+  const txt=libSummary(p,{level,regionIds:ids});
+  const end=ok=>{ libUI.copied=p.id; libUI.promptFail=ok?null:{pid:p.id,txt}; libPicks(p).open=false; if(libOnScreen()) render();
+    const w=document.getElementById("libWait"); if(w){ const y=w.getBoundingClientRect().top; if(y<0||y>innerHeight*.6) w.scrollIntoView({block:"start"}); }
+    if(!ok){ const ta=document.getElementById("libPromptTa"); if(ta){ ta.focus(); ta.select(); } } };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>end(true),()=>end(false)); else end(false);
+}
+async function libAddRegion(p){
+  const inp=document.getElementById("libNewReg"), nm=inp?inp.value.trim():""; if(!p) return; const k=libPicks(p);
+  if(!nm){ k.adding=false; render(); return; }
+  let r=(p.regions||[]).find(x=>libNormTxt(x.name)===libNormTxt(nm)), made=false;
+  if(r&&r.group==="setaside"){ toast(`${r.name} is under Set aside. Change its group first.`); return; }
+  if(!r){ p.regions=p.regions||[]; r={id:libUniqueId(`${p.id}-${libSlug(nm)}`,x=>p.regions.some(y=>y.id===x)),name:nm,group:"maybe",items:[]}; p.regions.push(r); made=true; libTouch(p); libSave(); }
+  k.adding=false; if(k.sel.size<3) k.sel.add(r.id); else toast(`${r.name} added. Up to 3 regions at a time.`); render();
+  if(!made) return;
+  const ll=await libFindCoords(r.name,p.name,p.regions.filter(x=>libHasLL(x)).map(libRegionLL)); if(!ll) return;
+  const p2=libP(p.id), r2=p2?libR(p2,r.id):null; if(!r2||libHasLL(r2)) return; r2.lat=+ll[0].toFixed(4); r2.lng=+ll[1].toFixed(4); libTouch(p2); libSave();
+}
+/* Good to know: rows with something in them, each opens on a tap */
+function libKnowHTML(p){ const a=p.about||{}; const row=v=>{ if(typeof v==="string") v={text:v}; v=v||{};
+    return [v.text?libParas(v.text):"",v.lodging?`<p><b>Lodging:</b> ${esc(v.lodging)}</p>`:"",v.food?`<p><b>Eating out:</b> ${esc(v.food)}</p>`:"",
+      v.checked||/^https?:\/\//.test(v.link||"")?`<p class="lfine">${[v.checked?`Checked ${esc(libFmtMonth(v.checked))}`:"",/^https?:\/\//.test(v.link||"")?`<a class="llink" href="${esc(v.link)}" target="_blank" rel="noopener">Official source ›</a>`:""].filter(Boolean).join(" · ")}</p>`:""].join(""); };
+  const rows=LIB_KNOW.map(([k,l])=>[l,row(a[k])]).filter(x=>x[1]); if(!rows.length) return "";
+  return `<div class="card lknow"><div class="cardpad"><h2 class="lh2">Good to know</h2>${rows.map(([l,t])=>`<details><summary>${l}${svg(I.chev,16)}</summary>${t}</details>`).join("")}</div></div>`; }
 /* N8: one heading, then one tappable line per trip */
 function libTripLinesHTML(trips,box){ if(!trips||!trips.length) return "";
   const h=`<p class="lconn-h">Currently added to trip${trips.length>1?"s":""}:</p>${trips.map(t=>`<button type="button" class="lconn" data-lib="opentrip" data-arg="${esc(t.id)}"><span class="lconn-t"><b>${esc(t.trip.title||"a trip")}</b> · ${esc(libTripStatusLabel(t))}</span><span class="lconn-go">${svg(I.right,15)}</span></button>`).join("")}`;
   return box?`<div class="lconnbox">${h}</div>`:`<div class="lconnin" data-lib="noop">${h}</div>`; }
 
-/* N6: open questions as {q, kind: decision|later, why, checkAfter (YYYY-MM), regionId}; plain old strings read as "later" with no date */
-function libQ(x){ if(x&&typeof x==="object"){ const ca=String(x.checkAfter||"").match(/^(\d{4})-(\d{1,2})/); return {q:String(x.q||x.question||x.text||"").trim(),kind:libNormTxt(x.kind).startsWith("dec")?"decision":"later",why:String(x.why||"").trim(),checkAfter:ca?`${ca[1]}-${String(+ca[2]).padStart(2,"0")}`:"",regionId:String(x.regionId||"")}; }
-  return {q:String(x||"").trim(),kind:"later",why:"",checkAfter:"",regionId:""}; }
-function libQList(list){ return libList(list).map(libQ).filter(q=>q.q); }
-function libQReady(q){ if(!q.checkAfter) return false; const d=new Date(), now=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; return now>q.checkAfter; }
-function libQReadyCount(list){ return libQList(list).filter(q=>q.kind==="later"&&libQReady(q)).length; }
-function libQBadge(n){ return n?`<span class="qbadge" aria-label="${n} ready to check">${n}</span>`:""; }
-/* scope "p" = the destination's list, "r" = the open region's own list */
-function libQsHTML(list,scope){
-  const qs=libList(list).map((x,i)=>({o:libQ(x),i})).filter(x=>x.o.q);
-  const dec=qs.filter(x=>x.o.kind==="decision"), later=qs.filter(x=>x.o.kind==="later");
-  const row=(x,ready)=>`<div class="lq${ready?" ready":""}"><span class="lq-m">${ready?"!":"?"}</span><span class="lq-t">${esc(x.o.q)}${x.o.kind==="later"&&(x.o.why||x.o.checkAfter)?`<span class="lq-why">${esc([x.o.why,x.o.checkAfter?(ready?"ready to check now":`check after ${libFmtMonth(x.o.checkAfter)}`):""].filter(Boolean).join(" · "))}</span>`:""}${x.o.kind==="decision"?`<button type="button" class="lq-dec" data-lib="decide" data-arg="${scope}|${x.i}">${svg(I.check,14)} Decided…</button>`:""}</span><button class="lq-x" data-lib="delq" data-arg="${scope}|${x.i}" aria-label="Remove this question">×</button></div>`;
-  let h="";
-  if(dec.length) h+=`<p class="lq-g">Needs your decision</p>${dec.map(x=>row(x,false)).join("")}`;
-  if(later.length) h+=`<p class="lq-g">Not known until later</p>${later.some(x=>!x.o.why&&!x.o.checkAfter)?`<p class="lfine lq-note">Why each is open, and when to check again, comes with the next research round.</p>`:""}${later.slice().sort((a,b)=>(libQReady(b.o)-libQReady(a.o))).map(x=>row(x,libQReady(x.o))).join("")}`;
-  return h; }
-function libDecisionsHTML(list,scope){ const ds=libList(list).filter(d=>d&&d.q); if(!ds.length) return "";
-  return `<details class="ldecs"><summary>Your decisions (${ds.length}) ${svg(I.chev,14)}</summary>${ds.map((d,i)=>`<div class="ldec"><p><b>${esc(d.q)}</b></p><p>${esc(d.answer||"Decided")}${d.date?` <span class="lfine">· ${esc(libFmtDay(d.date))}</span>`:""}</p><button type="button" class="llink" data-lib="undecide" data-arg="${scope}|${i}">Put back as an open question</button></div>`).join("")}<p class="lfine">These go into later research chats as settled facts.</p></details>`; }
-/* questions about one region: its own list, plus the destination's tagged with its id or naming it */
-function libQForRegion(p,r){ const nm=libNormTxt(r.name);
-  return libQList(p.openQuestions).filter(q=>q.regionId===r.id||(!q.regionId&&nm&&libNormTxt(q.q).includes(nm))); }
+/* Decisions saved before v75 stay visible and still go into prompts; new ones are just typed in the notes */
+function libDecisionsHTML(list){ const ds=libList(list).filter(d=>d&&d.q); if(!ds.length) return "";
+  return `<details class="ldecs"><summary>Your earlier decisions (${ds.length}) ${svg(I.chev,14)}</summary>${ds.map(d=>`<div class="ldec"><p><b>${esc(d.q)}</b></p><p>${esc(d.answer||"Decided")}${d.date?` <span class="lfine">· ${esc(libFmtDay(d.date))}</span>`:""}</p></div>`).join("")}</details>`; }
 
 /* N13: "How <region> fits us": strong | meh | thin ("Thin or absent") */
 const LIB_FITSTR={strong:"Strong",meh:"Meh",thin:"Thin or absent"};
@@ -5967,10 +6012,10 @@ function libFitEntries(r){
   return {out,missing}; }
 function libFitHTML(r){
   const {out,missing}=libFitEntries(r);
-  if(!out.length) return `<p class="lfine">How ${esc(r.name)} fits your interests comes with the Quick look: the five topics (getting active; culture and people; food and drink; rest and wellness; must-sees and the seams) and your themes, each rated Strong, Meh, or Thin or absent.</p>`;
+  if(!out.length) return `<p class="lfine">How ${esc(r.name)} fits your interests comes with level 2 research: the five topics (getting active; culture and people; food and drink; rest and wellness; must-sees and the seams) and your themes, each rated Strong, Meh, or Thin or absent.</p>`;
   let h="";
   ["strong","meh","thin"].forEach(k=>{ const list=out.filter(x=>x.s===k); if(!list.length) return;
-    h+=`<div class="rfit-g"><p class="rfit-gh">${libFitPill(k)} <span>${list.length}</span></p>${k==="thin"&&list.some(x=>x.old)?`<p class="lfine" style="margin:2px 0 4px">Some of these were only “not checked yet” in earlier research; the next research round rates them properly.</p>`:""}${list.map(x=>`<div class="rfit-e"><p class="rfit-n">${esc(x.name)}</p>${libParas(x.text)}${x.ex?`<p class="rb-ex"><b>${esc(x.exL)}:</b> ${esc(x.ex)}</p>`:""}</div>`).join("")}</div>`; });
+    h+=`<div class="rfit-g"><p class="rfit-gh">${libFitPill(k)} <span>${list.length}</span></p>${k==="thin"&&list.some(x=>x.old)?`<p class="lfine" style="margin:2px 0 4px">Some of these were only “not checked yet” in earlier research; redoing level 2 research rates them properly.</p>`:""}${list.map(x=>`<div class="rfit-e"><p class="rfit-n">${esc(x.name)}</p>${libParas(x.text)}${x.ex?`<p class="rb-ex"><b>${esc(x.exL)}:</b> ${esc(x.ex)}</p>`:""}</div>`).join("")}</div>`; });
   if(missing.length) h+=`<p class="lfine">Not researched yet: ${esc(missing.join(", "))}.</p>`;
   return h; }
 
@@ -6066,7 +6111,7 @@ function libMergeDetails(r,inc){
     if(k==="photos"&&Array.isArray(v)){ d.photos=libList(d.photos); v.forEach(x=>{ if(x&&x.url&&!d.photos.some(y=>y&&y.url===x.url)) d.photos.push(clone(x)); }); return; }
     put(d,k,v);
   });
-  const metaOnly=!inc.layer&&Object.keys(inc).every(k=>["photos","wikiTitle","wikivoyageTitle","tripadvisor","checked","layer"].includes(k));
+  const metaOnly=!inc.layer&&Object.keys(inc).every(k=>["photos","wikiTitle","wikivoyageTitle","tripadvisor","checked","layer","fit"].includes(k));
   if(metaOnly) return JSON.stringify(d)===before?"":"meta";
   if(!d.layer||incLayer==="overview") d.layer=incLayer;
   if(JSON.stringify(d)===before) return "";
@@ -6142,7 +6187,7 @@ function libWikiBodyHTML(kind,title,r){
   const key=kind+":"+title, w=libWikiMem[key];
   const nm=kind==="wv"?"Wikivoyage":"Wikipedia";
   if(!w||w.state==="loading") return `<p class="lfine">Loading from ${nm}…</p>`;
-  if(w.state==="missing") return `<p class="lfine">${nm} has no ${kind==="wv"?"guide":"article"} called “${esc(title)}”. A research round can name the right one.</p>`;
+  if(w.state==="missing") return `<p class="lfine">${nm} has no ${kind==="wv"?"guide":"article"} called “${esc(title)}”. Level 2 research can name the right one.</p>`;
   if(w.state==="error") return `<p class="lfine">${nm} didn’t load (it needs an internet connection). <a class="llink" href="${esc(libWikiUrl(kind,title))}" target="_blank" rel="noopener">Open it in ${nm} ›</a></p>`;
   if(kind==="wp") return `<div class="rwiki">${libParas(libClip(w.text,1600))}</div><p class="rcredit">From Wikipedia, CC BY-SA · <a class="llink" href="${esc(libWikiUrl("wp",w.title))}" target="_blank" rel="noopener">Read the full article ›</a></p>`;
   return `<div class="rwiki">${libParas(libClip(w.text,900))}${w.understand?`<p class="rwiki-h">Understand</p>${libParas(libClip(w.understand,1500))}`:""}</div>
@@ -6178,7 +6223,7 @@ function libRegionItems(r){
 }
 function libRegionListHTML(p,r){
   const list=libRegionItems(r);
-  if(!(r.items||[]).length) return `<div class="empty"><p>No places yet. They come with planning research: tap Research this region in depth and choose Places to stay, eat and do.</p></div>`;
+  if(!(r.items||[]).length) return `<div class="empty"><p>No places yet. They come with level 2 research.</p></div>`;
   if(!list.length) return `<div class="empty"><p>Nothing matches. Try another category or search.</p></div>`;
   return list.map(it=>`<div class="card"><div class="cardpad">${libItemHTML(it,{showCat:libUI.cat==="all",full:true})}</div></div>`).join("");
 }
@@ -6202,13 +6247,12 @@ function libRenderRegion(p,r){
   const counts=LIB_CATS.map(c=>({c,n:items.filter(i=>i.category===c.k).length})).filter(x=>x.n);
   if(libUI.cat!=="all"&&!counts.some(x=>x.c.k===libUI.cat)) libUI.cat="all";
   const chk=libRegionChecked(r);
-  const meta=`<div class="rhead-meta">${libGroupPill(r)}${libFitBadge(r)}</div><p class="rhead-res">${chk?`Researched ${esc(libFmtMonth(chk))}${d.layer?` · ${d.layer==="overview"?"Full profile":"Quick look"}`:""}`:"Not researched yet"}</p>`;
+  const meta=`<div class="rhead-meta">${libGroupPill(r)}${libFitBadge(r)}</div><p class="rhead-res">${chk?`Researched ${esc(libFmtMonth(chk))}${libL2(r).st==="done"?" · Level 2 done":libL2(r).st==="part"?" · Level 2 partly done":""}`:"Not researched yet"}</p>`;
   const sub=[r.localName,r.places].filter(Boolean).join(" · ");
   const ftrip=libUI.fromTrip?app.trips.find(x=>x.id===libUI.fromTrip):null;
   let h=libBand({back:ftrip?{act:"backtrip",label:(ftrip.trip&&ftrip.trip.title)||"Trip"}:{act:"openback",arg:p.id,label:p.name},eyebrow:"Region",title:r.name,sub:sub?esc(sub):"",extra:meta,grad:"linear-gradient(135deg,#0E2A45,#2C5C7A)"});
   h+=`<div class="body">`;
   if(p.sample) h+=`<div class="lsample">${svg(I.info,16)}<span><b>Sample.</b> Nothing here has been checked.</span></div>`;
-  if(p.openRound&&((p.openRound.regionIds||[]).includes(r.id)||p.openRound.regionId===r.id)) h+=`<div class="lroundbar"><div><b>Research round open</b> since ${esc(libFmtDay(p.openRound.started))}. When Claude gives you results, bring them back.</div><div class="lroundbtns"><button class="btn btn--primary" data-lib="bring" data-arg="${esc(r.id)}">Bring results back</button></div></div>`;
   if(r.group==="setaside") h+=`<div class="card"><div class="cardpad"><p class="lreg-why" style="margin:0"><b>Set aside. Why not:</b> ${esc(r.whyNot||"(no reason noted)")}</p><button class="llink" data-lib="editregion" data-arg="${esc(r.id)}" style="margin-top:8px;min-height:36px">Change group</button></div></div>`;
   // N4: photos → count → Add your photos → TripAdvisor → Research with Claude → Add to a trip… → trips → case for going
   const pool=libRegionPhotoPool(p,r), cp=pool.slice(0,15), mine=libList(r.myPhotos).filter(x=>x&&x.path);
@@ -6237,7 +6281,7 @@ function libRenderRegion(p,r){
   const yours=fit.jon!==null||fit.jonNote;
   h+=`<div class="card rcase"><div class="cardpad"><h2 class="lh2">The case for going</h2>
     <div class="rcase2">
-      <div class="rc-col"><p class="rc-k">Claude’s rating</p><p class="rc-num">${fit.claude!==null?`<b>${fit.claude}</b><span>/10</span>`:`<b class="na">–</b>`}</p><p class="rc-txt">${fit.why?esc(fit.why):(fit.claude!==null?"From your travel philosophy.":"Claude rates it in the Quick look.")}</p></div>
+      <div class="rc-col"><p class="rc-k">Claude’s rating</p><p class="rc-num">${fit.claude!==null?`<b>${fit.claude}</b><span>/10</span>`:`<b class="na">–</b>`}</p><p class="rc-txt">${fit.why?esc(fit.why):(fit.claude!==null?"From your travel philosophy.":"Claude rates it in the research.")}</p></div>
       ${yours?`<div class="rc-col rc-you"><p class="rc-k">Your rating</p><p class="rc-num">${fit.jon!==null?`<b>${fit.jon}</b><span>/10</span>`:`<b class="na">–</b>`}</p>${fit.jonNote?`<p class="rc-k rc-k2">Your comment</p><p class="rc-txt">${esc(fit.jonNote)}</p>`:""}<button type="button" class="rc-edit" data-lib="fit">${svg('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',14)} Edit</button></div>`
         :`<button type="button" class="rc-col rc-add" data-lib="fit">${svg(I.plus,18)}<span>Add your rating and comment</span></button>`}
     </div>
@@ -6245,15 +6289,15 @@ function libRenderRegion(p,r){
     ${why.length||actGood?`<p class="rsub">Why you’d go</p>${withActs(why,actGood)}`:""}
     ${whyNot.length||actBad?`<p class="rsub">Why you might not</p>${withActs(whyNot,actBad)}`:""}
     ${cg.how?`<p class="rsub">How we’d do it</p>${libParas(cg.how)}`:""}
-    ${!cg.short&&!why.length&&!cg.how?`<p class="lfine">${r.summary?"More":"The full case for going"} comes with research: a short version in a Quick look, the whole thing in a Full profile.</p>`:""}
-    ${actNone?`<p class="lfine">E-biking and On the water come with the Quick look.</p>`:""}
+    ${!cg.short&&!why.length&&!cg.how?`<p class="lfine">${r.summary?"More":"The full case for going"} comes with level 2 research.</p>`:""}
+    ${actNone&&(cg.short||why.length||cg.how)?`<p class="lfine">E-biking and On the water come with level 2 research.</p>`:""}
   </div></div>`;
   // When to go
   const wins=libList(d.windows).filter(w=>w&&typeof w==="object");
   h+=`<div class="card"><div class="cardpad"><div class="rhrow"><h2 class="lh2">When to go</h2>${libUnitToggle()}</div>`;
   if(wins.length) h+=wins.map(w=>{ const ms=libList(w.months).map(Number).filter(m=>m>=1&&m<=12); const mid=ms.length?ms[Math.floor((ms.length-1)/2)]:0; const hl=mid?libHiLo(cl,mid):""; return `<div class="rwin"><div class="rwin-h"><b>${esc(w.label||libMonthsLabel(ms))}</b>${hl?`<span class="rwin-t" data-hl="${mid}">${hl}</span>`:`<span class="rwin-t" data-hl="${mid}"></span>`}</div>${w.why?`<p>${esc(w.why)}</p>`:""}</div>`; }).join("");
   else if(r.bestWhen) h+=`<div class="rwin"><div class="rwin-h"><b>${esc(r.bestWhen)}</b></div></div>`;
-  else h+=`<p class="lfine" style="margin-top:0">Good windows come with the Quick look.</p>`;
+  else h+=`<p class="lfine" style="margin-top:0">Good windows come with level 2 research.</p>`;
   if(d.crowds) h+=`<p class="rnote"><b>Crowds:</b> ${esc(d.crowds)}</p>`;
   h+=`<p class="lkick rk2">Through the year · tap a month for detail</p>${libMonthStrip(r,cl)}
     <button type="button" class="rmore" data-lib="year">See the whole year, month by month ${svg(I.right,15)}</button>
@@ -6266,7 +6310,7 @@ function libRenderRegion(p,r){
     if(stays.note) h+=`<p class="rnote"><b>Typical stays:</b> ${esc(stays.note)}</p>`;
     h+=`<div class="rprice"><div><span class="rp-k">Lodging</span><b>${esc(stays.lodging||"?")}</b><span class="rp-s">a good double, per night</span></div><div><span class="rp-k">Eating out</span><b>${esc(stays.food||"?")}</b><span class="rp-s">dinner for two, a drink each</span></div></div>
       <div class="rpkey"><p class="rpk-h">Price key, US$</p><p><b>Lodging</b> $ &lt;150 · $$ 150–300 · $$$ 300–500 · $$$$ 500+</p><p><b>Eating out</b> $ &lt;60 · $$ 60–120 · $$$ 120–200 · $$$$ 200+</p></div>`;
-  } else h+=`<p class="lfine" style="margin-top:0">Kinds of stays and price levels come with the Quick look.</p>`;
+  } else h+=`<p class="lfine" style="margin-top:0">Kinds of stays and price levels come with level 2 research.</p>`;
   h+=`</div></div>`;
   // N14: foldable sections in a logical order; Sources removed
   h+=`<p class="rfold-hint">More about ${esc(r.name)}. Tap a heading to open it; one stays open at a time.</p>`;
@@ -6274,28 +6318,23 @@ function libRenderRegion(p,r){
   const exHTML=(ex.towns||ex.landscape||ex.weather)?`<div class="rextra"><p class="lkick">Additional information</p>${ex.towns?`<p><b>Towns and people.</b> ${esc(ex.towns)}</p>`:""}${ex.landscape?`<p><b>Landscape.</b> ${esc(ex.landscape)}</p>`:""}${ex.weather?`<p><b>Weather.</b> ${esc(ex.weather)}</p>`:""}</div>`:"";
   const aboutTxt=String(d.about||"").trim();
   const wLinks=`<p class="rcredit"><a class="llink" href="${esc(libWikiUrl("wp",wt.wp))}" target="_blank" rel="noopener">Read the full Wikipedia article ›</a><br><a class="llink" href="${esc(libWikiUrl("wv",wt.wv))}" target="_blank" rel="noopener">Read the Wikivoyage guide ›</a></p>`;
-  h+=libFold("about",`About ${esc(r.name)}`,aboutTxt?"Summary":"",`${aboutTxt?`<div class="rwiki">${libParas(aboutTxt)}</div>`:`<p class="lfine">A summary comes with the next research step.</p>`}${wLinks}${exHTML}`);
+  h+=libFold("about",`About ${esc(r.name)}`,aboutTxt?"Summary":"",`${aboutTxt?`<div class="rwiki">${libParas(aboutTxt)}</div>`:`<p class="lfine">A summary comes with level 2 research.</p>`}${wLinks}${exHTML}`);
   const fe=libFitEntries(r).out, nStrong=fe.filter(x=>x.s==="strong").length;
   h+=libFold("fits",`How ${esc(libRegionShort(r))} fits us`,fe.length?`${nStrong} strong`:"",libFitHTML(r));
   h+="\u0000ITEMS\u0000";
   const vo=libList(d.voices).filter(v=>v&&typeof v==="object");
-  const voHTML=vo.length?vo.map((v,i)=>`<div class="rvoice${i>0&&!libUI.voicesAll?" hidden":""}">${v.quote?`<p class="rv-q">“${esc(String(v.quote).replace(/^[“"]|[”"]$/g,""))}”</p>`:""}${v.gist?`<p>${esc(v.gist)}</p>`:""}<p class="rv-by">${esc([v.who,v.where].filter(Boolean).join(" · "))}${/^https?:\/\//.test(v.link||"")?` · <a class="llink" href="${esc(v.link)}" target="_blank" rel="noopener">Read the piece ›</a>`:""}</p></div>`).join("")+(vo.length>1&&!libUI.voicesAll?`<button type="button" class="rmore" data-lib="voices">Show ${vo.length-1} more ${svg(I.chev,15)}</button>`:""):`<p class="lfine">Writers’ views come with the Full profile step.</p>`;
+  const voHTML=vo.length?vo.map((v,i)=>`<div class="rvoice${i>0&&!libUI.voicesAll?" hidden":""}">${v.quote?`<p class="rv-q">“${esc(String(v.quote).replace(/^[“"]|[”"]$/g,""))}”</p>`:""}${v.gist?`<p>${esc(v.gist)}</p>`:""}<p class="rv-by">${esc([v.who,v.where].filter(Boolean).join(" · "))}${/^https?:\/\//.test(v.link||"")?` · <a class="llink" href="${esc(v.link)}" target="_blank" rel="noopener">Read the piece ›</a>`:""}</p></div>`).join("")+(vo.length>1&&!libUI.voicesAll?`<button type="button" class="rmore" data-lib="voices">Show ${vo.length-1} more ${svg(I.chev,15)}</button>`:""):`<p class="lfine">Writers’ views come with level 2 research.</p>`;
   h+=libFold("voices","In others’ words",vo.length?String(vo.length):"",voHTML);
   const me=libList(d.media).filter(m=>m&&typeof m==="object");
   const KIND={youtube:"YouTube",video:"YouTube",film:"Film",book:"Book",podcast:"Podcast",article:"Article",source:"Article",guide:"Guide",website:"Website"};
-  const meHTML=me.length?me.map(m=>{ const k=KIND[libNormTxt(m.kind).split(" ")[0]]||m.kind||""; const ok=/^https?:\/\//.test(m.link||""); return `<div class="rmedia"><span class="rm-k">${esc(k)}</span><div>${ok?`<a class="llink" href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.title||"Link")}</a>`:`<b>${esc(m.title||"")}</b>`}${m.by?` <span class="rm-by">· ${esc(m.by)}</span>`:""}${m.note?`<p>${esc(m.note)}</p>`:""}</div></div>`; }).join(""):`<p class="lfine">Books, films, podcasts, a couple of YouTube films and any source worth reading come with the Full profile step.</p>`;
+  const meHTML=me.length?me.map(m=>{ const k=KIND[libNormTxt(m.kind).split(" ")[0]]||m.kind||""; const ok=/^https?:\/\//.test(m.link||""); return `<div class="rmedia"><span class="rm-k">${esc(k)}</span><div>${ok?`<a class="llink" href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.title||"Link")}</a>`:`<b>${esc(m.title||"")}</b>`}${m.by?` <span class="rm-by">· ${esc(m.by)}</span>`:""}${m.note?`<p>${esc(m.note)}</p>`:""}</div></div>`; }).join(""):`<p class="lfine">Books, films, podcasts, a couple of YouTube films and any source worth reading come with level 2 research.</p>`;
   h+=libFold("media","Read, watch, listen",me.length?String(me.length):"",meHTML);
   const wo=libList(d.watchOuts);
   h+=libFold("watch","Watch-outs",String(wo.length),wo.length?`<ul class="rlist">${wo.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="lfine">None noted yet.</p>`);
-  const qn=libQList(r.openQuestions).length, rq=libQReadyCount(r.openQuestions);
-  const nqHTML=`<div class="fld" style="margin-bottom:8px"><label for="libRNotes">Your notes</label><textarea class="sm" id="libRNotes" placeholder="Anything you want to remember about ${esc(r.name)}">${esc(r.notes||"")}</textarea></div>
-    <button type="button" class="btn" data-lib="savenotes" style="min-height:44px">Save notes</button>
-    <p class="lsec" style="font-size:15px;margin-top:16px">Open questions ${libQBadge(rq)}</p>
-    ${qn?libQsHTML(r.openQuestions,"r"):`<p class="lfine" style="margin-top:0">None yet.</p>`}
-    ${libDecisionsHTML(r.decisions,"r")}
-    <p class="lfine">When you start research, you can choose to include these.</p>
-    <button class="ladd2" data-lib="addrq">${svg(I.plus,14)} Add a question</button>`;
-  h+=libFold("notes","Your notes and questions",rq?libQBadge(rq):String((r.notes?1:0)+qn),nqHTML);
+  const nqHTML=`<label class="lfine" for="libRNotes">Anything you write here goes into the next prompt.</label><textarea class="lnotes-ta" id="libRNotes" rows="4">${esc(r.notes||"")}</textarea>
+    <button type="button" class="btn" data-lib="savenotes" style="min-height:44px">Save</button>
+    ${libDecisionsHTML(r.decisions)}`;
+  h+=libFold("notes","Your notes and questions",r.notes?"1":"",nqHTML);
   let itHTML="";
   if(items.length){
     itHTML+=`<div class="lstick">
@@ -6308,7 +6347,7 @@ function libRenderRegion(p,r){
     </div>`;
   }
   itHTML+=`<div id="libRegionList">${libRegionListHTML(p,r)}</div>`;
-  h=h.replace("\u0000ITEMS\u0000",libFold("items","Places to stay, eat and do",items.length?String(items.length):"after On the ground",itHTML));
+  h=h.replace("\u0000ITEMS\u0000",libFold("items","Places to stay, eat and do",items.length?String(items.length):"after level 2",itHTML));
   h+=`<div class="lfootbtns"><button class="mbtn" data-lib="editregion" data-arg="${esc(r.id)}">${svg('<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',15)} Edit region</button></div>`;
   return h+`</div>`;
 }
@@ -6348,7 +6387,7 @@ function libRenderMonth(p,r){
   body+=sec("Upsides",dt.upsides)+sec("Downsides",dt.downsides);
   if(evs.length||els.length) body+=`<div class="msec"><h3>Festivals and events</h3>${evs.map(evHTML).join("")}${els.length?`<p class="lkick" style="margin-top:12px">Elsewhere in ${esc(p.name)}</p>${els.map(evHTML).join("")}`:""}</div>`;
   body+=sec("Holidays and crowds",dt.holidays)+sec("What’s open and what’s closed",dt.openClosed)+sec("Nature this month",dt.nature)+sec("Book ahead",dt.bookAhead);
-  if(!Object.keys(dt).length) body+=`<div class="rempty" style="margin-top:4px">The full picture for ${LIB_MONTH_FULL[i]} (festivals, what’s open, nature, what to book ahead) comes with the Full profile step. On ${esc(r.name)}’s page, tap <b>Research this region</b>.</div>`;
+  if(!Object.keys(dt).length) body+=`<div class="rempty" style="margin-top:4px">The full picture for ${LIB_MONTH_FULL[i]} (festivals, what’s open, nature, what to book ahead) comes with level 2 research, which covers the best and good months in full. For another month, ask for it in the chat.</div>`;
   h+=`<div class="card"><div class="cardpad">${body}</div></div>`;
   return h+`</div>`;
 }
@@ -6815,7 +6854,6 @@ function libOpenFit(){
     libTouch(p); libSave(); libCloseDlg(); render(); toast(cl?"Removed":"Saved");
   };
 }
-function libOpenAddRQ(){ libOpenAddQuestion("r"); }
 
 /* ---------- a trip's link to the Library (trip home) ---------- */
 /* v62: the trip's Library link lives in Trip details */
@@ -7343,7 +7381,7 @@ function libSheet(title,html){
   return b;
 }
 /* v64 N1: sheets with a commit button get Cancel and a short copy of that button at the top */
-var LIB_TOP_GO={libPhSave:"Save",libFitSave:"Save",libTPSave:"Save",libCopySum:"Start",libApplyBtn:"Add",libAddGo:"Add",libFShow:"Show",libEPSave:"Save",libERSave:"Save",libQSave:"Add",libDecSave:"Save"};
+var LIB_TOP_GO={libPhSave:"Save",libFitSave:"Save",libTPSave:"Save",libApplyBtn:"Add",libAddGo:"Add",libFShow:"Show",libEPSave:"Save",libERSave:"Save"};
 var libDirty=false, libTopTitle="";
 function libTopTarget(){ const b=document.getElementById("libDlgBody"); if(!b) return null;
   for(const id in LIB_TOP_GO){ const el=b.querySelector("#"+id); if(el&&!el.hidden&&!el.closest("[hidden]")) return el; } return null; }
@@ -7366,13 +7404,13 @@ function libCloseDlg(){ const d=document.getElementById("libDlg"); if(d&&d.open)
 function libRerender(){ if(libOnScreen()) render(); }
 
 /* ---------- research summary (pasted into a new Claude chat) ---------- */
-// opts.layer: "" (whole destination), "survey" (opts.regionIds), "overview" or "planning" (rid)
+// opts.level 1 (the country) or 2 (opts.regionIds, up to three regions in depth)
 function libRegionLine(x){
   const d=libRD(x), f=libFit(x);
   return `- Region ${x.id} · ${x.name}${x.localName?` / ${x.localName}`:""}${x.places?` (${x.places})`:""} · ${LIB_GROUPS[x.group||"maybe"]}${x.group==="setaside"&&x.whyNot?` · why not: ${x.whyNot}`:""} · ${(x.items||[]).length} items${d.layer?` · write-up: ${d.layer} (${libFmtMonth(d.checked||"")})`:" · no write-up yet"}${f.claude!==null?` · Claude's fit ${f.claude}`:""}${f.jon!==null?` · Jon's fit ${f.jon}`:""}`;
 }
-function libDetailsTemplate(layer){
-  const t={layer,
+function libDetailsTemplate(){
+  const t={layer:"overview",
     fit:{claude:7,why:"One sentence on the score"},
     caseForGoing:{short:"One sentence",why:[{head:"Short lead.",text:"One or two sentences tied to our themes and past trips."}],whyNot:[{head:"Short lead.",text:"Where it cuts against our Strategy."}]},
     windows:[{months:[2,3],label:"Feb – Mar",why:"One line"}],
@@ -7387,9 +7425,9 @@ function libDetailsTemplate(layer){
     forUs:LIB_FORUS.map((x,i)=>({theme:x,strength:["meh","strong","thin"][i%3],text:"A sentence or two",example:"One notable named example"})),
     wikiTitle:"Exact English Wikipedia article title",wikivoyageTitle:"Exact Wikivoyage page title",
     pins:[{name:"Town or highlight",lat:0,lng:0}]};
-  if(layer==="overview"){
+  {
     t.caseForGoing.how="A paragraph: where to base, what to lock in, the 2–3 must-sees, and leave room.";
-    t.months=[{m:3,rating:"best",note:"1–3 sentences",detail:{verdict:"A short verdict written for us",upsides:"…",downsides:"…",events:[{name:"…",when:"Dates",where:"…",why:"Why it might matter to us"}],elsewhere:[{name:"Nationally notable event elsewhere in the country",when:"…",where:"…",why:"…"}],holidays:"…",openClosed:"…",nature:"…",bookAhead:"…"}}];
+    t.months=[{m:3,rating:"best",note:"One line",detail:{verdict:"A short verdict written for us",upsides:"…",downsides:"…",events:[{name:"…",when:"Dates",where:"…",why:"Why it might matter to us"}],elsewhere:[{name:"Nationally notable event elsewhere in the country",when:"…",where:"…",why:"…"}],holidays:"…",openClosed:"…",nature:"…",bookAhead:"…"}}];
     t.extra={towns:"Towns and people, with population",landscape:"…",weather:"…"};
     t.voices=[{who:"Writer",where:"Publication, year",quote:"One short line in their words",gist:"Their view, paraphrased in a few sentences",link:"https://…"}];
     t.media=[{kind:"youtube",title:"…",by:"Channel, length",link:"https://…"},{kind:"book",title:"…",by:"Author"},{kind:"podcast",title:"…",by:"Show",link:"https://…"},{kind:"article",title:"A source worth reading",by:"Publication",link:"https://…"}];
@@ -7399,215 +7437,104 @@ function libDetailsTemplate(layer){
   }
   return t;
 }
-function libSummary(p,rid,opts){
+function libSummary(p,opts){
   opts=opts||{};
-  const r=rid?libR(p,rid):null;
-  if(opts.layer==="summaries") return libSummaryAbout(p);
-  const steps=r?(opts.steps instanceof Set&&opts.steps.size?opts.steps:new Set([opts.layer==="planning"?"planning":"overview"])):null;
-  const wl=r?(steps.has("overview")?"overview":steps.has("survey")?"survey":""):"";
-  const withItems=!!(r&&steps.has("planning"));
-  const layer=r?(wl||"planning"):(opts.layer==="survey"?"survey":"");
-  const sv=layer==="survey"?(r?[r]:(p.regions||[]).filter(x=>(opts.regionIds||[]).includes(x.id))):[];
-  const stepNames=r?LIB_STEPS.filter(s=>steps.has(s.k)).map(s=>s.l).join(" + "):"";
-  const round=(p.researchLog||[]).filter(e=>!/^Sample/.test(e.note||"")).length+1;
-  const first=!p.researched&&round===1&&!p.sample&&!layer;
-  const regs=p.regions||[];
+  const level=opts.level===2?2:1, regs=p.regions||[], picks=level===2?regs.filter(x=>(opts.regionIds||[]).includes(x.id)):[];
+  const redo=level===1&&libL1Done(p), rid0=picks[0]?picks[0].id:`${p.id}-shortname`, names=libJoin(picks.map(x=>x.name)), ym=libToday().slice(0,7);
   const L=[];
-  L.push("TRAVEL-APP RESEARCH REQUEST v1");
-  const scope=r?`this chat covers ${stepNames} for one region: ${r.name} (id: ${r.id})`:layer==="overview"?`this chat is a deeper dive into ${r.name} (id: ${r.id})`:layer==="planning"?`this chat is planning research for one region: ${r.name} (id: ${r.id})`:layer==="survey"?`this chat surveys ${sv.length} region${sv.length===1?"":"s"}: ${sv.map(x=>x.name).join(", ")}`:"this chat covers the whole destination";
-  L.push(`Destination: ${p.name} (id: ${p.id}) · round ${round} · ${scope}`);
+  L.push("TRAVEL-APP RESEARCH REQUEST v2");
+  L.push(level===1?`Level 1 research, the country: ${p.name} (id: ${p.id})${redo?" · redo":""}`:`Level 2 research, regions in depth: ${picks.map(x=>`${x.name} (id: ${x.id})`).join("; ")} · in ${p.name} (id: ${p.id})`);
   L.push("");
   L.push("HOW TO RUN THIS CHAT");
   L.push("1. First read the latest travel-philosophy file in this Project, especially Sections 1–4 and 6, and follow it. Research from our themes and strategy rather than standard visitor itineraries, look in the seams between the crowded areas, and search local-language sources too.");
-  L.push("2. Talk it through with me for as long as I like. End every reply with one question that draws out what interests Monique and me about this place, then close with: or are you ready to \"wrap up\"? Don't write the results block until I type \"wrap up\".");
-  L.push("3. When I type \"wrap up\", deliver the results as ONE downloadable .txt file (create the file; never as a code block in your reply), covering everything we settled in this chat, in the format at the end of this message. However long it is, never split it into parts or several files. The file's first line is \"TRAVEL-APP RESULTS v1 · <destination id>\" and it holds nothing but the results. I'll save it with Save as TXT and bring it into the app.");
+  L.push("2. Talk it through with me for as long as I like. End every reply with one question that draws out what interests Monique and me about this place, then close with: or are you ready to \"wrap up\"? Don't write the results until I type \"wrap up\".");
+  L.push("3. When I type \"wrap up\", deliver the results as ONE downloadable .txt file (create the file; never as a code block in your reply), covering everything we settled in this chat, in the format at the end of this message. However long it is, never split it into parts or several files. The file's first line is \"TRAVEL-APP RESULTS v1 · <country id>\" and it holds nothing but the results. I'll save it with Save as TXT and bring it into the app.");
+  L.push("4. Don't create lists of open questions or dates to check again. Answer what you can. If something can't be known yet, say so in a few words where it belongs (for example \"2027 dates not announced yet\"). If only we can decide something, ask us in the chat.");
   L.push("");
-  L.push("WHAT TO RESEARCH THIS ROUND");
-  if(layer==="overview"){
-    L.push(`- A Full profile of ${r.name}: the full write-up described under REGION WRITE-UP below (layer "overview"). Fill every part.`);
-    L.push(`- Destination note: ${p.name}${p.area?` (${p.area})`:""}${libBestLabel(p)?`; best time ${libBestLabel(p)}`:""}${p.whySuits?`; why it might suit us: ${p.whySuits}`:""}`);
-    if(!withItems) L.push("- Places to stay, eat and do are NOT part of this round (that's the On the ground step, later).");
-  } else if(layer==="planning"){
-    L.push(`- ${r.name} in depth: items in five categories (stays, getting around, activities, food, guides), with your 2–3 best picks first. Update the region's write-up only where you learn something new.`);
-    L.push(`- Destination note: ${p.name}${p.area?` (${p.area})`:""}${libBestLabel(p)?`; best time ${libBestLabel(p)}`:""}${p.whySuits?`; why it might suit us: ${p.whySuits}`:""}`);
-  } else if(layer==="survey"){
-    L.push(`- A survey of each of these regions: ${sv.map(x=>`${x.name} (${x.id})`).join("; ")}. For each, the survey write-up described under REGION WRITE-UP below (layer "survey"). Keep it brief; the deeper dive comes later, one region per chat, for the ones we like.`);
-    L.push(`- Also say if a region's group (Top choice, Maybe, Set aside) should change, and why.${withItems?"":" No items this round."}`);
-  } else if(first){
-    L.push("- This is the first round, so cover timing: the best time to go and why, anything worth timing for outside that window (with months), festivals and events by month, crowds and local holidays to avoid, weather by month, and how far ahead things book up, with sources.");
-    L.push("- Why it might suit us: two or three sentences, theme tags, and the longer piece by theme with watch-outs (see the format below).");
-    L.push("- Candidate regions: propose 4 to 8 (more for a big country), grouped Top choice, Maybe or Set aside (each set-aside with a short why not). Name them as locals and good guides do. Give each region lat and lng. The region write-ups come later, in survey chats of about six regions each.");
-    L.push("- For every region: wikiTitle, wikivoyageTitle and 3–5 photos (see the rules below).");
+  L.push("WHAT TO RESEARCH");
+  if(level===1){
+    if(redo){
+      L.push("- We've done level 1 before. Look again: find regions we missed, especially ones that fit us (every region we have is listed below; don't propose the Set aside ones again), and say if any should move between Top choice, Maybe and Set aside, and why.");
+      L.push("- Recheck timing, visas, cost, getting there, and health and safety, and fill in any part below that's missing.");
+    }
+    L.push("- Is it for us? An honest answer from the travel philosophy, three to five sentences, starting with the answer (whySuits), plus theme tags and the longer piece by theme with watch-outs.");
+    L.push("- When to go: the best time and why, months to avoid, anything worth timing for outside that window, festivals and events by month, crowds and local holidays, weather by month, and how far ahead things book up.");
+    L.push("- Good to know (about): the kind of trip it would be (pace, moving around or staying put, how long it deserves); what to consider (crowds, heat, comfort, anything that cuts against it); visas and entry for US passport holders; what it costs; getting there from Denver and getting around; health and safety (official advice, only what matters).");
+    L.push(`- Regions: ${redo?"any worth adding":"propose 4 to 8 (more for a big country)"}, grouped Top choice, Maybe or Set aside (each set-aside with a short why not). Name them as locals and good guides do. For each: why go, when, and how well it fits us. No hotels, restaurants or activities at this level; those come in level 2.`);
   } else {
-    L.push("- Look again at the whole destination. Below is every region we have, including Set aside (don't propose those again). Look for regions we missed, especially ones that fit us; give each new one the same fields as the template.");
-    L.push("- Recheck timing and change it only if something is new. Say if any region should move between Top choice, Maybe and Set aside, and why. Answer the open questions, and follow anything I raise.");
-    L.push("- For every region that has no photos yet (and every new one): wikiTitle, wikivoyageTitle and 3–5 photos (see the rules below).");
-    if(!libBestLabel(p)) L.push("- Timing is still missing: cover it as described in Section 6.");
+    L.push(`- ${names}: each one in full, as described under REGION WRITE-UP and PLACES below. Cover what makes it special, when to go, festivals and events, things to do, getting on the water, e-biking, places to stay, restaurants, costs, and what to consider.`);
+    if(picks.length>1) L.push("- Finish one region properly before starting the next, and give each the same depth. If one is coming out thin, say so in the chat instead of padding it.");
+    picks.forEach(x=>{ const l=libL2(x); if(l.st==="part") L.push(`- ${x.name} has some earlier research (see below). Fill in what's missing and refresh the rest.`); else if(l.st==="done") L.push(`- ${x.name} was done before. Refresh it: recheck prices, dates and openings, and add anything better.`); });
+    L.push(`- Country note: ${p.name}${p.area?` (${p.area})`:""}${libBestLabel(p)?`; best time ${libBestLabel(p)}`:""}${p.whySuits?`; is it for us: ${p.whySuits}`:""}`);
   }
-  if(withItems&&wl) L.push(`- Then On the ground for ${r.name}: items in five categories (stays, getting around, activities, food, guides), with your 2–3 best picks first. Include ways to get on the water where there are any (see below).`);
-  if(r&&LIB_STEPS.every(s=>steps.has(s.k))) L.push("- This is a big chat. If it gets long, you may suggest wrapping up in two parts (two results files); otherwise one.");
   if(p.drew) L.push(`- What drew us to it: ${p.drew}`);
   L.push("");
-  L.push("WHAT'S IN THE APP NOW (reuse these ids for anything you update)");
-  L.push(`- Destination: ${p.name} (id ${p.id})${p.area?` · area ${p.area}`:" · area not set"}${libBestLabel(p)?` · best time ${libBestLabel(p)}`:""}${(p.tags||[]).length?` · tags ${p.tags.join(", ")}`:""}`);
-  const regList=r?[r]:(layer==="survey"?sv:regs);
-  if(!regList.length) L.push("- Regions: none yet");
-  regList.forEach(x=>{
-    L.push(libRegionLine(x)+(!layer&&!r&&!libList(libRD(x).photos).length?" · no photos yet":""));
-    if(layer!=="survey"||withItems) (x.items||[]).forEach(i=>L.push(`    ${i.id} · ${i.name} (${i.category}${i.checked?`, checked ${i.checked}`:""})`));
-    if(x.notes) L.push(`    Our notes: ${x.notes}`);
-  });
-  const others=regs.filter(x=>!regList.includes(x));
-  if(others.length&&(r||layer==="survey")) L.push(`- Other regions (not this round): ${others.map(x=>`${x.id} ${x.name} (${LIB_GROUPS[x.group||"maybe"]})`).join("; ")}`);
-  const qLine=(o,where)=>`    • ${o.q}${where?` [${where}]`:""} (${o.kind==="decision"?"needs our decision":"not known until later"}${o.why?`: ${o.why}`:""}${o.checkAfter?`; check after ${o.checkAfter}`:""}${o.regionId?`; regionId ${o.regionId}`:""})`;
-  const pq=libList(p.openQuestions).map((x,i)=>({o:libQ(x),k:`p|${i}`})).filter(x=>x.o.q&&(opts.qsel?opts.qsel.has(x.k):true)&&(!r||x.o.regionId===r.id||(!x.o.regionId&&libNormTxt(x.o.q).includes(libNormTxt(r.name)))||opts.qsel));
-  const rqs=r?libList(r.openQuestions).map((x,i)=>({o:libQ(x),k:`r|${i}`})).filter(x=>x.o.q&&(opts.qsel?opts.qsel.has(x.k):true)):[];
-  L.push("");
-  L.push("OPEN QUESTIONS TO TRY AGAIN");
-  if(!pq.length&&!rqs.length) L.push("- None this round.");
-  pq.forEach(x=>L.push(qLine(x.o,p.name)));
-  rqs.forEach(x=>L.push(qLine(x.o,r.name)));
-  const decs=[...libList(p.decisions).map(d=>({d,w:p.name})),...(r?libList(r.decisions).map(d=>({d,w:r.name})):[])].filter(x=>x.d&&x.d.q);
+  L.push("OUR NOTES AND QUESTIONS (take these into account, and answer any questions in the chat)");
+  const notes=[]; if(p.notes) notes.push(`- ${p.name}: ${p.notes}`);
+  (level===1?regs:picks).forEach(x=>{ if(x.notes) notes.push(`- ${x.name}: ${x.notes}`); });
+  L.push(notes.length?notes.join("\n"):"- None.");
+  const decs=[...libList(p.decisions).map(d=>({d,w:p.name})),...picks.flatMap(x=>libList(x.decisions).map(d=>({d,w:x.name})))].filter(x=>x.d&&x.d.q);
   if(decs.length){ L.push(""); L.push("DECISIONS WE'VE MADE (treat these as settled facts)"); decs.forEach(x=>L.push(`- ${x.d.q} → ${x.d.answer||"decided"} (${x.w})`)); }
   L.push("");
-  L.push("RESULTS BLOCK FORMAT");
+  L.push("WHAT'S IN THE APP NOW (reuse these ids for anything you update)");
+  L.push(`- Country: ${p.name} (id ${p.id})${p.area?` · area ${p.area}`:" · area not set"}${libBestLabel(p)?` · best time ${libBestLabel(p)}`:""}${(p.tags||[]).length?` · tags ${p.tags.join(", ")}`:""}`);
+  const know=LIB_KNOW.filter(([k])=>(p.about||{})[k]).map(x=>x[1]); if(level===1&&redo) L.push(`- Good to know so far: ${know.length?know.join(", "):"nothing yet"}`);
+  const list=level===1?regs:picks;
+  if(!list.length) L.push("- Regions: none yet");
+  list.forEach(x=>{ L.push(libRegionLine(x)+(!libList(libRD(x).photos).length?" · no photos yet":"")); if(level===2) (x.items||[]).forEach(i=>L.push(`    ${i.id} · ${i.name} (${i.category}${i.checked?`, checked ${i.checked}`:""})`)); });
+  const others=level===2?regs.filter(x=>!picks.includes(x)):[]; if(others.length) L.push(`- Other regions (not this time): ${others.map(x=>`${x.id} ${x.name} (${LIB_GROUPS[x.group||"maybe"]})`).join("; ")}`);
+  L.push("");
+  L.push("RESULTS FORMAT");
   L.push(`First line, exactly: TRAVEL-APP RESULTS v1 · ${p.id}`);
-  L.push("Then one JSON object for this destination. Include only what's new or changed and leave out anything unchanged; the app adds and updates by id and never deletes.");
-  let tmplRegions;
-  if(layer==="overview") tmplRegions=[{id:r.id,name:r.name,short:"",localName:"",lat:0,lng:0,details:libDetailsTemplate("overview")}];
-  else if(layer==="survey") tmplRegions=[{id:(sv[0]||{}).id||`${p.id}-shortname`,name:(sv[0]||{}).name||"Region name",short:"",group:"top",localName:"",places:"Main towns",lat:0,lng:0,details:libDetailsTemplate("survey"),photos:[{url:"https://commons.wikimedia.org/wiki/File:…",caption:"What it shows",credit:"Photographer",license:"CC BY-SA 4.0"}]}];
-  else if(layer==="planning") tmplRegions=[{id:r.id,name:r.name,items:[{id:`${r.id}-a01`,category:"activities",name:"…",summary:"One or two sentences.",pick:true,source:"Where it came from",checked:"2026-11",type:"",address:"",price:"",rating:"",ratingSource:"",reviews:"",link:""}]}];
-  else { const rid0=`${p.id}-shortname`; tmplRegions=[{id:rid0,name:"Region name",places:"Towns or valleys in it",group:"top",whyNot:"",bestWhen:"May–Jun, Sep",summary:"One or two sentences.",lat:0,lng:0,wikiTitle:"Exact English Wikipedia article title",wikivoyageTitle:"Exact Wikivoyage page title",photos:[{url:"https://commons.wikimedia.org/wiki/File:…",caption:"What it shows",credit:"Photographer",license:"CC BY-SA 4.0"}]}]; }
-  if(withItems&&wl&&tmplRegions[0]) tmplRegions[0].items=[{id:`${r.id}-a01`,category:"activities",name:"…",summary:"One or two sentences.",pick:true,source:"Where it came from",checked:"2026-11",type:"",address:"",price:"",rating:"",ratingSource:"",reviews:"",link:""}];
-  if(layer==="overview"&&r&&libRD(r).about&&tmplRegions[0]&&tmplRegions[0].details) delete tmplRegions[0].details.about;
-  const tmpl={id:p.id,name:p.name,short:"Map label, 12 characters or fewer",area:"One of the areas listed below",country:"",lat:0,lng:0,
+  L.push("Then one JSON object for this country. Include only what's new or changed and leave out anything unchanged; the app adds and updates by id and never deletes.");
+  const photo={url:"https://commons.wikimedia.org/wiki/File:…",caption:"What it shows",credit:"Photographer",license:"CC BY-SA 4.0"};
+  const tmpl=level===1?{id:p.id,name:p.name,short:"Map label, 12 characters or fewer",area:"One of the areas listed below",country:"",lat:0,lng:0,
     bestMonths:[5,6,9],bestLabel:"May–Jun, Sep",bestWhy:"Why those months, one or two sentences.",
     timing:{worthTimingFor:[{what:"Event or draw, with a few words of why",months:[2]}],details:{events:"Festivals and events by month",crowds:"Crowds and local holidays to avoid",weather:"Weather by month",booking:"How far ahead things book up"},sources:"Main sources"},
-    whySuits:"Two or three sentences.",tags:["Theme name"],
-    whySuitsDetails:{themes:[{theme:"Theme name",bullets:["3 to 5 bullets"],photo:{url:"https://commons.wikimedia.org/wiki/File:…",credit:"Photographer, via Wikimedia Commons",license:"CC BY-SA 4.0"}}],watchOuts:["Where it cuts against our Strategy"]},
-    regions:tmplRegions,openQuestions:[{q:"A question still open",kind:"later",why:"2027 schedule not out until spring",checkAfter:"2027-03",regionId:""},{q:"Notos Hotel or Mikros Pyrgos?",kind:"decision",why:"Both fit; it comes down to taste",regionId:""}],researchNote:"A few words naming this round"};
-  if(layer){ ["short","area","country","lat","lng","bestMonths","bestLabel","bestWhy","timing","whySuits","tags","whySuitsDetails"].forEach(k=>delete tmpl[k]); }
+    whySuits:"Three to five sentences, starting with the honest answer.",tags:["Theme name"],
+    whySuitsDetails:{themes:[{theme:"Theme name",bullets:["3 to 5 bullets"],photo:{url:photo.url,credit:"Photographer, via Wikimedia Commons",license:photo.license}}],watchOuts:["Where it cuts against our Strategy"]},
+    about:{tripType:{text:"One short paragraph"},consider:{text:"One short paragraph"},visas:{text:"Rules for US passport holders",checked:ym,link:"https://official page"},cost:{text:"One or two sentences",lodging:"$$, about what a good double costs per night",food:"$$, about what dinner for two costs"},gettingThere:{text:"One short paragraph"},health:{text:"Official advice, only what matters",checked:ym,link:"https://official page"}},
+    regions:[{id:`${p.id}-shortname`,name:"Region name",short:"",places:"Towns or valleys in it",group:"top",whyNot:"",bestWhen:"May–Jun, Sep",summary:"Two or three sentences: why go.",lat:0,lng:0,fit:{claude:7,why:"One sentence on the score"},wikiTitle:"Exact English Wikipedia article title",wikivoyageTitle:"Exact Wikivoyage page title",photos:[photo]}],
+    researchNote:"A few words naming this research"}
+    :{id:p.id,name:p.name,regions:[{id:rid0,name:picks[0]?picks[0].name:"Region name",short:"",localName:"",places:"Main towns",group:(picks[0]&&picks[0].group)||"maybe",bestWhen:"May–Jun, Sep",summary:"Two or three sentences: why go.",lat:0,lng:0,details:libDetailsTemplate(),photos:[photo],
+      items:[{id:`${rid0}-a01`,category:"activities",name:"…",summary:"One or two sentences.",pick:true,source:"Where it came from",checked:ym,type:"",address:"",price:"",rating:"",ratingSource:"",reviews:"",link:""}]}],
+    researchNote:`Level 2: ${names}`};
   L.push(JSON.stringify(tmpl,null,1));
   L.push("");
-  L.push("RULES FOR THE BLOCK");
-  if(!layer){
+  L.push("RULES FOR THE RESULTS");
+  if(level===1){
     L.push(`- area (the part of the world, not a region inside the country): exactly one of: ${LIB_AREAS.join("; ")}.`);
     L.push("- lat and lng: a central point for the map pin. short: the map label.");
     L.push("- bestMonths: month numbers 1–12. bestLabel: a short label such as \"Late Mar–May, Oct–Nov\".");
     L.push(`- tags: use only these Section 3 theme names, and only where the place is notably strong: ${LIB_THEMES.join("; ")}.`);
     L.push("- whySuitsDetails: about 300–500 words in all, mostly bullets. One entry per tag with 3–5 bullets and, where one exists, one openly licensed Wikimedia Commons photo (give the commons.wikimedia.org/wiki/File: page URL, the credit and the license). Add watchOuts where the place cuts against our Strategy (Section 4).");
+    L.push("- about: plain, short paragraphs. visas and health: check the official government page, and give its link and the month you checked (YYYY-MM).");
+    L.push(`- Ids: new region ids are ${p.id}-<short name>. Reuse existing ids exactly as listed above.`);
   }
   L.push("- Regions: group is \"top\", \"maybe\" or \"setaside\"; every set-aside needs whyNot. Keep each group as it is unless we changed it in this chat. Regions need lat and lng (a central point).");
-  if(layer==="survey"||layer==="overview"){
-    L.push("REGION WRITE-UP (the region's \"details\" object)");
-    if(layer==="survey"){
-      L.push("- Survey (layer \"survey\"), for every region listed: fit; caseForGoing with short plus 2–3 bullets each in why and whyNot (no how); windows; all 12 months with rating and one-line note (no detail); stays; crowds; ebike; the five blurbs at 2–4 sentences each, each with a strength and one notable example; forUs (each theme with a strength, a sentence or two and an example); about; tripadvisor; water; wikiTitle and wikivoyageTitle; pins for 3–6 key towns and highlights; short. Also the region's group, places (main towns) and localName (local or Indigenous name, if any).");
-    } else {
-      L.push("- Deeper dive (layer \"overview\"): everything in the template. caseForGoing in full (short, why and whyNot as bullets with a short bold-style lead, how as a paragraph). Each blurb a solid paragraph of about 100–150 words with a notable named example. All 12 months with a rating and a note of 1–3 sentences, and a detail for each month (verdict written for us; upsides; downsides; events in this region with dates, where and why they might matter to us; elsewhere: nationally notable events in the same month elsewhere in the country; holidays and crowds; what's open and closed; nature; book ahead). extra (towns and people with population, landscape, weather) where Wikipedia and Wikivoyage are thin. voices: 4–5 writers, each with one short direct quote of about a line, their view paraphrased in a few sentences, and a link. media: books, films, podcasts, and always a couple of YouTube links that are documentary-leaning or substantive, never travel-influencer listicles. forUs: every theme, each with a strength, a short paragraph and a notable example. watchOuts. climate.seaC: typical sea temperature in °C for each month, Jan to Dec, if it's on the coast. You can also send survey fields again if you refine them.");
-    }
-    L.push("- fit.claude: a whole number 1–10 for how well the region fits us, from the travel philosophy. Keep the scale strict: 9–10 should be rare across our whole Library; 5–6 is a pleasant place with little special for us. Never send fit.jon (that's ours).");
-    L.push("- windows: every good window, as many as apply; months as numbers 1–12; label like \"Feb – Apr\"; why in one line. months[].rating: \"best\", \"good\", \"mixed\" or \"off\".");
+  L.push("- fit.claude: a whole number 1–10 for how well the region fits us, from the travel philosophy. Keep the scale strict: 9–10 should be rare across our whole Library; 5–6 is a pleasant place with little special for us. Never send fit.jon (that's ours).");
+  L.push("- short: a short name for the region, 18 characters or fewer, used in headings (for example \"South Crete\").");
+  L.push("- photos: 3–5 openly licensed Wikimedia Commons photos per region that show what it's like (landscape, a main town, the water), each {url (the commons.wikimedia.org/wiki/File: page), caption, credit, license}. The app adds more itself from the region's Wikipedia article, so wikiTitle must be exact.");
+  if(level===2){
+    L.push("REGION WRITE-UP (each region's \"details\" object, layer \"overview\"): everything in the template, for every region.");
+    L.push("- caseForGoing in full: short, why and whyNot as bullets with a short bold-style lead, how as a paragraph. Each blurb a solid paragraph of about 100–150 words with a notable named example.");
+    L.push("- months: all 12 get a rating (\"best\", \"good\", \"mixed\" or \"off\") and a one-line note. Only the best and good months also get a detail: verdict written for us; upsides; downsides; events in this region with dates, where and why they might matter to us; elsewhere: nationally notable events that month elsewhere in the country; holidays and crowds; what's open and closed; nature; book ahead. Leave detail out for mixed and off months.");
+    L.push("- windows: every good window, as many as apply; months as numbers 1–12; label like \"Feb – Apr\"; why in one line.");
     L.push(`- stays.kinds: use these six kinds: ${LIB_STAYKINDS.join("; ")}. level: "plenty", "some", "few" or "none". lodging (a good double per night, US$): $ under 150, $$ 150–300, $$$ 300–500, $$$$ over 500. food (dinner for two with a drink each): $ under 60, $$ 60–120, $$$ 120–200, $$$$ over 200.`);
-    L.push("- ebike.rating and water.rating: \"strong\", \"some\", \"thin\" or \"none\". Always give both; when there is no e-biking or no way onto the water, give \"none\" and say why in a few words. Never leave a rating blank. blurbs[].strength: \"strong\", \"meh\" or \"thin\" (thin means thin or absent). blurbs topics, exactly: Getting active; Culture and people; Food and drink; Rest and wellness; Must-sees and the seams.");
-    L.push(`- forUs: rate each of our themes the same way, as {theme, strength: "strong" | "meh" | "thin", text, example}: ${LIB_FORUS.join("; ")}, plus any other theme from the travel philosophy where this region stands out. text: a sentence or two (a short paragraph in a Full profile); example: one notable named example where there is one. Together with the blurbs these make the region's "How it fits us" section.`);
-    L.push("- short: a short name for the region, 18 characters or fewer, used in headings (for example \"South Crete\").");
-    L.push("- No separate sources list: put any source worth reading (a guide, an article, a website) into media with kind \"article\", with a link.");
-    L.push(`- about: a plain-English summary of the region, up to 200 words, in your own words (never copied), drawn from its Wikipedia article and Wikivoyage guide: what it is, what it's like, and what sets it apart.${layer==="overview"&&r&&libRD(r).about?" This region already has one; leave about out unless it needs fixing.":""}`);
-    L.push("- tripadvisor: {name, url}. name is what TripAdvisor calls the destination that best covers this region; if TripAdvisor has no page for the region itself, use the closest town or area it does use (for example the main town). url is that TripAdvisor page's address only if you've confirmed it; otherwise leave it empty and the app searches by name.");
-    L.push("- water: getting on the water matters to us about as much as e-biking. rating \"strong\", \"some\" or \"thin\" (thin where there's little meaningful water); options: what's possible (boat tours, a captained charter, renting a motorboat, sailboat or small catamaran (Jon sails), kayaks or paddleboards) with where to get them.");
-    L.push(layer==="survey"?"- photos: 3–5 openly licensed Wikimedia Commons photos per region that show what it's like (landscape, a main town, the water), each {url (the commons.wikimedia.org/wiki/File: page), caption, credit, license}. The app adds more itself from the region's Wikipedia article (so wikiTitle must be exact). No temperatures":"- No photos are needed: the app loads them itself from the region's Wikipedia article (so wikiTitle must be exact). No temperatures are needed either; the app loads climate figures itself from lat and lng.");
+    L.push("- ebike.rating and water.rating: \"strong\", \"some\", \"thin\" or \"none\". Always give both; when there is no e-biking or no way onto the water, give \"none\" and say why in a few words. Getting on the water matters to us about as much as e-biking: water.options says what's possible (boat tours, a captained charter, renting a motorboat, sailboat or small catamaran (Jon sails), kayaks or paddleboards) and where to get them.");
+    L.push("- blurbs[].strength: \"strong\", \"meh\" or \"thin\" (thin means thin or absent). blurbs topics, exactly: Getting active; Culture and people; Food and drink; Rest and wellness; Must-sees and the seams.");
+    L.push(`- forUs: rate each of our themes the same way, as {theme, strength: "strong" | "meh" | "thin", text, example}: ${LIB_FORUS.join("; ")}, plus any other theme from the travel philosophy where this region stands out. text: a sentence or two; example: one notable named example where there is one.`);
+    L.push("- voices: 4–5 writers, each with one short direct quote of about a line, their view paraphrased in a few sentences, and a link. media: books, films, podcasts, and always a couple of YouTube links that are documentary-leaning or substantive, never travel-influencer listicles. Put any source worth reading into media with kind \"article\"; no separate sources list.");
+    L.push("- about: a plain-English summary of the region, up to 200 words, in your own words (never copied), drawn from its Wikipedia article and Wikivoyage guide: what it is, what it's like, and what sets it apart. extra (towns and people with population, landscape, weather) where those two are thin.");
+    L.push("- tripadvisor: {name, url}. name is what TripAdvisor calls the destination that best covers this region; if it has no page for the region itself, use the closest town or area it does use. url only if you've confirmed it; otherwise leave it empty and the app searches by name.");
+    L.push("- pins for 3–6 key towns and highlights. watchOuts. climate.seaC: typical sea temperature in °C for each month, Jan to Dec, if it's on the coast. No other temperatures: the app loads climate figures itself from lat and lng.");
+    L.push("PLACES (each region's \"items\")");
+    L.push("- Five categories: stays, getting-around, activities, food, guides, for every region in this chat, with your 2–3 best picks per region first, marked \"pick\": true. Include ways to get on the water where there are any.");
+    L.push("- Every item needs source and checked (YYYY-MM), and a direct link to the place itself. type is optional; if used, pick one of the app's Planning types (for example Hike, Bike, On the water, Fishing, Restaurant, Farm, Stay / Lodging, Transport / Transfer). Never invent a rating; label price guesses \"(estimate)\".");
+    L.push("- Item ids are <region id>-<letter><two digits> (a activities, s stays, f food, g getting around, u guides). Reuse existing ids when updating; never give an existing id to something different.");
   }
-  if(!layer){
-    L.push("- No items (stays, food, activities) at the country level; those come in each region's On the ground step.");
-    L.push("- photos: 3–5 openly licensed Wikimedia Commons photos per region that show what it's like (landscape, a main town, the water), each {url (the commons.wikimedia.org/wiki/File: page), caption, credit, license}. wikiTitle and wikivoyageTitle: the exact page titles.");
-    L.push(`- Ids: new region ids are ${p.id}-<short name>. Reuse existing ids exactly as listed above.`);
-  } else if(withItems||layer==="planning"){
-    L.push("- Items: only for top-choice regions. category is one of stays, getting-around, activities, food, guides. Mark your 2–3 best picks per region with \"pick\": true and list them first. Every item needs source and checked (YYYY-MM). type is optional; if used, pick one of the app's Planning types (for example Hike, Bike, On the water, Fishing, Restaurant, Farm, Stay / Lodging, Transport / Transfer).");
-    L.push(`- Ids: region ids are ${p.id}-<short name>; item ids are <region id>-<letter><two digits> (a activities, s stays, f food, g getting around, u guides). Reuse existing ids when updating; never give an existing id to something different.`);
-  } else L.push("- Reuse the region ids exactly as listed above.");
-  L.push("- openQuestions: answer everything you can in this chat; only leave a question open when it truly can't be answered yet or needs our decision. Each one is {q, kind, why, checkAfter, regionId}. kind \"decision\" when only we can settle it (for example which of two hotels); kind \"later\" when it can't be known yet (for example a 2027 schedule that isn't out). why: a few words on why it's still open. checkAfter (\"later\" only): YYYY-MM, the month after which it's worth checking again. regionId when it's about one region. Send the questions under OPEN QUESTIONS TO TRY AGAIN that are still open, plus any new ones; leave out the ones you answered (the app keeps any we didn't send). A region's own questions can go in that region's \"openQuestions\" instead, in the same format.");
-  L.push(`- researchNote: a few words naming this round, such as ${layer==="survey"?"\"Survey: Golden Bay, Hokianga…\"":layer==="overview"?`"${r.name} deeper dive"`:"\"First pass\" or \"Soča Valley pass\""}.`);
   return L.join("\n");
 }
-const LIB_STEPS=[{k:"survey",l:"Quick look",s:"Fit score, when to go, what’s here, a short summary"},{k:"overview",l:"Full profile",s:"The case for going, every month, writers’ views, things to read and watch"},{k:"planning",l:"On the ground",s:"Where to stay, eat and do, with Claude’s picks first"}];
-function libStepDone(r,k){ const d=libRD(r); return k==="survey"?!!d.layer:k==="overview"?d.layer==="overview":(r.items||[]).length>0; }
-function libStepsLine(r){ return `<p class="rsteps">${LIB_STEPS.map(s=>`<span class="${libStepDone(r,s.k)?"done":""}">${libStepDone(r,s.k)?"✓ ":""}${s.l}</span>`).join(`<span class="rs-ar">›</span>`)}</p>`; }
-function libSummaryAbout(p){
-  const regs=(p.regions||[]).filter(x=>libRD(x).layer&&!String(libRD(x).about||"").trim());
-  const L=["TRAVEL-APP RESEARCH REQUEST v1",`Destination: ${p.name} (id: ${p.id}) · summaries for researched regions`,"",
-    "HOW TO RUN THIS CHAT","1. Write a plain-English summary for each region below: up to 200 words each, in your own words (never copied), drawn from the region's Wikipedia article and Wikivoyage guide: what it is, what it's like, and what sets it apart. Also give each region's tripadvisor name (what TripAdvisor calls the destination that best covers it, or the closest town or area it uses).",
-    "2. No discussion is needed. Deliver the results right away as ONE downloadable .txt file (create the file; never a code block), first line \"TRAVEL-APP RESULTS v1 · "+p.id+"\", then one JSON object.","",
-    "REGIONS",...regs.map(x=>`- ${x.id} · ${x.name}${libRD(x).wikiTitle?` (Wikipedia: ${libRD(x).wikiTitle})`:""}`),"",
-    "RESULTS BLOCK FORMAT",`TRAVEL-APP RESULTS v1 · ${p.id}`,
-    JSON.stringify({id:p.id,name:p.name,regions:regs.slice(0,1).map(x=>({id:x.id,name:x.name,details:{about:"Up to 200 words",tripadvisor:{name:"…",url:""}}})),researchNote:"Region summaries"},null,1),
-    "Only id, name and details.about / details.tripadvisor for each region; reuse the ids exactly."];
-  return L.join("\n");
-}
-function libSummaryCovers(p,rid,opts){
-  opts=opts||{};
-  const regs=p.regions||[], r=rid?libR(p,rid):null;
-  const n=g=>regs.filter(x=>(x.group||"maybe")===g).length;
-  const q=opts.qsel?opts.qsel.size:libQList(p.openQuestions).length;
-  if(opts.layer==="summaries"){ const k=regs.filter(x=>libRD(x).layer&&!String(libRD(x).about||"").trim()).length; return `${k} region${k===1?"":"s"} that ha${k===1?"s":"ve"} research but no summary yet. Claude writes a short summary for each, and the results file adds only those.`; }
-  if(r&&opts.steps instanceof Set){ const nm=LIB_STEPS.filter(s=>opts.steps.has(s.k)).map(s=>s.l); return nm.length?`${esc(r.name)} as it stands, a short note on ${esc(p.name)}, your notes${q?`, ${q} open question${q===1?"":"s"} to try again`:""} and your decisions. This chat: ${esc(nm.join(", then "))}.`:"Tick at least one step."; }
-  if(r&&opts.layer==="planning") return `${esc(r.name)} as it stands (${libItemCount(r)} place${libItemCount(r)===1?"":"s"}), a short note on ${esc(p.name)}, and your questions. Next: places to stay, eat and do, with Claude’s picks first.`;
-  if(r) return `${esc(r.name)} as it stands, a short note on ${esc(p.name)}, your notes and questions. Next: a Full profile (the case for going, every month in detail, what’s here, writers’ views, things to read and watch).`;
-  if(opts.layer==="survey"){ const k=(opts.regionIds||[]).length; return k?`A short survey of ${k} region${k===1?"":"s"}: fit score, when to go, month ratings, stays and costs, e-biking, and the five “What’s here” ratings.`:"Tick the regions to survey (about six per chat keeps it manageable)."; }
-  if(!regs.length) return `The name${p.drew?" and what drew you to it":""}. Next: a first pass on timing, why it might suit you, and candidate regions.`;
-  const todo=regs.filter(x=>x.group==="top"&&!(x.items||[]).length).map(x=>esc(x.name));
-  return `What’s here now (${n("top")} top choice${n("top")===1?"":"s"}, ${n("maybe")} maybe, ${n("setaside")} set aside), ${q} open question${q===1?"":"s"} to try again, your decisions, and what to research next${todo.length?`: ${todo.join(", ")} in depth`:""}. It includes the existing ids so results update instead of duplicating.`;
-}
-function libOpenResearch(p,rid){
-  if(!p) return;
-  const r=rid?libR(p,rid):null;
-  const round=(p.researchLog||[]).filter(e=>!/^Sample/.test(e.note||"")).length+1;
-  const live=(p.regions||[]).filter(x=>x.group!=="setaside").sort((a,b)=>String(a.name).localeCompare(String(b.name),undefined,{sensitivity:"base"}));
-  const liveTopFirst=live.slice().sort((a,b)=>(a.group==="top"?0:1)-(b.group==="top"?0:1));
-  const nextStep=r?(LIB_STEPS.find(s=>!libStepDone(r,s.k))||LIB_STEPS[2]).k:"";
-  const qCand=[...libList(p.openQuestions).map((x,i)=>({o:libQ(x),k:`p|${i}`})).filter(x=>x.o.q&&(!r||x.o.regionId===r.id||(!x.o.regionId&&libNormTxt(x.o.q).includes(libNormTxt(r.name))))),
-    ...(r?libList(r.openQuestions).map((x,i)=>({o:libQ(x),k:`r|${i}`})).filter(x=>x.o.q):[])];
-  const st={qsel:new Set(qCand.filter(x=>x.o.kind==="later"&&libQReady(x.o)).map(x=>x.k)),layer:r?"":"",steps:new Set(r?[nextStep]:[]),sel:new Set(liveTopFirst.filter(x=>!libRD(x).layer).slice(0,6).map(x=>x.id)),copied:false};
-  const b=libSheet(r?`Research ${r.name}`:"Start a research chat","");
-  const deep=()=>st.steps.has("overview")?"overview":st.steps.has("survey")?"survey":"planning";
-  const opts=()=>r?{steps:new Set(st.steps),layer:deep(),qsel:new Set(st.qsel)}:{layer:st.layer,regionIds:[...st.sel],qsel:new Set(st.qsel)};
-  const text=()=>libSummary(p,rid,opts());
-  const draw=()=>{
-    const needSum=(p.regions||[]).some(x=>libRD(x).layer&&!String(libRD(x).about||"").trim());
-    const choice=r?[]:(live.length?[p.researched||(p.researchLog||[]).length?["","Look again: more regions and timing","Regions we missed, a timing check, group changes"]:["","Find the regions and timing","The whole destination: timing, regions, open questions"],["survey","Quick looks for several regions","About six per chat"]].concat(needSum?[["summaries","Summaries for researched regions","A short plain-English summary for each region that has none"]]:[]):[]);
-    const stepsHTML=r?`<p class="lsec" style="margin-top:0">Tick the steps for this chat</p>${LIB_STEPS.map(s=>{ const on=st.steps.has(s.k), dn=libStepDone(r,s.k); return `<button type="button" class="lstepchk${on?" on":""}" data-stp="${s.k}" aria-pressed="${on}"><span class="sc-box">${on?svg(I.check,15):""}</span><span><span class="lo-nm">${s.l}${dn?` <span class="sc-done">✓ done${on?", redo":""}</span>`:""}</span><span class="lo-sub">${s.s}</span></span></button>`; }).join("")}${st.steps.size===3?`<p class="lfine">A big chat: Claude may ask to wrap up in two parts.</p>`:""}`:"";
-    const nSel=st.sel.size;
-    b.innerHTML=`<p class="lsub">${esc(p.name)}${r?` · ${esc(r.name)}`:""} · round ${round}</p>
-    ${stepsHTML}
-    ${choice.length?`<p class="lsec" style="margin-top:0">This chat covers</p><div class="rchoice">${choice.map(([k,l,s])=>`<button type="button" class="lopt${st.layer===k?" on":""}" data-rl="${k}" aria-pressed="${st.layer===k}"><span class="lo-nm">${l}</span><span class="lo-sub">${s}</span></button>`).join("")}</div>`:""}
-    ${st.layer==="survey"?`<p class="lsec">Regions to survey <span class="lfine" style="font-family:Inter,sans-serif">(${nSel} ticked)</span></p>${live.map(x=>{ const on=st.sel.has(x.id), d=libRD(x); return `<div class="lareg${on?" on":""}"><button type="button" class="lareg-h" data-rs="${esc(x.id)}" aria-pressed="${on}"><span class="lbox">${on?svg('<path d="M5 12l5 5L20 7"/>',16):""}</span><span><span class="lo-nm">${esc(x.name)}</span><span class="lo-sub">${esc(LIB_GROUPS[x.group||"maybe"])}${d.layer?(d.layer==="overview"?" · has a deeper dive":" · has a survey"):" · not surveyed yet"}</span></span></button></div>`; }).join("")}${nSel>7?`<p class="lwarn">That’s a lot for one chat. About six keeps answers thorough; you can run another survey chat for the rest.</p>`:""}`:""}
-    ${qCand.length&&st.layer!=="summaries"?`<p class="lsec">Try again on open questions <span class="lfine" style="font-family:Inter,sans-serif">(${st.qsel.size} of ${qCand.length} ticked)</span></p><p class="lfine" style="margin-top:-4px">Questions whose check-again date has passed come ticked. Tick any others you want Claude to look at again.</p>${qCand.map(x=>{ const on=st.qsel.has(x.k), rd=x.o.kind==="later"&&libQReady(x.o); return `<button type="button" class="lstepchk lqchk${on?" on":""}${rd?" ready":""}" data-qk="${esc(x.k)}" aria-pressed="${on}"><span class="sc-box">${on?svg(I.check,15):""}</span><span><span class="lo-nm">${esc(x.o.q)}</span><span class="lo-sub">${x.o.kind==="decision"?"Needs your decision":rd?`Ready to check (after ${esc(libFmtMonth(x.o.checkAfter))})`:x.o.checkAfter?`Check after ${esc(libFmtMonth(x.o.checkAfter))}`:"Not known until later"}</span></span></button>`; }).join("")}`:""}
-    <div class="lnote"><b>The summary covers</b><br>${libSummaryCovers(p,rid,opts())}</div>
-    <ol class="lsteps">
-      <li><span class="n">1</span><div>Copy the research summary.<button type="button" class="btn btn--primary lstep-btn${st.copied?" ok":""}" id="libCopySum" ${(st.layer==="survey"&&!nSel)||(r&&!st.steps.size)?"disabled":""}>${st.copied?`${svg(I.check,16)} Copied`:`${svg(I.copy,16)} Start research chat (copies the summary)`}</button>
-        <div id="libSumBox" hidden><p class="lwarn">Your phone didn’t copy it automatically. Tap in the box, tap <b>Select All</b>, then <b>Copy</b>.</p><textarea class="lsumta" readonly></textarea></div></div></li>
-      <li><span class="n">2</span><div>Open the travel Claude project.<a class="btn lstep-btn" href="${CLAUDE_PROJECT_URL}" target="_blank" rel="noopener">${svg(I.globe,16)} Open Claude</a></div></li>
-      <li><span class="n">3</span><div>Start a <b>new chat</b> in the project, paste, and send.</div></li>
-      <li><span class="n">4</span><div>Talk it through as long as you like. Claude ends each reply by asking if you’re ready to wrap up. When you are, type <b>wrap up</b> and send. Claude replies with one results file.</div></li>
-      <li><span class="n">5</span><div>Come back here and tap <b>Bring results back</b> on the ${esc(r?r.name:p.name)} page.</div></li>
-    </ol>
-    <p class="lfine">${esc(p.name)} shows “Research round open” until results come back.</p>
-    <button type="button" class="btn lsheet-done" data-lib="closedlg">Done</button>`;
-  };
-  draw();
-  const openRound=()=>{ p.openRound={started:libToday(),regionId:rid||"",layer:r?deep():st.layer,steps:r?[...st.steps]:undefined,regionIds:st.layer==="survey"?[...st.sel]:(rid?[rid]:[]),questions:qCand.filter(x=>x.k.startsWith("p|")&&st.qsel.has(x.k)).map(x=>libNormTxt(x.o.q)),rq:r?{[r.id]:qCand.filter(x=>x.k.startsWith("r|")&&st.qsel.has(x.k)).map(x=>libNormTxt(x.o.q))}:undefined}; libTouch(p); libSave(); };
-  b.onclick=e=>{
-    const qk=e.target.closest("[data-qk]"); if(qk){ const k=qk.dataset.qk; if(st.qsel.has(k)) st.qsel.delete(k); else st.qsel.add(k); st.copied=false; draw(); return; }
-    const sp=e.target.closest("[data-stp]"); if(sp){ const k=sp.dataset.stp; if(st.steps.has(k)) st.steps.delete(k); else st.steps.add(k); st.copied=false; draw(); return; }
-    const rl=e.target.closest("[data-rl]"); if(rl){ st.layer=rl.dataset.rl; st.copied=false; draw(); return; }
-    const rs=e.target.closest("[data-rs]"); if(rs){ const id=rs.dataset.rs; if(st.sel.has(id)) st.sel.delete(id); else st.sel.add(id); st.copied=false; draw(); return; }
-    const c=e.target.closest("#libCopySum"); if(!c||c.disabled) return;
-    const txt=text();
-    const done=()=>{ st.copied=true; c.classList.add("ok"); c.innerHTML=`${svg(I.check,16)} Copied`; openRound(); };
-    const fail=()=>{ const box=document.getElementById("libSumBox"); box.hidden=false; const ta=box.querySelector("textarea"); ta.value=txt; ta.focus(); ta.select(); openRound(); };
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,fail); else fail();
-  };
-}
-
 /* ---------- results block: parse, preview, apply ---------- */
 function libParseResults(text){
   const s=String(text||"").replace(/\r/g,"");
@@ -7632,7 +7559,7 @@ function libNextItemId(r,cat){
 }
 function libUniqueId(base,taken){ let id=base,k=2; while(taken(id)) id=`${base}-${k++}`; return id; }
 function libApplyResults(lb,res){
-  const st={newDest:false,pid:"",name:"",regionsAdded:[],regionsUpdated:[],itemsAdded:0,itemsUpdated:0,fields:{},qAnswered:0,qNew:0};
+  const st={newDest:false,pid:"",name:"",regionsAdded:[],regionsUpdated:[],itemsAdded:0,itemsUpdated:0,fields:{}};
   const nm=libNormTxt(res.name);
   let p=lb.possibilities.find(x=>res.id&&x.id===res.id)||(nm?lb.possibilities.find(x=>libNormTxt(x.name)===nm&&!x.sample):null);
   if(!p){
@@ -7640,11 +7567,7 @@ function libApplyResults(lb,res){
     p={id,name:res.name||id,stage:"interesting",regions:[],openQuestions:[],researchLog:[],linkedTripIds:[],tags:[]};
     lb.possibilities.push(p); st.newDest=true;
   }
-  const qTxt=x=>libNormTxt(libQ(x).q);
-  const qStore=x=>{ const o=libQ(x), out={q:o.q,kind:o.kind}; ["why","checkAfter","regionId"].forEach(k=>{ if(o[k]) out[k]=o[k]; }); return out; };
-  const snapQ=((p.openRound&&Array.isArray(p.openRound.questions))?p.openRound.questions:(p.openQuestions||[])).map(qTxt);
   const roundWhole=!p.openRound||!p.openRound.layer;
-  const roundRegion=p.openRound&&p.openRound.regionId?libR(p,p.openRound.regionId):null;
   const isEmpty=v=>v===undefined||v===null||v===""||(Array.isArray(v)&&!v.length);
   const mark=(label,was)=>{ st.fields[label]=st.fields[label]==="added"||isEmpty(was)?"added":"updated"; };
   const FLD={name:"Name",tripadvisor:"Place details",short:"Place details",area:"Place details",country:"Place details",lat:"Place details",lng:"Place details",bestMonths:"Timing",bestLabel:"Timing",bestWhy:"Timing",whySuits:"Why this might suit you",tags:"Why this might suit you",whySuitsDetails:"Why this might suit you"};
@@ -7664,6 +7587,12 @@ function libApplyResults(lb,res){
       else t[k]=clone(v); });
     if(JSON.stringify(t)!==before) mark("Timing",before==="{}"?"":before);
   }
+  if(res.about&&typeof res.about==="object"&&!Array.isArray(res.about)){ /* v75: Good to know, merged by row */
+    const a=p.about=(p.about&&typeof p.about==="object")?p.about:{}; const before=JSON.stringify(a);
+    LIB_KNOW.forEach(([k])=>{ let v=res.about[k]; if(isEmpty(v)) return; if(typeof v!=="object"||Array.isArray(v)) v={text:Array.isArray(v)?v.join(" "):String(v)};
+      const cur=a[k]=(a[k]&&typeof a[k]==="object")?a[k]:{}; Object.keys(v).forEach(f=>{ if(!isEmpty(v[f])) cur[f]=clone(v[f]); }); if(!Object.keys(cur).length) delete a[k]; });
+    if(JSON.stringify(a)!==before) mark("Good to know",before==="{}"?"":before);
+  }
   (Array.isArray(res.regions)?res.regions:[]).forEach(rr=>{
     if(!rr||typeof rr!=="object"||(!rr.id&&!rr.name)) return;
     const rn=libNormTxt(rr.name);
@@ -7672,11 +7601,6 @@ function libApplyResults(lb,res){
     if(isNew){ r={id:libUniqueId(String(rr.id||`${p.id}-${libSlug(rr.name)}`),id=>p.regions.some(x=>x.id===id)),name:rr.name||"Region",group:"maybe",items:[]}; p.regions.push(r); }
     let changed=false, det="";
     ["name","short","places","group","whyNot","bestWhen","summary","localName","lat","lng"].forEach(f=>{ let v=rr[f]; if(isEmpty(v)) return; if(f==="group"&&!LIB_GROUPS[v]) return; if(f==="name"&&!isNew) return; if(f==="lat"||f==="lng"){ v=parseFloat(v); if(!isFinite(v)||(parseFloat(rr.lat)===0&&parseFloat(rr.lng)===0)) return; } if(v!==r[f]){ r[f]=v; changed=true; } });
-    if(Array.isArray(rr.openQuestions)){ /* v61: questions sent this round are replaced by Claude's list; ones not sent stay */
-      const sent=(p.openRound&&p.openRound.rq&&Array.isArray(p.openRound.rq[r.id]))?p.openRound.rq[r.id]:libList(r.openQuestions).map(qTxt);
-      const nq=rr.openQuestions.map(qStore).filter(q=>q.q), nqT=nq.map(q=>libNormTxt(q.q));
-      const keep=libList(r.openQuestions).filter(q=>!sent.includes(qTxt(q))&&!nqT.includes(qTxt(q)));
-      const merged=[...nq,...keep]; if(JSON.stringify(merged)!==JSON.stringify(r.openQuestions||[])){ r.openQuestions=merged; changed=true; } }
     { const din=(rr.details&&typeof rr.details==="object"&&!Array.isArray(rr.details))?Object.assign({},rr.details):{};
       LIB_DETAIL_KEYS.forEach(k=>{ if(k!=="checked"&&rr[k]!==undefined&&din[k]===undefined) din[k]=rr[k]; });
       if(Object.keys(din).length){ const hadAbout=!!String(libRD(r).about||"").trim(); det=libMergeDetails(r,din); if(det==="meta") changed=true; else if(det){ changed=true; r.stepDates=r.stepDates||{}; r.stepDates.survey=libToday(); if(det==="overview") r.stepDates.overview=libToday(); if(!hadAbout&&String(libRD(r).about||"").trim()) r.stepDates.about=libToday(); } } }
@@ -7697,22 +7621,15 @@ function libApplyResults(lb,res){
     });
     st.itemsAdded+=added; st.itemsUpdated+=upd;
     if(added||upd){ r.stepDates=r.stepDates||{}; r.stepDates.planning=libToday(); }
+    if((p.openRound&&p.openRound.layer==="level2"&&(p.openRound.regionIds||[]).includes(r.id))||(det==="overview"&&added)){ r.stepDates=r.stepDates||{}; r.stepDates.level2=libToday(); }
     if(isNew) st.regionsAdded.push({name:r.name,group:r.group,add,det});
     else if(added||upd||changed) st.regionsUpdated.push({name:r.name,added,upd,changed,det});
   });
-  if(Array.isArray(res.openQuestions)){
-    const old=p.openQuestions||[]; const newQ=res.openQuestions.map(qStore).filter(q=>q.q), newT=newQ.map(q=>libNormTxt(q.q)), oldT=old.map(qTxt);
-    const kept=old.filter(q=>!snapQ.includes(qTxt(q))&&!newT.includes(qTxt(q)));   // not sent this round, or added after it began
-    st.qAnswered=old.filter(q=>snapQ.includes(qTxt(q))&&!newT.includes(qTxt(q))).length;
-    st.qNew=newQ.filter(q=>!oldT.includes(libNormTxt(q.q))).length;
-    p.openQuestions=[...newQ,...kept];
-  }
-  if(roundWhole&&((Array.isArray(res.regions)&&res.regions.length)||res.timing||res.bestMonths)){ p.stepDates=p.stepDates||{}; p.stepDates.regions=libToday(); }
-  const nRounds=(p.researchLog||[]).filter(e=>!/^Sample/.test(e.note||"")).length;
+  if(roundWhole&&((p.openRound&&Array.isArray(res.regions)&&res.regions.length)||res.timing||res.bestMonths||res.about)){ p.stepDates=p.stepDates||{}; p.stepDates.regions=libToday(); }
   p.researched=libToday();
   p.researchLog=p.researchLog||[];
-  const svNames=(p.openRound&&p.openRound.layer==="survey")?(p.openRound.regionIds||[]).map(id=>(libR(p,id)||{}).name).filter(Boolean):[];
-  p.researchLog.push({date:libToday(),note:String(res.researchNote||"").trim()||(svNames.length?`Survey: ${svNames.join(", ")}`:roundRegion?`${roundRegion.name} ${p.openRound.layer==="overview"?"Full profile":"research"}`:(nRounds?`Round ${nRounds+1}`:"First pass"))});
+  const l2Names=(p.openRound&&p.openRound.layer)?((p.openRound.regionIds||[]).length?p.openRound.regionIds:[p.openRound.regionId]).map(id=>(libR(p,id)||{}).name).filter(Boolean):[];
+  p.researchLog.push({date:libToday(),note:String(res.researchNote||"").trim()||(l2Names.length?`Level 2: ${l2Names.join(", ")}`:"Level 1: the country")});
   if(!p.stage||p.stage==="interesting") p.stage="researching";
   delete p.openRound;
   p.updatedAt=Date.now();
@@ -7723,22 +7640,20 @@ function libPreviewHTML(st,fromP){
   const lines=[];
   if(st.newDest) lines.push(`<b>New destination:</b> ${esc(st.name)} isn’t in your Library yet, so it will be added.`);
   else if(fromP&&fromP.id!==st.pid) lines.push(`These results are for <b>${esc(st.name)}</b>, so they’ll be filed there.`);
-  st.regionsAdded.forEach(r=>{ const one={stays:"stay","getting-around":"getting-around item",activities:"activity",food:"food item",guides:"guide"}, many={stays:"stays","getting-around":"getting-around items",activities:"activities",food:"food items",guides:"guides"}; const parts=LIB_CATS.filter(c=>r.add[c.k]).map(c=>`${r.add[c.k]} ${r.add[c.k]===1?one[c.k]:many[c.k]}`); if(r.det) parts.push(`${r.det} write-up`); lines.push(`<b>${esc(r.name)}:</b> new region (${esc(LIB_GROUPS[r.group]||"Maybe")})${parts.length?` · ${parts.join(", ")}`:""}`); });
-  st.regionsUpdated.forEach(r=>{ const parts=[]; if(r.added) parts.push(`${r.added} item${r.added===1?"":"s"} added`); if(r.upd) parts.push(`${r.upd} updated`); if(r.det) parts.push(`${r.det} write-up added or updated`); if(!parts.length&&r.changed) parts.push("details updated"); lines.push(`<b>${esc(r.name)}:</b> ${parts.join(", ")}`); });
+  st.regionsAdded.forEach(r=>{ const one={stays:"stay","getting-around":"getting-around item",activities:"activity",food:"food item",guides:"guide"}, many={stays:"stays","getting-around":"getting-around items",activities:"activities",food:"food items",guides:"guides"}; const parts=LIB_CATS.filter(c=>r.add[c.k]).map(c=>`${r.add[c.k]} ${r.add[c.k]===1?one[c.k]:many[c.k]}`); if(r.det&&r.det!=="meta") parts.push("full write-up"); lines.push(`<b>${esc(r.name)}:</b> new region (${esc(LIB_GROUPS[r.group]||"Maybe")})${parts.length?` · ${parts.join(", ")}`:""}`); });
+  st.regionsUpdated.forEach(r=>{ const parts=[]; if(r.added) parts.push(`${r.added} item${r.added===1?"":"s"} added`); if(r.upd) parts.push(`${r.upd} updated`); if(r.det&&r.det!=="meta") parts.push("write-up added or updated"); if(!parts.length&&r.changed) parts.push("details updated"); lines.push(`<b>${esc(r.name)}:</b> ${parts.join(", ")}`); });
   Object.keys(st.fields).forEach(k=>lines.push(`<b>${esc(k)}:</b> ${st.fields[k]}`));
-  if(st.qAnswered||st.qNew) lines.push(`<b>Open questions:</b> ${[st.qAnswered?`${st.qAnswered} answered`:"",st.qNew?`${st.qNew} new`:""].filter(Boolean).join(", ")}`);
-  const nDet=[...st.regionsAdded,...st.regionsUpdated].filter(x=>x.det).length;
+  const nDet=[...st.regionsAdded,...st.regionsUpdated].filter(x=>x.det&&x.det!=="meta").length;
   const head=[st.regionsAdded.length?`Adds ${st.regionsAdded.length} region${st.regionsAdded.length===1?"":"s"}`:"",nDet?`${st.regionsAdded.length?"":"Writes up "}${nDet} region${nDet===1?"":"s"}${st.regionsAdded.length?" written up":""}`:"",st.itemsAdded?`${st.regionsAdded.length?"":"Adds "}${st.itemsAdded} item${st.itemsAdded===1?"":"s"}`:"",st.itemsUpdated?`updates ${st.itemsUpdated}`:""].filter(Boolean).join(", ");
   return `<div class="lprev"><p class="lprev-h">Preview · ${esc(st.name)}</p>
     ${head?`<p class="lprev-big">${esc(head.charAt(0).toUpperCase()+head.slice(1))}</p>`:""}
-    ${lines.length?`<ul>${lines.map(l=>`<li>${l}</li>`).join("")}</ul>`:`<p>Nothing new in these results. Confirming just marks the research round as done.</p>`}
+    ${lines.length?`<ul>${lines.map(l=>`<li>${l}</li>`).join("")}</ul>`:`<p>Nothing new in these results. Confirming just marks the research as done.</p>`}
     <p class="lprev-safe">${svg(I.check,15)} Nothing is erased.</p></div>`;
 }
 function libOpenBring(p,text,rid){
   const r=p&&rid?libR(p,rid):null;
-  const round=p?(p.researchLog||[]).filter(e=>!/^Sample/.test(e.note||"")).length+1:0;
   const b=libSheet("Bring results back",`
-    ${p?`<p class="lsub">${esc(p.name)}${r?` · ${esc(r.name)}`:""} · round ${round}</p>`:`<p class="lsub">From a file</p>`}
+    ${p?`<p class="lsub">${esc(p.name)}${r?` · ${esc(r.name)}`:""}</p>`:`<p class="lsub">From a file</p>`}
     <ol class="lsteps">
       <li><span class="n">1</span><div>In Claude, tap the results file and choose <b>Save as TXT</b>. It starts with “TRAVEL-APP RESULTS v1.”</div></li>
       <li><span class="n">2</span><div>Choose that file here.<button type="button" class="btn btn--primary lstep-btn" id="libFileBtn">${svg('<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>',16)} Choose a file</button>
@@ -7774,7 +7689,7 @@ function libOpenBring(p,text,rid){
     if(e.target.closest("#libCheckBtn")){ show(document.getElementById("libPasteBox").value); return; }
     if(e.target.closest("#libApplyBtn")&&parsed){
       const st=libApplyResults(libGet(),parsed);
-      libSave(); libCloseDlg();
+      libUI.copied=null; libUI.promptFail=null; libSave(); libCloseDlg();
       libUI.pid=st.pid; libUI.rid=null;
       if(screen==="libp"||screen==="libr"||screen==="lib") { screen="libp"; render(); window.scrollTo(0,0); } else libGo("libp");
       toast("Research results added");
@@ -7908,9 +7823,9 @@ function libOpenAddPlace(){
   const b=libSheet("Add a destination",`<p class="lsub">To your Library</p>
     <div class="fld"><label for="libNewPlace">Country</label><input id="libNewPlace" placeholder="A country, or a large area like Patagonia" autocomplete="off"></div>
     <div class="fld"><label for="libNewDrew">What drew you to it? (optional)</label><textarea class="sm" id="libNewDrew"></textarea></div>
-    <p class="lfine">It’s added as Interesting. Claude fills in the part of the world, timing and why it might suit you in the first research chat.</p>
+    <p class="lfine">It’s added as Interesting. Level 1 research fills in the part of the world, timing and why it might suit you.</p>
     <div id="libAddMsg"></div>
-    <button type="button" class="btn btn--primary lstep-btn" id="libAddRes" style="width:100%">Add and start a research chat</button>
+    <button type="button" class="btn btn--primary lstep-btn" id="libAddRes" style="width:100%">Add and copy level 1 prompt</button>
     <button type="button" class="btn lstep-btn" id="libAddOnly" style="width:100%">Just add it for now</button>`);
   setTimeout(()=>{ const i=document.getElementById("libNewPlace"); if(i) i.focus(); },50);
   b.onclick=e=>{
@@ -7925,7 +7840,7 @@ function libOpenAddPlace(){
     lb.possibilities.push(p); libSave();
     libUI.pid=id; libUI.rid=null;
     libCloseDlg(); libGo("libp");
-    if(res) setTimeout(()=>libOpenResearch(libP(id),""),60); else toast("Added to your Library");
+    if(res) libCopyPrompt(libP(id),1); else toast("Added to your Library");
   };
 }
 function libOpenEditP(p){
@@ -7973,41 +7888,13 @@ function libOpenEditRegion(p,rid,preset){
     }
   };
 }
-function libOpenAddQ(p){ libOpenAddQuestion("p"); }
-/* v61: add an open question (destination "p" or the open region "r"), choosing which kind it is */
-function libQTarget(scope){ const p=libP(libUI.pid); if(!p) return null; const r=scope==="r"?libR(p,libUI.rid):null; if(scope==="r"&&!r) return null; return {p,r,o:scope==="r"?r:p}; }
-function libOpenAddQuestion(scope){
-  const T=libQTarget(scope); if(!T) return; let kind="later";
-  const b=libSheet("Add an open question","");
-  const draw=()=>{ const v=(document.getElementById("libQ")||{}).value||"";
-    b.innerHTML=`<p class="lsub">${esc(T.r?T.r.name:T.p.name)}</p>
-    <div class="fld"><label for="libQ">The question</label><textarea class="sm" id="libQ" placeholder="${T.r?"Can we rent e-bikes in the main town itself?":"Can we stay on the island itself, or only day-trip?"}">${esc(v)}</textarea></div>
-    <p class="lsec" style="margin-top:4px">What kind?</p>
-    <div class="rchoice">${[["later","Research should find out","Claude looks into it when you include it in a research chat"],["decision","We need to decide","You choose; tap Decided when you have"]].map(([k,l,sub])=>`<button type="button" class="lopt${kind===k?" on":""}" data-qkind="${k}" aria-pressed="${kind===k}"><span class="lo-nm">${l}</span><span class="lo-sub">${sub}</span></button>`).join("")}</div>
-    <button type="button" class="btn btn--primary lsheet-done" id="libQSave">Add question</button>`; };
-  draw(); setTimeout(()=>{ const q=document.getElementById("libQ"); if(q) q.focus(); },60);
-  b.onclick=e=>{ const k=e.target.closest("[data-qkind]"); if(k){ kind=k.dataset.qkind; draw(); return; }
-    if(!e.target.closest("#libQSave")) return; const q=document.getElementById("libQ").value.trim(); if(!q) return;
-    T.o.openQuestions=libList(T.o.openQuestions); T.o.openQuestions.push({q,kind}); libTouch(T.p); libSave(); libCloseDlg(); if(T.r) libRfoldOnly("notes"); render(); toast("Question added"); };
-}
-function libOpenDecide(arg){
-  const [scope,ix]=String(arg).split("|"); const T=libQTarget(scope); if(!T) return; const x=libList(T.o.openQuestions)[+ix]; if(!x) return; const o=libQ(x);
-  const b=libSheet("Decided",`<p class="lsub">${esc(o.q)}</p><div class="fld"><label for="libDecNote">What did you decide?</label><textarea class="sm" id="libDecNote" placeholder="Mikros Pyrgos: quieter, and the terrace sold us"></textarea></div>
-    <p class="lfine">The question leaves the list. Your answer goes into later research chats as a settled fact.</p>
-    <button type="button" class="btn btn--primary lsheet-done" id="libDecSave">Save decision</button>`);
-  setTimeout(()=>{ const q=document.getElementById("libDecNote"); if(q) q.focus(); },60);
-  b.onclick=e=>{ if(!e.target.closest("#libDecSave")) return; const ans=document.getElementById("libDecNote").value.trim();
-    T.o.openQuestions=libList(T.o.openQuestions); const i=T.o.openQuestions.findIndex(y=>libNormTxt(libQ(y).q)===libNormTxt(o.q)); if(i>=0) T.o.openQuestions.splice(i,1);
-    T.o.decisions=libList(T.o.decisions); T.o.decisions.push({q:o.q,answer:ans,date:libToday(),...(o.regionId?{regionId:o.regionId}:{})});
-    libTouch(T.p); libSave(); libCloseDlg(); if(T.r) libRfoldOnly("notes"); render(); toast("Decision saved"); };
-}
 function libOpenSuits(p,theme){
   if(!p) return;
   const d=p.whySuitsDetails||{}; const themes=(d.themes||[]).filter(Boolean), watch=(d.watchOuts||[]).filter(Boolean);
   const src=u=>libCommonsSrc(u,960);
   const b=libSheet(`${p.name}, for us`,`
     ${p.sample?`<p class="lfine" style="margin-top:0">Sample: written from general knowledge, not checked.</p>`:""}
-    ${themes.length||watch.length?"":`<p class="lfine">The longer piece comes with the first research round.</p>`}
+    ${themes.length||watch.length?"":`<p class="lfine">The longer piece comes with level 1 research.</p>`}
     ${themes.map((t,i)=>{ const s=t.photo?src(t.photo.url):""; return `<section class="lsd" id="lsd-${i}" data-theme="${esc(t.theme)}"><h3>${esc(t.theme)}</h3>
       ${s?`<figure class="lsd-fig"><img data-src="${esc(s)}" alt="${esc(t.theme)} in ${esc(p.name)}"><figcaption>Photo: ${esc(t.photo.credit||"Wikimedia Commons")}${t.photo.license?` · ${esc(t.photo.license)}`:""} · <a href="${esc(t.photo.url)}" target="_blank" rel="noopener">source</a></figcaption></figure>`:""}
       <ul>${(t.bullets||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`; }).join("")}
@@ -8090,11 +7977,7 @@ function libAct(act,arg){
     case "regionmap": libOpenFullMap(); break;
     case "addphotos": { const fi=document.getElementById("libPhotoIn"); if(fi) fi.click(); break; }
     case "fit": libOpenFit(); break;
-    case "savenotes": { const r=libR(p,libUI.rid), ta=document.getElementById("libRNotes"); if(r&&ta){ r.notes=ta.value.trim(); libTouch(p); libSave(); libRfoldOnly("notes"); render(); toast("Notes saved"); } break; }
-    case "addrq": libOpenAddRQ(); break;
-    case "decide": libOpenDecide(arg); break;
-    case "undecide": { const [sc,ix]=String(arg).split("|"); const T=libQTarget(sc); if(!T) break; const ds=libList(T.o.decisions), d=ds[+ix]; if(!d||!confirm("Put this back as an open question? Your answer is removed.")) break;
-      ds.splice(+ix,1); T.o.decisions=ds; T.o.openQuestions=libList(T.o.openQuestions); T.o.openQuestions.push({q:d.q,kind:"decision",...(d.regionId?{regionId:d.regionId}:{})}); libTouch(T.p); libSave(); if(T.r) libRfoldOnly("notes"); render(); break; }
+    case "savenotes": libKeepNotes(); libRfoldOnly("notes"); render(); toast("Notes saved"); break;
     case "tripaddlib": libOpenTripAddLib(arg); break;
     case "legaddlib": libLegAddLib(arg); break;
     case "view": if(libUI.view!==arg){ libUI.view=arg; render(); } break;
@@ -8103,14 +7986,19 @@ function libAct(act,arg){
     case "addplace": libOpenAddPlace(); break;
     case "timing": libUI.timingOpen=!libUI.timingOpen; render(); break;
     case "suits": libOpenSuits(p,arg); break;
-    case "research": libOpenResearch(p,arg); break;
+    case "copyl1": libCopyPrompt(p,1); break;
+    case "copyl2": libCopyPrompt(p,2,arg?[arg]:[...libPicks(p).sel],arg); break;
+    case "copyagain": libCopyPrompt(p,0); break;
+    case "l2open": { const k=libPicks(p); k.open=!k.open; k.adding=false; render(); break; }
+    case "l2pick": { const k=libPicks(p); if(k.sel.has(arg)) k.sel.delete(arg); else if(k.sel.size>=3){ toast("Up to 3 regions at a time"); break; } else k.sel.add(arg); render(); break; }
+    case "l2add": libPicks(p).adding=true; render(); { const i=document.getElementById("libNewReg"); if(i) i.focus(); } break;
+    case "l2addgo": libAddRegion(p); break;
+    case "savepnotes": libKeepNotes(); render(); toast("Notes saved"); break;
     case "bring": libOpenBring(p,null,arg); break;
-    case "cancelround": if(p&&confirm("Close this research round without bringing results back? You can start another any time.")){ delete p.openRound; libTouch(p); libSave(); render(); } break;
+    case "cancelround": if(p&&confirm("Stop waiting for these results? You can still bring the file in later with Import / Restore on My Trips.")){ delete p.openRound; libUI.copied=null; libUI.promptFail=null; libTouch(p); libSave(); render(); } break;
     case "addtrip": libOpenAddToTrip(p,arg); break;
     case "editregion": libOpenEditRegion(p,arg); break;
     case "setgroup": { const [rid,g]=arg.split("|"); if(g==="setaside"){ libOpenEditRegion(p,rid,"setaside"); break; } const r=libR(p,rid); if(r){ r.group=g; libTouch(p); libSave(); render(); toast(`${r.name}: ${LIB_GROUPS[g]}`); } break; }
-    case "addq": if(p) libOpenAddQ(p); break;
-    case "delq": { const [sc,ix]=String(arg).includes("|")?String(arg).split("|"):["p",arg]; const T=libQTarget(sc); if(T&&confirm("Remove this open question?")){ T.o.openQuestions=libList(T.o.openQuestions); T.o.openQuestions.splice(+ix,1); libTouch(T.p); libSave(); if(T.r) libRfoldOnly("notes"); render(); } break; }
     case "editp": libOpenEditP(p); break;
     case "delp": if(p&&confirm(`Delete ${p.name} from the Library? Its research goes too. Trips made from it keep their legs and Planning cards.`)){ const lb=libGet(); lb.deleted[p.id]=Date.now(); lb.possibilities=lb.possibilities.filter(x=>x.id!==p.id); libSave(); libUI.pid=null; libGo("lib"); toast("Deleted"); } break;
     case "tripopen": libCloseDlg(); tripFromLib=null; app.activeTripId=arg; libUI.fromTrip=null; save(); go("home"); break;
@@ -8129,7 +8017,8 @@ document.addEventListener("click",e=>{
   const inner=t.closest("a,summary,input,textarea,select,[data-edit],[data-glgo]"); if(inner&&el.contains(inner)&&inner!==el&&!inner.hasAttribute("data-lib")) return;
   e.preventDefault(); libAct(el.dataset.lib,el.dataset.arg||"");
 });
-document.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.matches&&e.target.matches(".rph-map")){ e.preventDefault(); libOpenFullMap(); return; } if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.matches&&e.target.matches(".lrow[data-lib]")){ e.preventDefault(); libAct("open",e.target.dataset.arg); } });
+document.addEventListener("change",e=>{ if(e.target&&(e.target.id==="libPNotes"||e.target.id==="libRNotes")) libKeepNotes(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target&&e.target.id==="libNewReg"){ e.preventDefault(); libAct("l2addgo"); return; } if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.matches&&e.target.matches(".rph-map")){ e.preventDefault(); libOpenFullMap(); return; } if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.matches&&e.target.matches(".lrow[data-lib]")){ e.preventDefault(); libAct("open",e.target.dataset.arg); } });
 (function(){ const d=document.getElementById("libDlg"); if(!d) return;
   d.addEventListener("close",()=>{ if(!document.getElementById("dlg").open) document.body.classList.remove("modal-open"); });
   const x=document.getElementById("libDlgX"); if(x) x.onclick=()=>d.close(); })();
